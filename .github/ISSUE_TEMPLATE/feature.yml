@@ -1,0 +1,17 @@
+name: Feature / idea
+description: New feature or design change
+labels: ["type:feature", "needs-decision"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Player problem or goal
+    validations: { required: true }
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+  - type: textarea
+    id: impact
+    attributes:
+      label: GDD sections, economy or security impact

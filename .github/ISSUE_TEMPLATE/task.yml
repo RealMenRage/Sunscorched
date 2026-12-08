@@ -1,0 +1,32 @@
+name: Task
+description: A unit of work with clear done-criteria
+labels: ["type:task"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What to produce and why.
+    validations: { required: true }
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: Observable criteria (tests pass, screen shows X, doc approved).
+    validations: { required: true }
+  - type: input
+    id: plan
+    attributes:
+      label: Plan / GDD link
+      description: docs/plans/<feature>.md or docs/gdd/... section
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [client, backend, infra, art, audio, web, community, design, security]
+    validations: { required: true }
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Model tier hint (docs/MODEL_PLAYBOOK.md)
+      options: ["O (Opus: plan/critical)", "S (Sonnet: spec'd build)", "H (Haiku: lookup/mechanical)", "Human only"]

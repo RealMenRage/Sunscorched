@@ -1,0 +1,332 @@
+{
+  "_comment": "DESIGN ONLY (Phase 1). Desired state for the Sunscorch Discord, same format as the Gamehost repo's Cobble server.json. Applied in Phase 2 by apply.py (ported from gamehost-platform/community/discord, dry run by default, never deletes). Per-State roles/channels (State 001, #state-001-chat) are created at runtime by the bot when a State opens, from the 'state_template' below.",
+  "guild": {
+    "name": "Sunscorch",
+    "description": "Official community for Sunscorch: news, gift codes, clans, States and support.",
+    "verification_level": "medium",
+    "explicit_content_filter": "all_members",
+    "default_message_notifications": "only_mentions",
+    "rules_channel": "rules-and-verify",
+    "public_updates_channel": "mod-log"
+  },
+  "roles": [
+    {
+      "name": "Staff",
+      "color": "#e8a33d",
+      "hoist": true,
+      "mentionable": false,
+      "permissions": [
+        "MANAGE_MESSAGES",
+        "MANAGE_THREADS",
+        "MODERATE_MEMBERS",
+        "KICK_MEMBERS",
+        "VIEW_AUDIT_LOG"
+      ]
+    },
+    {
+      "name": "Moderator",
+      "color": "#2f8f83",
+      "hoist": true,
+      "mentionable": true,
+      "permissions": [
+        "MANAGE_MESSAGES",
+        "MANAGE_THREADS",
+        "MODERATE_MEMBERS"
+      ]
+    },
+    {
+      "name": "Sunscorch Bot",
+      "color": "#b5651d",
+      "hoist": false,
+      "mentionable": false,
+      "permissions": [
+        "MANAGE_ROLES",
+        "MANAGE_CHANNELS",
+        "SEND_MESSAGES",
+        "EMBED_LINKS",
+        "MANAGE_WEBHOOKS"
+      ]
+    },
+    {
+      "name": "Clan Leader",
+      "color": "#c27c2c",
+      "hoist": true,
+      "mentionable": false,
+      "permissions": []
+    },
+    {
+      "name": "Linked Rigrunner",
+      "color": "#f2c14e",
+      "hoist": false,
+      "mentionable": false,
+      "permissions": []
+    },
+    {
+      "name": "Ping: Patch Notes",
+      "permissions": [],
+      "mentionable": true
+    },
+    {
+      "name": "Ping: Events",
+      "permissions": [],
+      "mentionable": true
+    },
+    {
+      "name": "Ping: Gift Codes",
+      "permissions": [],
+      "mentionable": true
+    }
+  ],
+  "categories": [
+    {
+      "name": "WELCOME & INFO",
+      "overwrites": {
+        "@everyone": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "READ_MESSAGE_HISTORY",
+            "ADD_REACTIONS"
+          ],
+          "deny": [
+            "SEND_MESSAGES",
+            "CREATE_PUBLIC_THREADS",
+            "CREATE_PRIVATE_THREADS",
+            "SEND_MESSAGES_IN_THREADS"
+          ]
+        }
+      }
+    },
+    {
+      "name": "REWARDS & COMMUNITY"
+    },
+    {
+      "name": "STATES & DIPLOMACY"
+    },
+    {
+      "name": "SUPPORT & BUG TRIAGE"
+    },
+    {
+      "name": "STAFF",
+      "overwrites": {
+        "@everyone": {
+          "deny": [
+            "VIEW_CHANNEL"
+          ]
+        },
+        "Staff": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "SEND_MESSAGES",
+            "READ_MESSAGE_HISTORY",
+            "CONNECT",
+            "SPEAK"
+          ]
+        },
+        "Sunscorch Bot": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "SEND_MESSAGES",
+            "EMBED_LINKS"
+          ]
+        }
+      }
+    }
+  ],
+  "channels": [
+    {
+      "name": "rules-and-verify",
+      "category": "WELCOME & INFO",
+      "type": "text",
+      "topic": "Rules. Accept them to unlock the server."
+    },
+    {
+      "name": "announcements",
+      "category": "WELCOME & INFO",
+      "type": "announcement",
+      "topic": "Official news."
+    },
+    {
+      "name": "patch-notes",
+      "category": "WELCOME & INFO",
+      "type": "announcement",
+      "topic": "Every client and server update."
+    },
+    {
+      "name": "event-calendar",
+      "category": "WELCOME & INFO",
+      "type": "text",
+      "topic": "This week's events, Zenith Wars and SvS dates."
+    },
+    {
+      "name": "faq-and-guides",
+      "category": "WELCOME & INFO",
+      "type": "forum",
+      "topic": "Guides and answers."
+    },
+    {
+      "name": "weekly-gift-codes",
+      "category": "REWARDS & COMMUNITY",
+      "type": "announcement",
+      "topic": "Official codes every Friday. Codes are never sold. Redeem in Settings > Redeem Code.",
+      "overwrites": {
+        "@everyone": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "READ_MESSAGE_HISTORY",
+            "ADD_REACTIONS"
+          ],
+          "deny": [
+            "SEND_MESSAGES",
+            "CREATE_PUBLIC_THREADS",
+            "CREATE_PRIVATE_THREADS",
+            "SEND_MESSAGES_IN_THREADS"
+          ]
+        }
+      }
+    },
+    {
+      "name": "giveaways-and-milestones",
+      "category": "REWARDS & COMMUNITY",
+      "type": "text",
+      "overwrites": {
+        "@everyone": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "READ_MESSAGE_HISTORY",
+            "ADD_REACTIONS"
+          ],
+          "deny": [
+            "SEND_MESSAGES",
+            "CREATE_PUBLIC_THREADS",
+            "CREATE_PRIVATE_THREADS",
+            "SEND_MESSAGES_IN_THREADS"
+          ]
+        }
+      }
+    },
+    {
+      "name": "general-chat",
+      "category": "REWARDS & COMMUNITY",
+      "type": "text",
+      "slowmode_seconds": 3
+    },
+    {
+      "name": "media-and-clips",
+      "category": "REWARDS & COMMUNITY",
+      "type": "text"
+    },
+    {
+      "name": "strategy-and-builds",
+      "category": "REWARDS & COMMUNITY",
+      "type": "forum"
+    },
+    {
+      "name": "clan-recruitment",
+      "category": "STATES & DIPLOMACY",
+      "type": "forum",
+      "topic": "One post per clan. Include State number."
+    },
+    {
+      "name": "svs-war-room",
+      "category": "STATES & DIPLOMACY",
+      "type": "text",
+      "overwrites": {
+        "@everyone": {
+          "deny": [
+            "VIEW_CHANNEL"
+          ]
+        },
+        "Linked Rigrunner": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "SEND_MESSAGES"
+          ]
+        }
+      }
+    },
+    {
+      "name": "bug-reports",
+      "category": "SUPPORT & BUG TRIAGE",
+      "type": "forum",
+      "topic": "One bug per post. Use the template. Include State ID and UID (never your email or password).",
+      "forum_tags": [
+        "crash",
+        "gameplay",
+        "purchase",
+        "account",
+        "visual",
+        "performance"
+      ]
+    },
+    {
+      "name": "account-help",
+      "category": "SUPPORT & BUG TRIAGE",
+      "type": "forum",
+      "topic": "Account and purchase help. Staff will never ask for your password."
+    },
+    {
+      "name": "staff-chat",
+      "category": "STAFF",
+      "type": "text"
+    },
+    {
+      "name": "dev-feed",
+      "category": "STAFF",
+      "type": "text",
+      "topic": "GitHub issues/PRs/CI via webhook."
+    },
+    {
+      "name": "ai-triage-logs",
+      "category": "STAFF",
+      "type": "text"
+    },
+    {
+      "name": "ops-alerts",
+      "category": "STAFF",
+      "type": "text",
+      "topic": "CloudWatch and budget alarms."
+    },
+    {
+      "name": "svs-telemetry",
+      "category": "STAFF",
+      "type": "text"
+    },
+    {
+      "name": "mod-log",
+      "category": "STAFF",
+      "type": "text"
+    },
+    {
+      "name": "Studio",
+      "category": "STAFF",
+      "type": "voice"
+    }
+  ],
+  "state_template": {
+    "role": "State {nnn}",
+    "channel": {
+      "name": "state-{nnn}-chat",
+      "category": "STATES & DIPLOMACY",
+      "type": "text",
+      "overwrites": {
+        "@everyone": {
+          "deny": [
+            "VIEW_CHANNEL"
+          ]
+        },
+        "State {nnn}": {
+          "allow": [
+            "VIEW_CHANNEL",
+            "SEND_MESSAGES",
+            "READ_MESSAGE_HISTORY"
+          ]
+        }
+      }
+    }
+  },
+  "automod": [
+    "block invite links outside #clan-recruitment",
+    "block 'free gems' / phishing keyword list",
+    "mention spam limit 5"
+  ]
+}

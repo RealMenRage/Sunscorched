@@ -1,0 +1,25 @@
+# One term per line, case-insensitive, matched as whole words (hyphen/space variants handled).
+# Brief's list:
+spice
+sandworm
+fremen
+arrakis
+stillsuit
+ornithopter
+guzzoline
+war boys
+war boy
+dune
+# Franchise collisions found in Phase 1 review:
+sandcrawler
+sand crawler
+sand-crawler
+sand skiff
+sand-skiff
+jawa
+tatooine
+immortan
+fury road
+outrider
+outriders
+sunspire

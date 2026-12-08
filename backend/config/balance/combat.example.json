@@ -1,0 +1,20 @@
+{
+  "_comment": "Starting values from docs/gdd/03-combat-heroes-factions.md. Example only; schema and real tables arrive with docs/plans/combat-sim.md.",
+  "triangle_multiplier": 1.25,
+  "faction_wheel_multiplier": 1.10,
+  "stack_exponent": 1.0,
+  "def_constant_k": 400,
+  "damage_roll": [0.95, 1.05],
+  "max_rounds": 10,
+  "casualties": {
+    "home_defense": { "to_medbay": 1.0, "death_rate_overflow": 0.0 },
+    "attack_outpost": { "death_rate_beyond_infirmary": 0.5 },
+    "contested_node": { "death_rate_beyond_infirmary": 0.3 },
+    "pve": { "death_rate": 0.0 },
+    "svs_invasion": { "death_rate": 0.0 }
+  },
+  "breach_shield_hours": 8,
+  "breach_shield_lock_minutes": 30,
+  "repeat_target_max_per_24h": 3,
+  "bully_power_ratio": 0.6
+}

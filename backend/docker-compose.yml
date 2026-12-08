@@ -1,0 +1,38 @@
+# Local development stack (Phase 2). Not used in cloud. Dev-only credentials below are intentionally weak.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: nakama
+      POSTGRES_USER: nakama
+      POSTGRES_PASSWORD: localdev
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "nakama"]
+      interval: 3s
+      retries: 10
+
+  valkey:
+    image: valkey/valkey:8-alpine
+    ports: ["6379:6379"]
+
+  nakama:
+    image: heroiclabs/nakama:3.42.0
+    depends_on:
+      postgres: { condition: service_healthy }
+    entrypoint:
+      - /bin/sh
+      - -ecx
+      - >
+        /nakama/nakama migrate up --database.address nakama:localdev@postgres:5432/nakama &&
+        exec /nakama/nakama --name local-c01 --database.address nakama:localdev@postgres:5432/nakama
+        --runtime.path /nakama/data/modules --logger.level DEBUG
+    volumes: ["./nakama/modules:/nakama/data/modules"]
+    environment:
+      REALM_CELL_ID: c01
+      VALKEY_ADDR: valkey:6379
+    ports: ["7350:7350", "7351:7351"]
+
+volumes:
+  pgdata:

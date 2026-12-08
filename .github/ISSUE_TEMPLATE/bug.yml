@@ -1,0 +1,33 @@
+name: Bug
+description: Something is broken
+labels: ["type:bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened vs what you expected
+    validations: { required: true }
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity (docs/WORKFLOW.md)
+      options: ["S1 crash / data loss / exploit / outage", "S2 major, no workaround", "S3 workaround exists", "S4 cosmetic"]
+    validations: { required: true }
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+    validations: { required: true }
+  - type: input
+    id: build
+    attributes:
+      label: Build hash / version, device, OS
+  - type: input
+    id: ids
+    attributes:
+      label: State ID and public UID (never emails or tokens)
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / trace (redact personal data)
+      render: text

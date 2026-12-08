@@ -1,0 +1,7 @@
+# Active once the repo is in a GitHub org with both engineers. Replace ENGINEER with their GitHub login.
+*                    @RealMenRage
+/infra/              @RealMenRage
+/docs/security.md    @RealMenRage
+/.github/workflows/  @RealMenRage
+/backend/            @RealMenRage
+/client/             @RealMenRage

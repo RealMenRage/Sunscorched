@@ -1,0 +1,6 @@
+# Reviewed weekly code names, used in order. Checked against scripts/banned_terms.txt in CI.
+SCORCH-WK01
+OASIS-DROP
+AMBER-HAUL
+GLASS-DAWN
+RIG-RALLY

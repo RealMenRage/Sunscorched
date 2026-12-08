@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars (git-ignored) or set as CI variables. No secrets here: ARNs and IDs only.
+alert_emails                = ["ops@example.com"]
+cloudflare_account_id       = "<cloudflare account id>"
+cloudflare_zone_id          = "<sunscorch.com zone id>"
+acm_certificate_arn         = "arn:aws:acm:us-east-1:<acct>:certificate/<id>"
+origin_mtls_trust_store_arn = "arn:aws:elasticloadbalancing:us-east-1:<acct>:truststore/<name>/<id>"
+nakama_image                = "<acct>.dkr.ecr.us-east-1.amazonaws.com/sunscorch-nakama:<git-sha>"
+frontier_image              = "<acct>.dkr.ecr.us-east-1.amazonaws.com/sunscorch-frontier:<git-sha>"

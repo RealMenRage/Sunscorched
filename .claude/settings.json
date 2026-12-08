@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(tofu apply:*)",
+      "Bash(terraform apply:*)",
+      "Bash(tofu destroy:*)",
+      "Bash(terraform destroy:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Read(./**/.env)",
+      "Read(./**/*.tfvars)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.p8)"
+    ]
+  }
+}

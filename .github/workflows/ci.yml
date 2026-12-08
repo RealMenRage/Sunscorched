@@ -1,0 +1,52 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  guardrails:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Banned terms (IP guardrails)
+        run: python3 scripts/check_banned_terms.py
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  terraform:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        dir: [infra/terraform/envs/staging, infra/terraform/envs/prod, infra/terraform/bootstrap]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: opentofu/setup-opentofu@v1
+        with:
+          tofu_version: 1.10.7
+      - name: fmt
+        run: tofu fmt -check -recursive infra/terraform
+      - name: init (no backend)
+        run: tofu -chdir=${{ matrix.dir }} init -backend=false -input=false
+      - name: validate
+        run: tofu -chdir=${{ matrix.dir }} validate
+
+  iac-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trivy config scan (report only in Phase 1)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: config
+          scan-ref: infra/terraform
+          exit-code: "0"
+          severity: HIGH,CRITICAL
