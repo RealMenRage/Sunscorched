@@ -4,7 +4,7 @@ Claude Code loads this file automatically at the start of every session, for eve
 
 ## Session start: do this before any work
 
-1. Read `docs/MODEL_PLAYBOOK.md` (routing + caveman style), `docs/WORKFLOW.md` (tasks, issues, bugs), `docs/HANDOFF.md` (ownership, branches), and `STATUS.md` (phase, gates, decisions).
+1. Read `docs/MODEL_PLAYBOOK.md` (routing + caveman style), `docs/WORKFLOW.md` (tasks, issues, bugs), `docs/HANDOFF.md` (ownership, branches), and `STATUS.md` (phase, gates, decisions). For the task's area, also `docs/ARCHITECTURE.md` (feature map) and `docs/LESSONS.md` (verified findings).
 2. Reply in **caveman full** style from the first message.
 3. Identify the task: a **GitHub issue number** the engineer has claimed (assigned + In progress). If there is none, ask which issue, or offer to create one. Do not start unrequested work.
 4. Check the phase gate in `STATUS.md`. If the task belongs to a later phase, stop and say so.
@@ -12,7 +12,7 @@ Claude Code loads this file automatically at the start of every session, for eve
 6. Show a short tagged plan (`[O]`/`[S]`/`[H]`) for multi-step work, then start.
 7. Never commit secrets. Never merge or deploy.
 
-Subagents for routing live in `.claude/agents/` (`scout` on Haiku, `implementer` on Sonnet). Use them per the playbook.
+Subagents for routing live in `.claude/agents/` (`scout` on Haiku, `implementer` on Sonnet); use them only when the playbook's size thresholds say so. Reusable workflows live in `.claude/skills/` (`take-issue`, `write-plan`, `record-finding`, `token-benchmark`).
 
 ## Communication
 
@@ -56,6 +56,7 @@ A task Sonnet failed twice goes back to Opus (playbook "Escalating").
 8. **Claude never merges, never deploys to prod, never touches prod data.** Draft PRs; humans merge.
 9. **Record deviations.** Any change from an approved plan gets a row in README "Changes from initial plan" and, if it is a decision, in `docs/decisions.md`.
 10. **Two-person workflow.** Follow `docs/WORKFLOW.md` and `docs/HANDOFF.md`: work only on a claimed GitHub issue, one branch per issue, small PRs with `Closes #N`, update `STATUS.md` only when a phase, decision or blocker changes.
+11. **Token efficiency is a permanent requirement** (`docs/TOKEN_EFFICIENCY.md`): progressive retrieval (feature map, then symbols via Serena or `scripts/ai/repo_map.py`, then ranges), quiet command output (`scripts/ai/run_quiet.sh`), affected tests first (`scripts/ai/affected_tests.py`), record verified findings in `docs/LESSONS.md`, no unnecessary subagents. New retrieval infrastructure only when `benchmarks/` results justify it.
 
 ## Commands
 
@@ -63,6 +64,10 @@ A task Sonnet failed twice goes back to Opus (playbook "Escalating").
 python3 scripts/check_banned_terms.py            # IP guardrail check
 tofu -chdir=infra/terraform/envs/staging fmt -check -recursive
 docker compose -f backend/docker-compose.yml up  # local Nakama + Postgres + Valkey (Phase 2)
+python3 scripts/ai/repo_map.py find <name>       # symbol lookup (also: map, deps, rdeps, stats)
+python3 scripts/ai/affected_tests.py --run       # affected tests first; --full for the whole suite
+scripts/ai/run_quiet.sh <command>                # full log to .cache/logs, short summary out
+python3 scripts/ai/token_report.py               # token usage per session
 ```
 
 ## Layout

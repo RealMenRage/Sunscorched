@@ -1,0 +1,10 @@
+{
+  "_comment": "Representative development tasks for token benchmarks. expected_files = files a correct solution must read or change (retrieval accuracy). Add code tasks as features land; keep 5-8 tasks.",
+  "tasks": [
+    {"id": "T1-lookup", "prompt": "Where is the post-breach peace shield duration defined, and what is the value? Answer only.", "expected_files": ["docs/gdd/03-combat-heroes-factions.md", "backend/config/balance/combat.example.json"], "type": "lookup"},
+    {"id": "T2-infra-edit", "prompt": "Add a CloudWatch alarm for RDS FreeStorageSpace < 10 GB to the rds module, following existing module style. Run tofu fmt.", "expected_files": ["infra/terraform/modules/rds/main.tf"], "type": "edit"},
+    {"id": "T3-cross-doc", "prompt": "List every place the gift-code rate limits are specified and whether they agree.", "expected_files": ["docs/gdd/07-liveops-community-compliance.md", "docs/infra/topology.md", "docs/security.md", "infra/terraform/modules/cf_edge/main.tf"], "type": "analysis"},
+    {"id": "T4-tooling", "prompt": "Add a 'callers' alias for 'rdeps' in scripts/ai/repo_map.py with a unit test.", "expected_files": ["scripts/ai/repo_map.py", "scripts/ai/tests/test_ai_tools.py"], "type": "edit"},
+    {"id": "T5-bugfix", "prompt": "check_banned_terms.py misses terms written with an underscore inside CamelCase identifiers like Dune_Rig. Reproduce, fix, add a test.", "expected_files": ["scripts/check_banned_terms.py"], "type": "bugfix"}
+  ]
+}

@@ -29,3 +29,8 @@ node_modules/
 __pycache__/
 *.pyc
 .DS_Store
+
+# AI tooling caches
+.cache/
+.serena/cache/
+.serena/project.local.yml

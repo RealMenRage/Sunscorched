@@ -17,8 +17,9 @@ Portrait, one-handed mobile game (iOS + Android): fast arcade runs and 3 skill m
 1. [`STATUS.md`](STATUS.md): phase, decisions needed, who is doing what
 2. [`docs/blueprint/MASTER_BLUEPRINT.md`](docs/blueprint/MASTER_BLUEPRINT.md): architecture and phases on one page
 3. [`docs/WORKFLOW.md`](docs/WORKFLOW.md) + [`docs/HANDOFF.md`](docs/HANDOFF.md): how two of us pick up tasks, talk, handle bugs, and hand work over
-4. [`docs/BUILD_GUIDE.md`](docs/BUILD_GUIDE.md): every tool, connection, sign-up, download and review
-5. The GDD files for your area (below)
+4. [`docs/BUILD_GUIDE.md`](docs/BUILD_GUIDE.md): every tool, connection, sign-up, download, review, and whose accounts are whose (§3a)
+5. [`docs/TOKEN_EFFICIENCY.md`](docs/TOKEN_EFFICIENCY.md) + [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): how we keep AI usage cheap, and where each feature lives
+6. The GDD files for your area (below)
 
 ## For AI sessions (both engineers)
 
@@ -28,6 +29,8 @@ Any AI session either of us starts in this repo loads the same rules automatical
 |---|---|---|
 | Claude Code (CLI, desktop, web, Team plan) | `CLAUDE.md` | "Session start" checklist: read playbook, workflow, handoff, status; caveman full in chat; only work on a claimed issue; check phase gate; plan before code for critical systems; never commit secrets |
 | Claude Code subagents | `.claude/agents/scout.md` (Haiku), `.claude/agents/implementer.md` (Sonnet) | Routing tiers from the playbook |
+| Claude Code skills | `.claude/skills/` (`take-issue`, `write-plan`, `record-finding`, `token-benchmark`) | Repeatable workflows, written once |
+| Code index (MCP) | `.mcp.json` → Serena | Symbol search instead of reading whole files (each engineer installs Serena once: `docs/TOKEN_EFFICIENCY.md`) |
 | Claude Code permissions | `.claude/settings.json` (shared) | Blocks `apply`/`destroy`, force-push, reading secret files. Personal overrides go in `.claude/settings.local.json` (git-ignored) |
 | Codex, Copilot, Gemini and other agents | `AGENTS.md` | Points to `CLAUDE.md` |
 | Cursor | `.cursor/rules/sunscorch.mdc` | Same rules, always applied |
@@ -42,6 +45,10 @@ Good first message to any session: "Take issue #N." The session reads the rules,
 | `STATUS.md` | Current phase, blocking decisions, owner actions |
 | `docs/gdd/01..07` | Game design: world/IP, core loops, combat, outpost/tech/map, cities/clans/seasons/SvS, events/monetization, live-ops/Discord/gift codes/AI triage/compliance |
 | `docs/blueprint/` | Master production blueprint |
+| `docs/ARCHITECTURE.md` | Feature-based module layout and the feature locations map |
+| `docs/LESSONS.md` | Verified findings, so nobody re-investigates |
+| `docs/TOKEN_EFFICIENCY.md` | Token-efficiency rules, code index (Serena), retrieval evaluation, token tracking |
+| `benchmarks/` | Token benchmark tasks, protocol, results |
 | `docs/infra/topology.md` | AWS + Cloudflare topology, costs, Terraform layout |
 | `docs/security.md` | Threat model, controls, required security reviews (R1-R10) |
 | `docs/BUILD_GUIDE.md` | Tools, MCPs, accounts, downloads, hardware, Slack and Claude Team answers |
@@ -58,7 +65,8 @@ Good first message to any session: "Take issue #N." The session reads the rules,
 | `client/` | Godot project (Phase 3) |
 | `website/` | sunscorch.com (Cobble-site stack) |
 | `community/discord/` | Discord server as code (desired-state JSON) |
-| `scripts/` | `check_banned_terms.py` (IP guardrail, runs in CI) |
+| `scripts/` | `check_banned_terms.py` (IP guardrail); `ai/` tools: `repo_map.py` (symbol index), `affected_tests.py`, `run_quiet.sh`, `token_report.py` |
+| `.mcp.json`, `.serena/` | Serena code-index MCP config (shared) |
 | `.github/` | CI, issue/PR templates, CODEOWNERS |
 
 ## Stack at a glance
@@ -98,6 +106,10 @@ Every deviation from [`docs/brief/original-brief.md`](docs/brief/original-brief.
 | 25 | Model routing summary in the brief | `docs/MODEL_PLAYBOOK.md` is the source of truth (brief's paragraph was replaced) | Nimish's edit |
 | 26 | Terraform state not specified | S3 backend with native lock file (no DynamoDB); CI applies via GitHub OIDC with manual approval | Current best practice, no long-lived keys |
 | 27 | Tasks/coordination not specified | GitHub Issues + Projects board with Triage column and S1-S4 bug severities; Discord bug posts flow into issues | Nimish's follow-up ask |
+| 28 | Not specified | **Token efficiency is a permanent requirement**: feature-based architecture + feature map, LESSONS log, affected-tests runner, quiet logs, skills, token tracking, benchmark protocol | Nimish's follow-up ask |
+| 29 | Not specified | **Code index on now**: Serena MCP (free, local, Go/GDScript/Python/Terraform) via `.mcp.json`, plus a stdlib fallback index (`scripts/ai/repo_map.py`) for any tool. Semantic/vector search deferred until benchmarks justify it | Evaluated existing MCPs before building; "don't overengineer" |
+| 30 | Apple org enrollment implied | Apple **Individual** enrollment now; LLC + Organization before the public paid launch. Google personal accounts need 12 testers x 14 days closed testing | Faster start; legal entity needed later anyway |
+| 31 | Not specified | Account model: personal GitHub accounts in a company GitHub org; company-owned services on role emails (Cloudflare Email Routing); AWS Identity Center per person; shared password manager; form an LLC before org store enrollment | Nimish's follow-up ask |
 
 ## Contact
 

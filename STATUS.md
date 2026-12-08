@@ -16,11 +16,14 @@ Last updated: 2026-12-08 by Claude (Phase 1 PR).
 | D4 | Ownership split in `docs/HANDOFF.md` §1 | Confirm or edit |
 | D5 | Monthly budget caps: staging $250, prod $1,500 at soft launch | Confirm |
 | D6 | Claude Team plan: switch now or later? (`docs/claude-team-migration.md`) | Switch before Phase 2 so both engineers share one org |
+| D7 | Form an LLC now or later? (`docs/BUILD_GUIDE.md` §3a) | Start Apple as Individual now; form LLC before the public paid launch and move stores to Organization |
 
 ## Owner actions (start now: long lead times)
 
-- [ ] Apple Developer Program (org) + D-U-N-S number
-- [ ] Google Play Console (org account)
+- [ ] Apple Developer Program (Individual now; Organization + D-U-N-S after LLC)
+- [ ] Role emails on the domain via Cloudflare Email Routing (`admin@`, `billing@`, `dev@`, `support@`, `security@`)
+- [ ] Each engineer: install Serena once (`docs/TOKEN_EFFICIENCY.md` setup)
+- [ ] Google Play Console (personal account needs 12 testers x 14 days closed test; recruit testers early)
 - [ ] Buy `sunscorch.com` (Cloudflare Registrar); trademark search for "Sunscorch"
 - [ ] Create AWS Organization (management, staging, prod), IAM Identity Center, root MFA
 - [ ] Turn on "Receive Billing Alerts" in each AWS account's Billing preferences
@@ -55,4 +58,5 @@ None yet.
 
 ## Done
 
+- 2026-12-08: Token-efficient AI dev setup (feature map, LESSONS, Serena code index, repo_map, affected tests, quiet logs, skills, token report, benchmarks); account ownership model.
 - 2026-12-08: Phase 1 GDD, blueprint, security plan, topology, skeleton Terraform (validated offline), repo layout, CLAUDE.md, handoff docs.

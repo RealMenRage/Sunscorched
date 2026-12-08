@@ -21,6 +21,9 @@ Newest first. Format: date, decision, why, status (proposed / approved / superse
 | 2026-12-08 | No Slack; Discord staff category + GitHub | 2-person team | Proposed |
 | 2026-12-08 | Single region us-east-1 for v1, separate AWS accounts per env | Cost, blast radius | Proposed |
 | 2026-12-08 | Model routing per `docs/MODEL_PLAYBOOK.md` | Nimish's instruction | Approved |
+| 2026-12-08 | Token efficiency is a permanent development requirement (CLAUDE.md rule 11) | Nimish's instruction | Approved |
+| 2026-12-08 | Serena MCP code index on now; stdlib `repo_map.py` fallback; semantic search only when benchmarks justify | Nimish: turn it on now, don't overengineer | Approved |
+| 2026-12-08 | Accounts: personal identities in company-owned services; LLC before org store enrollment; Apple Individual to start | Nimish's question; standard practice | Proposed (D7) |
 
 ## Open questions
 

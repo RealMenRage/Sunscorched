@@ -39,6 +39,7 @@ That makes work reproducible, reviewable by the second engineer, and independent
 | Discord | Server setup | No official connector | Not needed: `apply.py` + bot token as a GitHub secret. Optional: Claude's Discord channel plugin for chatting with Claude from Discord |
 | Godot MCP | Run editor, screenshots, scene inspection | Not connected; local-only tools (e.g. `Coding-Solo/godot-mcp`, `hi-godot/godot-ai`) | Optional. Needs Godot on Nimish's computer + a Remote Control session. Third-party code: security-review before install (R-tools below) |
 | Blender MCP | Asset generation | Not connected; local-only (`ahujasid/blender-mcp`) | Optional, same as Godot MCP. Note: it can execute arbitrary Python in Blender; only enable while in use |
+| Serena (code index MCP) | Symbol search, references, symbolic edits; saves tokens | **On**: `.mcp.json` in repo; each engineer installs Serena once | `docs/TOKEN_EFFICIENCY.md` setup [N][E] |
 | Slack | Team chat | Not needed (see §6) | none |
 | Claude Code GitHub Action | AI bug triage PRs, PR review | Not installed | Install Claude GitHub App + Action in Phase 2b [N] |
 
@@ -46,8 +47,8 @@ That makes work reproducible, reviewable by the second engineer, and independent
 
 | # | Service | Cost | Who | Notes |
 |---|---|---|---|---|
-| 1 | Apple Developer Program (organization) | $99/yr | [N] | Needs a D-U-N-S number for an org account (free, 1-2 weeks). Start now: it is the longest lead time. |
-| 2 | Google Play Console | $25 once | [N] | Org account; identity verification. New personal accounts must run a 12-tester, 14-day closed test before production; org accounts are exempt. |
+| 1 | Apple Developer Program | $99/yr | [N] | **Individual** enrollment is fine to start (no company needed; the seller name shown is your legal name). Move to **Organization** (needs a legal entity + free D-U-N-S number, 1-2 weeks) before the public paid launch. Apple supports converting an individual account to an organization. |
+| 2 | Google Play Console | $25 once | [N] | Personal accounts (created after Nov 2023) must run a closed test with **at least 12 testers for 14 days** before production access; plan alpha testers for that. Organization accounts (D-U-N-S) skip this. |
 | 3 | AWS (Organizations: management, staging, prod) | usage | [N] | Enable IAM Identity Center; hardware MFA on root. |
 | 4 | Cloudflare | Free → Pro $25/mo at soft launch; Workers Paid $5/mo | [N] | Already have an account (Cobble). Separate account or at least separate zone for Sunscorch. |
 | 5 | Domain `sunscorch.com` (+ `.gg` optional) | ~$10-40/yr | [N] | Check availability; register at Cloudflare Registrar. |
@@ -64,6 +65,31 @@ That makes work reproducible, reviewable by the second engineer, and independent
 | 16 | Trademark search / filing for "Sunscorch" | $250-350/class USPTO | [N] | Search USPTO/EUIPO before store listing; class 9 + 41. |
 | 17 | Pen-test vendor | $4-10k | [N] | Before soft launch. |
 | 18 | Heroic Labs (optional) | Paid | later | Only if we move to Heroic Cloud / Enterprise. |
+
+## 3a. Whose accounts? (ownership model)
+
+Short answer: **personal identities, company-owned services.** Each person logs in as themselves; the services the game depends on belong to the company, not to one person's private email.
+
+| What | Owned by | How |
+|---|---|---|
+| GitHub | Each person's **personal** GitHub account, as members of a **GitHub organization** that owns the repos | Create org (e.g. `sunscorch-studio`), transfer `Sunscorched` into it, require 2FA |
+| Company email | Role addresses on the game domain: `admin@`, `billing@`, `dev@`, `support@`, `security@` | **Cloudflare Email Routing** (free, forwards to your inboxes) to start; Google Workspace (~$7/user/mo) if you need real mailboxes/shared calendars |
+| AWS | Root on `admin@` (hardware MFA, locked away). Daily work via **IAM Identity Center** users, one per person. **No shared IAM users, no access keys** | AWS Organizations: management + staging + prod accounts |
+| Cloudflare | Account on `admin@`; each person invited as a **member** with their own login | Roles: both Admin now, narrow later |
+| Apple Developer | Individual now (Nimish), then Organization under the company; add the engineer as Admin/Developer in App Store Connect | `billing@` for the Apple account email once org |
+| Google Play Console | Developer account on `admin@`; each person invited as a user | |
+| Discord | Server owned by Nimish's account (Discord requires a person); bot application owned by a **Developer Team** both of you are in | Developer Portal → Teams |
+| ElevenLabs, Firebase/GCP, Resend, domain registrar | `admin@` / `billing@` with invites for each person where supported | |
+| Claude | Team plan org; each person their own seat | `docs/claude-team-migration.md` |
+| Passwords and recovery codes | **Shared password manager org** (Bitwarden Teams or 1Password Teams), vault "Sunscorch" | Every shared login, recovery code, and root MFA backup lives here |
+
+Rules:
+
+- **2FA everywhere, passkeys or hardware keys preferred.** Recovery codes in the vault, never in email or chat.
+- No shared logins for daily work. Shared accounts (root, registrar, Apple) are break-glass only.
+- Paid subscriptions on a company card once the company exists.
+- **Form an LLC (or local equivalent) before store enrollment as an organization and before taking real money.** It gives liability protection, a D-U-N-S number, company-owned store accounts, and clean IP ownership. Also sign a simple IP assignment / contributor agreement between both engineers and the company. A lawyer or a formation service can handle both; this is not legal advice.
+- **Offboarding checklist** (anyone leaving): remove from GitHub org, AWS Identity Center, Cloudflare, App Store Connect, Play Console, Discord staff role and Developer Team, password manager; rotate every secret they could read (`docs/HANDOFF.md` §7).
 
 ## 4. Downloads and dependencies
 
@@ -86,6 +112,8 @@ That makes work reproducible, reviewable by the second engineer, and independent
 | Xcode (Mac required for iOS export) | latest | Apple | |
 | Android Studio + SDK/NDK, JDK 17 | per Godot 4.6 docs | Google | |
 | Asset kits | Kenney, Quaternius, Poly Haven | their sites | CC0 |
+| Serena | 2.1.0 | `uv tool install -p 3.13 serena-agent==2.1.0` | GPL-3.0 (dev tool only) |
+| uv | latest | docs.astral.sh/uv | MIT/Apache |
 
 Rule: every third-party plugin gets a pinned version, a checksum in `client/addons/VERSIONS.md`, and a quick review (who maintains it, last release, open security issues).
 

@@ -1,0 +1,16 @@
+{
+  "_comment": "Path prefix -> commands for affected tests. Most specific prefix wins; every match runs. Add a row when a feature gets tests. Commands run from the repo root.",
+  "rules": [
+    {"prefix": "scripts/banned_terms.txt", "run": ["python3 scripts/check_banned_terms.py"]},
+    {"prefix": "client/", "run": ["python3 scripts/check_banned_terms.py client"]},
+    {"prefix": "backend/", "run": ["python3 scripts/check_banned_terms.py backend"]},
+    {"prefix": "website/", "run": ["python3 scripts/check_banned_terms.py website"]},
+    {"prefix": "community/", "run": ["python3 scripts/check_banned_terms.py community", "python3 -c \"import json;json.load(open('community/discord/server.json'))\""]},
+    {"prefix": "infra/terraform/", "run": ["tofu fmt -check -recursive infra/terraform"]},
+    {"prefix": "scripts/ai/", "run": ["python3 -m unittest discover -s scripts/ai/tests -q"]},
+    {"prefix": "backend/nakama/features/", "run": ["cd backend/nakama && go test ./features/{feature}/..."]},
+    {"prefix": "backend/services/", "run": ["cd backend/services/{feature} && go test ./..."]},
+    {"prefix": "client/features/", "run": ["godot --headless --path client -s addons/gut/gut_cmdln.gd -gdir=res://features/{feature} -gexit"]}
+  ],
+  "full_suite": ["python3 scripts/check_banned_terms.py", "tofu fmt -check -recursive infra/terraform", "python3 -m unittest discover -s scripts/ai/tests -q"]
+}

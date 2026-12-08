@@ -24,6 +24,8 @@ jobs:
           git checkout -q FETCH_HEAD
       - name: Banned terms (IP guardrails)
         run: python3 scripts/check_banned_terms.py
+      - name: AI tooling tests
+        run: python3 -m unittest discover -s scripts/ai/tests -q
       - name: Secret scan (gitleaks, working tree)
         run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.24.3 dir /repo --redact -v
 

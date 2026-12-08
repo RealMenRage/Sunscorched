@@ -1,0 +1,16 @@
+# Serena project config (shared). Local overrides go in .serena/project.local.yml (git-ignored).
+# Full option reference: Serena's project.template.yml. See docs/TOKEN_EFFICIENCY.md.
+project_name: "sunscorch"
+# First entry is the default/fallback server. gdscript needs the Godot editor open on client/.
+language_servers: ["go", "python", "terraform", "gdscript", "markdown", "yaml", "json", "bash"]
+encoding: "utf-8"
+ignore_all_files_in_gitignore: true
+ls_workspace_folders: ["."]
+ignored_paths:
+  - ".cache/**"
+  - "client/.godot/**"
+  - "client/assets/**"
+  - "**/vendor/**"
+  - "**/node_modules/**"
+read_only: false
+initial_prompt: "Sunscorch repo. Follow CLAUDE.md. Use docs/ARCHITECTURE.md feature map first, then symbol tools; read whole files only when needed. Record verified findings in docs/LESSONS.md."

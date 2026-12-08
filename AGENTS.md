@@ -1,13 +1,20 @@
 # AGENTS.md
 
-Instructions for any AI coding agent (Codex, Cursor, Copilot, Gemini, etc.) working in this repo.
+Rules for every AI coding agent in this repo (Claude Code, Codex, Cursor, Copilot, Gemini). Full detail: [`CLAUDE.md`](CLAUDE.md); it wins on any difference.
 
-**The rules are in [`CLAUDE.md`](CLAUDE.md). Read it fully before doing anything, and follow its "Session start" steps.** They apply to every tool, not only Claude.
+## Before work
+1. Read `STATUS.md` (phase gate), `docs/MODEL_PLAYBOOK.md` (routing, chat style), `docs/WORKFLOW.md`.
+2. Work only on a claimed GitHub issue. Branch `<area>/<issue#>-<slug>`; PR body `Closes #N`; draft PRs; never merge or deploy.
+3. Critical systems (list in CLAUDE.md): approved `docs/plans/<feature>.md` before code.
 
-Summary (CLAUDE.md wins on any difference):
+## Token efficiency (permanent requirement, `docs/TOKEN_EFFICIENCY.md`)
+- Find code via `docs/ARCHITECTURE.md` → feature README → symbols (Serena MCP, or `python3 scripts/ai/repo_map.py find|deps|rdeps`) → read only needed ranges.
+- Check `docs/LESSONS.md` before investigating; add verified findings after.
+- Long commands: `scripts/ai/run_quiet.sh <cmd>`. Tests: `python3 scripts/ai/affected_tests.py --run` first, full suite (`--full`) once at the end.
+- No subagents for work smaller than its brief. One issue per session.
 
-1. Read `docs/MODEL_PLAYBOOK.md`, `docs/WORKFLOW.md`, `docs/HANDOFF.md`, `STATUS.md` first.
-2. Chat replies: terse "caveman full" style. Repo files, commits, PRs: normal English.
-3. Work only on a claimed GitHub issue; branch `<area>/<issue#>-<slug>`; PR body `Closes #N`.
-4. Respect phase gates in `STATUS.md`. Critical systems need an approved `docs/plans/<feature>.md` before code.
-5. No secrets, no banned terms (`python3 scripts/check_banned_terms.py`), never merge or deploy.
+## Always
+- Chat: terse caveman-full style. Repo files, commits, PRs: normal English.
+- No secrets in git/chat. No banned terms (`python3 scripts/check_banned_terms.py`).
+- Server authority; balance numbers in `backend/config/balance/`; no allocations in Godot process loops.
+- Update `docs/ARCHITECTURE.md` when features move and `docs/decisions.md` when something is decided.

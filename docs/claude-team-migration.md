@@ -25,6 +25,8 @@ Personal-account Projects, chat history and Claude project memory may not move t
 | The original brief (verbatim) | `docs/brief/original-brief.md` |
 | How two people work together | `docs/HANDOFF.md` |
 | Shared Claude Code settings (safe permissions, no secrets) | `.claude/settings.json` |
+| Feature map, verified findings, token rules | `docs/ARCHITECTURE.md`, `docs/LESSONS.md`, `docs/TOKEN_EFFICIENCY.md` |
+| Skills, subagents, code-index MCP config | `.claude/skills/`, `.claude/agents/`, `.mcp.json`, `.serena/project.yml` |
 
 ## Switch checklist
 

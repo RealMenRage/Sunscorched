@@ -1,0 +1,1 @@
+date,task,variant,session,turns,input,cache_write,cache_read,output,cache_hit_pct,success,regressions,expected_files_found,files_opened,notes

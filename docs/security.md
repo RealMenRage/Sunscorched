@@ -32,6 +32,7 @@ The brief had good instincts (server authority, Cloudflare DDoS, receipt validat
 
 ## 3. Identity and access (staff)
 
+- Account ownership model (personal identities, company-owned services, role emails, LLC timing): `docs/BUILD_GUIDE.md` §3a.
 - **Every human account has hardware-key or app-based 2FA**: AWS (IAM Identity Center, no IAM users), Cloudflare, GitHub, Apple Developer, Google Play Console, Discord, domain registrar, ElevenLabs, password manager.
 - Shared credentials live in a password manager (Bitwarden or 1Password Teams) only.
 - AWS: IAM Identity Center with two permission sets (`Admin` for break-glass, `Developer` read + deploy staging). Root accounts: hardware MFA, no access keys, stored offline.
