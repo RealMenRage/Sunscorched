@@ -55,7 +55,7 @@ A task Sonnet failed twice goes back to Opus (playbook "Escalating").
 7. **Client performance:** no allocations or node lookups inside `_process`/`_physics_process`; pool everything; MultiMesh for swarms.
 8. **Claude never merges, never deploys to prod, never touches prod data.** Draft PRs; humans merge.
 9. **Record deviations.** Any change from an approved plan gets a row in README "Changes from initial plan" and, if it is a decision, in `docs/decisions.md`.
-10. **Two-person workflow.** Follow `docs/HANDOFF.md`: claim work in `STATUS.md`, one branch per task, small PRs, update `STATUS.md` in the same PR.
+10. **Two-person workflow.** Follow `docs/WORKFLOW.md` and `docs/HANDOFF.md`: work only on a claimed GitHub issue, one branch per issue, small PRs with `Closes #N`, update `STATUS.md` only when a phase, decision or blocker changes.
 
 ## Commands
 
