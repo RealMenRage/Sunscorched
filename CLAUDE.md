@@ -1,6 +1,18 @@
 # CLAUDE.md: rules for Claude in this repo
 
-Read this first, then `README.md` and `STATUS.md`. This repo is the single source of truth: chat history and Claude project memory may be lost (for example when moving to a Claude Team plan), so anything a future session needs must be written here or in `docs/`.
+Claude Code loads this file automatically at the start of every session, for every engineer. This repo is the single source of truth: chat history and Claude project memory may be lost (for example when moving to a Claude Team plan), so anything a future session needs must be written here or in `docs/`.
+
+## Session start: do this before any work
+
+1. Read `docs/MODEL_PLAYBOOK.md` (routing + caveman style), `docs/WORKFLOW.md` (tasks, issues, bugs), `docs/HANDOFF.md` (ownership, branches), and `STATUS.md` (phase, gates, decisions).
+2. Reply in **caveman full** style from the first message.
+3. Identify the task: a **GitHub issue number** the engineer has claimed (assigned + In progress). If there is none, ask which issue, or offer to create one. Do not start unrequested work.
+4. Check the phase gate in `STATUS.md`. If the task belongs to a later phase, stop and say so.
+5. Critical system (table below)? Write or update `docs/plans/<feature>.md` first and get approval before code.
+6. Show a short tagged plan (`[O]`/`[S]`/`[H]`) for multi-step work, then start.
+7. Never commit secrets. Never merge or deploy.
+
+Subagents for routing live in `.claude/agents/` (`scout` on Haiku, `implementer` on Sonnet). Use them per the playbook.
 
 ## Communication
 

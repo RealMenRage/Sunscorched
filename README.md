@@ -20,11 +20,25 @@ Portrait, one-handed mobile game (iOS + Android): fast arcade runs and 3 skill m
 4. [`docs/BUILD_GUIDE.md`](docs/BUILD_GUIDE.md): every tool, connection, sign-up, download and review
 5. The GDD files for your area (below)
 
+## For AI sessions (both engineers)
+
+Any AI session either of us starts in this repo loads the same rules automatically, so nobody has to paste instructions:
+
+| Tool | File it reads automatically | What it says |
+|---|---|---|
+| Claude Code (CLI, desktop, web, Team plan) | `CLAUDE.md` | "Session start" checklist: read playbook, workflow, handoff, status; caveman full in chat; only work on a claimed issue; check phase gate; plan before code for critical systems; never commit secrets |
+| Claude Code subagents | `.claude/agents/scout.md` (Haiku), `.claude/agents/implementer.md` (Sonnet) | Routing tiers from the playbook |
+| Claude Code permissions | `.claude/settings.json` (shared) | Blocks `apply`/`destroy`, force-push, reading secret files. Personal overrides go in `.claude/settings.local.json` (git-ignored) |
+| Codex, Copilot, Gemini and other agents | `AGENTS.md` | Points to `CLAUDE.md` |
+| Cursor | `.cursor/rules/sunscorch.mdc` | Same rules, always applied |
+
+Good first message to any session: "Take issue #N." The session reads the rules, checks the issue and phase, shows a short tagged plan, then works on a branch and opens a draft PR.
+
 ## Repo map
 
 | Path | What |
 |---|---|
-| `CLAUDE.md` | Rules for Claude sessions (communication style, model routing, phase gates, guardrails) |
+| `CLAUDE.md`, `AGENTS.md`, `.claude/`, `.cursor/rules/` | Rules every AI session loads first (style, routing, phase gates, guardrails) |
 | `STATUS.md` | Current phase, blocking decisions, owner actions |
 | `docs/gdd/01..07` | Game design: world/IP, core loops, combat, outpost/tech/map, cities/clans/seasons/SvS, events/monetization, live-ops/Discord/gift codes/AI triage/compliance |
 | `docs/blueprint/` | Master production blueprint |

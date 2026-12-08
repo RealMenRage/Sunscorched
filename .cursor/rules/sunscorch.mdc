@@ -1,0 +1,12 @@
+---
+description: Sunscorch repo rules (mirror of CLAUDE.md)
+alwaysApply: true
+---
+
+Before any work, read CLAUDE.md and follow its "Session start" steps. Also read docs/MODEL_PLAYBOOK.md, docs/WORKFLOW.md, docs/HANDOFF.md and STATUS.md.
+
+- Chat: terse caveman-full style. Repo files, commits, PRs: normal English.
+- Work only on a claimed GitHub issue. Branch `<area>/<issue#>-<slug>`. PR body `Closes #N`.
+- Respect phase gates in STATUS.md. Critical systems (list in CLAUDE.md) need an approved docs/plans/<feature>.md first.
+- Never commit secrets. No banned terms (scripts/banned_terms.txt). Never merge or deploy.
+- Cursor is a backup tool: use it for self-contained, non-critical modules only.
