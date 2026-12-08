@@ -12,15 +12,20 @@ jobs:
   guardrails:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+      # The repo uses SHA-256 object format, which actions/checkout@v4 cannot fetch.
+      - name: Checkout (SHA-256 repo)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}"
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic ${AUTH}" fetch -q --depth=1 origin "${GITHUB_SHA}"
+          git checkout -q FETCH_HEAD
       - name: Banned terms (IP guardrails)
         run: python3 scripts/check_banned_terms.py
-      - name: Secret scan
-        uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Secret scan (gitleaks, working tree)
+        run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.24.3 dir /repo --redact -v
 
   terraform:
     runs-on: ubuntu-latest
@@ -28,7 +33,16 @@ jobs:
       matrix:
         dir: [infra/terraform/envs/staging, infra/terraform/envs/prod, infra/terraform/bootstrap]
     steps:
-      - uses: actions/checkout@v4
+      # The repo uses SHA-256 object format, which actions/checkout@v4 cannot fetch.
+      - name: Checkout (SHA-256 repo)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}"
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic ${AUTH}" fetch -q --depth=1 origin "${GITHUB_SHA}"
+          git checkout -q FETCH_HEAD
       - uses: opentofu/setup-opentofu@v1
         with:
           tofu_version: 1.10.7
@@ -42,11 +56,15 @@ jobs:
   iac-scan:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # The repo uses SHA-256 object format, which actions/checkout@v4 cannot fetch.
+      - name: Checkout (SHA-256 repo)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}"
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic ${AUTH}" fetch -q --depth=1 origin "${GITHUB_SHA}"
+          git checkout -q FETCH_HEAD
       - name: Trivy config scan (report only in Phase 1)
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          scan-type: config
-          scan-ref: infra/terraform
-          exit-code: "0"
-          severity: HIGH,CRITICAL
+        run: docker run --rm -v "$PWD:/src" aquasec/trivy:0.58.2 config /src/infra/terraform --severity HIGH,CRITICAL --exit-code 0
