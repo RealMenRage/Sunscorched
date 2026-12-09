@@ -16,9 +16,11 @@ Playable offline. No Nakama ticket/rewards yet. Balance from `backend/config/bal
 godot --path client
 # boot title → Start Run (auto-advances) → expedition_run.tscn
 # Drag in the lower half of the screen to steer; squad auto-fires.
+# Pause lives bottom-right (thumb zone). End summary uses ScrollContainer.
 ```
 
-Headless smoke: `godot --headless --path client --quit-after 5`
+Headless smoke: `godot --headless --path client --quit-after 5`  
+Touch HUD smoke: `godot --headless --path client --script res://tools/smoke_touch_hud.gd`
 
 Trail util smoke: `godot --headless --path client --script res://tools/smoke_expedition_vfx.gd`
 

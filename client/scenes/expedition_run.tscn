@@ -260,40 +260,38 @@ layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_left = 24.0
-offset_top = 24.0
+offset_top = 28.0
 offset_right = -24.0
-offset_bottom = 96.0
+offset_bottom = 108.0
 grow_horizontal = 2
-theme_override_constants/separation = 24
+mouse_filter = 2
+theme_override_constants/separation = 28
 
 [node name="SquadLabel" type="Label" parent="HUD/Root/TopBar"]
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_filter = 2
 theme_override_colors/font_color = Color(0.96, 0.88, 0.7, 1)
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 34
 text = "Squad 8"
 
 [node name="TimeLabel" type="Label" parent="HUD/Root/TopBar"]
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_filter = 2
 theme_override_colors/font_color = Color(0.96, 0.88, 0.7, 1)
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 34
 text = "100s"
 horizontal_alignment = 1
 
 [node name="DistLabel" type="Label" parent="HUD/Root/TopBar"]
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_filter = 2
 theme_override_colors/font_color = Color(0.96, 0.88, 0.7, 1)
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 34
 text = "0m"
 horizontal_alignment = 2
-
-[node name="PauseButton" type="Button" parent="HUD/Root/TopBar"]
-custom_minimum_size = Vector2(140, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "Pause"
 
 [node name="BossBar" type="ProgressBar" parent="HUD/Root"]
 visible = false
@@ -301,10 +299,11 @@ layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_left = 80.0
-offset_top = 110.0
+offset_top = 120.0
 offset_right = -80.0
-offset_bottom = 142.0
+offset_bottom = 168.0
 grow_horizontal = 2
+mouse_filter = 2
 max_value = 100.0
 value = 100.0
 show_percentage = false
@@ -316,16 +315,36 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -300.0
-offset_top = -220.0
-offset_right = 300.0
-offset_bottom = -140.0
+offset_left = -420.0
+offset_top = -280.0
+offset_right = 420.0
+offset_bottom = -180.0
 grow_horizontal = 2
 grow_vertical = 0
+mouse_filter = 2
 theme_override_colors/font_color = Color(0.9, 0.78, 0.55, 0.85)
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 28
 text = "Drag in lower half to steer"
 horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="PauseButton" type="Button" parent="HUD/Root"]
+custom_minimum_size = Vector2(168, 72)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -216.0
+offset_top = -140.0
+offset_right = -24.0
+offset_bottom = -44.0
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 0
+theme_override_font_sizes/font_size = 30
+text = "Pause"
 
 [node name="PauseDim" type="ColorRect" parent="HUD/Root"]
 visible = false
@@ -346,16 +365,27 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -260.0
-offset_top = -160.0
-offset_right = 260.0
-offset_bottom = 160.0
+offset_left = -300.0
+offset_top = -240.0
+offset_right = 300.0
+offset_bottom = 240.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="EndLabel" type="Label" parent="HUD/Root/EndPanel"]
+[node name="EndScroll" type="ScrollContainer" parent="HUD/Root/EndPanel"]
+custom_minimum_size = Vector2(0, 400)
 layout_mode = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+scroll_deadzone = 16
+
+[node name="EndLabel" type="Label" parent="HUD/Root/EndPanel/EndScroll"]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
 theme_override_font_sizes/font_size = 34
 text = "Run complete"
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3

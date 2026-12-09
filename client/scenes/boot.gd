@@ -15,6 +15,12 @@ func _ready() -> void:
 	_apply_local_config()
 	_connect_backend()
 	_start_btn.visible = false
+	TouchChrome.apply_button(_start_btn)
+	if _title != null:
+		_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if _subtitle != null:
+		_subtitle.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	TouchChrome.apply_hint_label(_status)
 	_start_btn.pressed.connect(_go_expedition)
 	_status.text = "Warming amber cells…"
 	Telemetry.track(&"boot_ready")
