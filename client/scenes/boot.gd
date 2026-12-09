@@ -45,8 +45,10 @@ func _connect_backend() -> void:
 func _show_start() -> void:
 	_status.text = "Local vertical slice — no server rewards yet"
 	_start_btn.visible = true
-	# Auto-advance so headless / smoke still reaches the run scene.
-	get_tree().create_timer(0.8).timeout.connect(_go_expedition)
+	# Headless: skip the extra delay so --quit-after / CI does not race the title beat.
+	# Windowed: short auto-advance so playtesters reach the canyon without a click.
+	var delay: float = 0.05 if DisplayServer.get_name() == "headless" else 0.8
+	get_tree().create_timer(delay).timeout.connect(_go_expedition)
 
 
 func _go_expedition() -> void:

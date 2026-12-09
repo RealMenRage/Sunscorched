@@ -6,13 +6,27 @@ Portrait vertical arcade shooter. Rig drives up a canyon; one-thumb drag steers;
 
 Playable offline. No Nakama ticket/rewards yet. Balance from `backend/config/balance/expedition.json`.
 
+### Run steps
+
+1. Install Godot **4.6.stable** (`client/.godot-version`). Export `GODOT_BIN` if needed.
+2. From repo root: `godot --path client` (or `"$GODOT_BIN" --path client`).
+3. Boot title auto-advances into `scenes/expedition_run.tscn`.
+4. Drag in the lower half to steer; squad auto-fires; Pause is on the HUD.
+5. Gates change squad size from JSON; boss appears near `boss_at_sec`.
+
 ```bash
 godot --path client
-# boot title → Start Run (auto-advances) → expedition_run.tscn
-# Drag in the lower half of the screen to steer; squad auto-fires.
 ```
 
-Headless smoke: `godot --headless --path client --quit-after 5`
+### Headless smoke
+
+```bash
+./client/tools/run_smoke_expedition.sh
+# or:
+godot --headless --path client --script res://tools/smoke_expedition.gd
+```
+
+The smoke script loads balance, instantiates the canyon scene (no `change_scene` race), waits for `run_started` (5s timeout), checks node/script graph + start squad, then asserts distance/time advance. Exit `0` = OK.
 
 ## Public interface
 
@@ -38,3 +52,5 @@ Headless smoke: `godot --headless --path client --quit-after 5`
 - Zero heap alloc and zero `get_node` in `_process` / `_physics_process`.
 - Jolt for collision queries only; bullets use analytic hit tests.
 - Balance numbers stay in `expedition.json`, never hardcoded magnitudes in scripts.
+- Balance path: `ExpeditionBalanceLoader.resolve_abs_path()` walks `res://` → repo root. Smoke prints the resolved path on every run.
+- Exact `get_stage(balance, stage_id)` with a non-empty id does **not** silently fall back to stages[0] (avoids hiding typos).
