@@ -1,0 +1,69 @@
+# Apply path for Phase 2a (backlog #6). Plan runs on every PR via ci.yml validate.
+# Apply is manual + environment approval only — agents never apply.
+name: terraform-apply
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: GitHub Environment (staging or prod)
+        required: true
+        type: choice
+        options: [staging, prod]
+      confirm:
+        description: Type apply to confirm
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require explicit confirm
+        run: |
+          if [ "${{ inputs.confirm }}" != "apply" ]; then
+            echo "Refusing: set confirm=apply"
+            exit 1
+          fi
+
+  apply:
+    needs: guard
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    defaults:
+      run:
+        working-directory: infra/terraform/envs/${{ inputs.environment }}
+    steps:
+      - name: Checkout (SHA-256 repo)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}"
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic ${AUTH}" fetch -q --depth=1 origin "${GITHUB_SHA}"
+          git checkout -q FETCH_HEAD
+        working-directory: ${{ github.workspace }}
+
+      - uses: opentofu/setup-opentofu@v1
+        with:
+          tofu_version: 1.10.7
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_OIDC_ROLE_ARN }}
+          aws-region: us-east-1
+
+      - name: Init
+        run: tofu init -input=false
+
+      - name: Plan
+        run: tofu plan -input=false -out=tfplan
+
+      - name: Apply
+        run: tofu apply -input=false tfplan

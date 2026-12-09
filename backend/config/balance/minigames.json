@@ -1,0 +1,80 @@
+{
+  "_comment": "Arcade mini-games from docs/gdd/02-core-loops.md. Daily full-reward allowance then 20%; gems from drilling capped.",
+  "version": 1,
+  "daily_full_reward_allowance_per_mode": 10,
+  "post_allowance_reward_mult": 0.2,
+  "session_duration_sec": [60, 120],
+  "modes": {
+    "convoy_defense": {
+      "id": "convoy_defense",
+      "name": "Canyon Convoy Defense",
+      "scene": "res://features/minigames/convoy_defense/convoy_defense.tscn",
+      "unlock_citadel": 1,
+      "ftue_after_run": 2,
+      "duration_sec": 90,
+      "turret_mount_max": 4,
+      "turret_types": ["harpoon", "arc_caster", "mortar", "flak"],
+      "rewards": {
+        "primary": "alloy",
+        "secondary": "blueprints",
+        "by_citadel": {
+          "1": { "alloy": 30, "blueprints": 1 },
+          "10": { "alloy": 90, "blueprints": 2 },
+          "30": { "alloy": 220, "blueprints": 4 }
+        }
+      }
+    },
+    "laser_drilling": {
+      "id": "laser_drilling",
+      "name": "Deep-Core Laser Drilling",
+      "scene": "res://features/minigames/laser_drilling/laser_drilling.tscn",
+      "unlock_citadel": 3,
+      "duration_sec": 75,
+      "heat_rise_per_sec": 0.12,
+      "vent_cool_per_sec": 0.35,
+      "overheat_forfeit_unbanked": true,
+      "gem_payout_by_depth": [
+        { "depth": 1, "gems": 0 },
+        { "depth": 3, "gems": 1 },
+        { "depth": 5, "gems": 2 },
+        { "depth": 8, "gems": 4 },
+        { "depth": 12, "gems": 6 }
+      ],
+      "daily_gem_cap": 20,
+      "rewards": {
+        "primary": "amber_cells",
+        "secondary": "gems",
+        "by_citadel": {
+          "3": { "amber_cells": 25 },
+          "10": { "amber_cells": 70 },
+          "30": { "amber_cells": 180 }
+        }
+      }
+    },
+    "glider_run": {
+      "id": "glider_run",
+      "name": "Dust-Glider Supply Run",
+      "scene": "res://features/minigames/glider_run/glider_run.tscn",
+      "unlock_citadel": 4,
+      "duration_sec": 100,
+      "thermal_climb_rate": 4.5,
+      "rewards": {
+        "primary": "water",
+        "secondary": "hero_xp",
+        "by_citadel": {
+          "4": { "water": 80, "hero_xp": 15 },
+          "10": { "water": 180, "hero_xp": 40 },
+          "30": { "water": 420, "hero_xp": 100 }
+        }
+      },
+      "weekly_clan_ghost_race": true
+    }
+  },
+  "arcade_hall_reward_tier_mult": {
+    "1": 1.0,
+    "5": 1.15,
+    "10": 1.3,
+    "15": 1.45,
+    "20": 1.6
+  }
+}

@@ -1,0 +1,37 @@
+; Engineered for Godot 4.6.stable. Do not bump without updating .godot-version and CI.
+
+config_version=5
+
+[application]
+
+config/name="Sunscorch"
+config/description="Portrait one-handed arcade runs feeding a 4X outpost meta."
+run/main_scene="res://scenes/boot.tscn"
+config/features=PackedStringArray("4.6", "Mobile")
+config/icon="res://icon.svg"
+
+[autoload]
+
+PoolManager="*res://core/pool_manager.gd"
+NakamaClient="*res://core/net/nakama_client.gd"
+Telemetry="*res://core/telemetry/telemetry.gd"
+RemoteConfig="*res://core/config/remote_config.gd"
+
+[display]
+
+window/size/viewport_width=1080
+window/size/viewport_height=1920
+window/size/window_width_override=540
+window/size/window_height_override=960
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/handheld/orientation=1
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true

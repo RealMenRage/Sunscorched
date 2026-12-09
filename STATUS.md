@@ -1,14 +1,14 @@
 # STATUS
 
-Last updated: 2026-12-09 by Claude (Phase 1 pushed to main at Nimish's request).
+Last updated: 2026-12-09 by Cursor agent (Phase 2 approved; code-only buildout on `cursor/phase2-code-buildout-2119`).
 
 ## Current phase
 
-**Phase 1: plan + repo skeleton — done, on `main` (2026-12-09).** Nothing is provisioned. Phase 2 starts only after written approval (see `docs/blueprint/MASTER_BLUEPRINT.md` §6).
+**Phase 2a: infra foundation + local/backend scaffolds — in progress.** Phase 2 written approval recorded 2026-12-09 (Nimish in chat). Nothing cloud-applied yet: humans still own AWS/Cloudflare apply, budgets-first, and account sign-ups. Code/docs land as draft PRs.
 
 ## Decisions
 
-Approved 2026-12-08 by Nimish: D1, D2, D3 (React), D5 (lean budget). D7 deferred. Still open: D4, D6.
+Approved 2026-12-08 by Nimish: D1, D2, D3 (React), D5 (lean budget). D7 deferred. **Phase 2 start approved 2026-12-09.** Still open: D4, D6.
 
 | # | Question | Recommendation |
 |---|---|---|
@@ -41,18 +41,17 @@ Day-to-day tasks live on the GitHub Projects board once it is set up (`docs/WORK
 
 | Task | Owner | Branch | Notes |
 |---|---|---|---|
-| None | | | |
+| Human review of draft `docs/plans/*` + merge Phase 2 scaffold PR | Nimish | `cursor/phase2-code-buildout-2119` | Code-only; no cloud apply |
 
-## Next up (Phase 2a, after approval)
+## Next up (Phase 2a)
 
 | Task | Tier | Owner |
 |---|---|---|
-| `docs/plans/backend-sharding.md` | [O] | Claude |
-| `docs/plans/data-model.md` | [O] | Claude |
+| Human review + approve draft plans in `docs/plans/` | Human | Nimish |
 | Terraform bootstrap (state bucket, OIDC role) per account | [O] + human apply | Nimish |
 | Apply `module.budgets` first, confirm alert emails | human | Nimish |
 | CI plan/apply workflow with GitHub Environments | [S] | Claude |
-| Local dev stack (`backend/docker-compose.yml`) working | [S] | Engineer |
+| Owner sign-ups (Apple, Play, domain, AWS Org, vault) | Human | Nimish |
 
 ## Blocked
 
@@ -60,6 +59,8 @@ None yet.
 
 ## Done
 
+- 2026-12-09: Phase 2 scaffolds on `cursor/phase2-code-buildout-2119`: 11 critical plans (draft), local docker compose + Nakama/Go stubs, Godot 4.6 client scaffold, React website, Discord `apply.py`, terraform-apply workflow (manual only).
+- 2026-12-09: Phase 2 written approval (Nimish); code-only buildout started (no cloud apply).
 - 2026-12-09: Phase 1 pushed to `main` (PR #1) on Nimish's written instruction.
 - 2026-12-09: Lean 12-month budget (`docs/BUDGET.md`) and matching Terraform sizing; website plan switched to React; D1/D2/D3/D5 recorded.
 - 2026-12-08: Token-efficient AI dev setup (feature map, LESSONS, Serena code index, repo_map, affected tests, quiet logs, skills, token report, benchmarks); account ownership model.

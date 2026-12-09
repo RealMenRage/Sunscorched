@@ -1,0 +1,168 @@
+{
+  "_comment": "Three research branches from docs/gdd/04. Lean starter nodes; full ~40/branch lands with economy plan approval.",
+  "version": 1,
+  "tech_lab_tier_gate": {
+    "1": 1,
+    "2": 3,
+    "3": 5,
+    "4": 8,
+    "5": 10,
+    "6": 14,
+    "7": 18,
+    "8": 22,
+    "9": 26,
+    "10": 30
+  },
+  "branches": {
+    "frontier_economy": {
+      "name": "Frontier Economy",
+      "nodes": [
+        {
+          "id": "fe_gather_1",
+          "name": "Gathering Speed I",
+          "tier": 1,
+          "cost_amber": 40,
+          "cost_alloy": 20,
+          "time_seconds": 300,
+          "effect": { "gather_speed": 0.03 }
+        },
+        {
+          "id": "fe_convoy_load_1",
+          "name": "Convoy Load I",
+          "tier": 1,
+          "cost_amber": 50,
+          "cost_alloy": 25,
+          "time_seconds": 360,
+          "effect": { "convoy_load": 0.05 }
+        },
+        {
+          "id": "fe_build_speed_1",
+          "name": "Build Speed I",
+          "tier": 2,
+          "requires": ["fe_gather_1"],
+          "cost_amber": 80,
+          "cost_alloy": 40,
+          "time_seconds": 600,
+          "effect": { "build_speed": 0.03 }
+        },
+        {
+          "id": "fe_warehouse_1",
+          "name": "Warehouse Protection I",
+          "tier": 2,
+          "requires": ["fe_convoy_load_1"],
+          "cost_amber": 90,
+          "cost_alloy": 45,
+          "time_seconds": 720,
+          "effect": { "warehouse_protection": 0.05 }
+        },
+        {
+          "id": "fe_patrol_cap_1",
+          "name": "Convoy Patrol Cap I",
+          "tier": 3,
+          "requires": ["fe_build_speed_1"],
+          "cost_amber": 140,
+          "cost_alloy": 70,
+          "time_seconds": 1200,
+          "effect": { "convoy_patrol_hours": 1 }
+        }
+      ]
+    },
+    "outpost_defense": {
+      "name": "Outpost Defense",
+      "nodes": [
+        {
+          "id": "od_medbay_cap_1",
+          "name": "Med-Bay Capacity I",
+          "tier": 1,
+          "cost_amber": 45,
+          "cost_alloy": 20,
+          "time_seconds": 300,
+          "effect": { "medbay_capacity": 0.05 }
+        },
+        {
+          "id": "od_wall_hp_1",
+          "name": "Wall HP I",
+          "tier": 1,
+          "cost_amber": 50,
+          "cost_alloy": 30,
+          "time_seconds": 360,
+          "effect": { "wall_hp": 0.05 }
+        },
+        {
+          "id": "od_garrison_def_1",
+          "name": "Garrison DEF I",
+          "tier": 2,
+          "requires": ["od_wall_hp_1"],
+          "cost_amber": 90,
+          "cost_alloy": 50,
+          "time_seconds": 720,
+          "effect": { "garrison_def": 0.04 }
+        },
+        {
+          "id": "od_breach_shield_1",
+          "name": "Breach Shield Duration I",
+          "tier": 3,
+          "requires": ["od_medbay_cap_1", "od_garrison_def_1"],
+          "cost_amber": 160,
+          "cost_alloy": 80,
+          "time_seconds": 1800,
+          "effect": { "breach_shield_extra_minutes": 30, "max_extra_hours": 2 }
+        }
+      ]
+    },
+    "wasteland_warfare": {
+      "name": "Wasteland Warfare",
+      "nodes": [
+        {
+          "id": "ww_atk_1",
+          "name": "Troop ATK I",
+          "tier": 1,
+          "cost_amber": 55,
+          "cost_alloy": 30,
+          "time_seconds": 400,
+          "effect": { "troop_atk": 0.03 }
+        },
+        {
+          "id": "ww_tier_unlock_t4",
+          "name": "Unlock Troop Tier 4",
+          "tier": 2,
+          "requires": ["ww_atk_1"],
+          "cost_amber": 120,
+          "cost_alloy": 80,
+          "time_seconds": 1800,
+          "effect": { "unlock_troop_tier": 4 }
+        },
+        {
+          "id": "ww_march_speed_1",
+          "name": "March Speed I",
+          "tier": 2,
+          "requires": ["ww_atk_1"],
+          "cost_amber": 100,
+          "cost_alloy": 50,
+          "time_seconds": 900,
+          "effect": { "march_speed": 0.04 }
+        },
+        {
+          "id": "ww_tier_unlock_t7",
+          "name": "Unlock Troop Tier 7",
+          "tier": 5,
+          "requires": ["ww_tier_unlock_t4"],
+          "cost_amber": 400,
+          "cost_alloy": 250,
+          "time_seconds": 7200,
+          "effect": { "unlock_troop_tier": 7 }
+        },
+        {
+          "id": "ww_tier_unlock_t10",
+          "name": "Unlock Troop Tier 10",
+          "tier": 8,
+          "requires": ["ww_tier_unlock_t7"],
+          "cost_amber": 1200,
+          "cost_alloy": 800,
+          "time_seconds": 28800,
+          "effect": { "unlock_troop_tier": 10 }
+        }
+      ]
+    }
+  }
+}

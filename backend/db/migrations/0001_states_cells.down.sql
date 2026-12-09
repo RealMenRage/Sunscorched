@@ -1,0 +1,3 @@
+DROP TABLE IF EXISTS state_cell_map;
+DROP TABLE IF EXISTS states;
+DROP TABLE IF EXISTS realm_cells;

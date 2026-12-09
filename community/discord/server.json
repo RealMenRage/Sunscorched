@@ -1,5 +1,5 @@
 {
-  "_comment": "DESIGN ONLY (Phase 1). Desired state for the Sunscorch Discord, same format as the Gamehost repo's Cobble server.json. Applied in Phase 2 by apply.py (ported from gamehost-platform/community/discord, dry run by default, never deletes). Per-State roles/channels (State 001, #state-001-chat) are created at runtime by the bot when a State opens, from the 'state_template' below.",
+  "_comment": "Desired state for the Sunscorch Discord (same shape as Gamehost Cobble server.json where overlapping). Applied by apply.py (stdlib, Discord REST v10, dry run by default, never deletes). Per-State roles/channels (State 001, #state-001-chat) are created at runtime by the bot when a State opens, from the 'state_template' below. String 'automod' entries are design notes until structured rules are added.",
   "guild": {
     "name": "Sunscorch",
     "description": "Official community for Sunscorch: news, gift codes, clans, States and support.",
