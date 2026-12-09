@@ -16,7 +16,7 @@ Applied today: guild settings, roles, categories, channels, permission overwrite
 
 ```bash
 export DISCORD_BOT_TOKEN=...          # from vault / Developer Portal; never commit
-export DISCORD_GUILD_ID=123456789012345678   # or pass --guild
+export DISCORD_GUILD_ID='<guild-snowflake>'  # or pass --guild <id>
 cd community/discord
 python3 apply.py                      # dry run: create / update / unchanged / unmanaged
 python3 apply.py --apply              # mutate the live server
