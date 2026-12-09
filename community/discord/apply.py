@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
 """Apply community/discord/server.json to a Discord server (REST API v10, stdlib only).
 
-Dry run by default: prints what it would create/update. Add --apply to mutate.
-Idempotent: objects are matched by name; only drifted fields are updated.
-Never deletes anything: extras are reported as "unmanaged".
+Safe by default:
+  - Dry run unless --apply is passed (reads live guild; never mutates).
+  - --apply also needs DISCORD_APPLY_CONFIRM=1 (belt-and-suspenders).
+  - --apply is refused in CI (CI / GITHUB_ACTIONS).
+  - Never deletes; extras report as "unmanaged".
+  - Token only from DISCORD_BOT_TOKEN (never a file, flag, or git).
 
-Token: DISCORD_BOT_TOKEN env only (never a file, flag, or git).
-Guild: --guild or DISCORD_GUILD_ID.
+Idempotent: match by name; only drifted fields update.
 
+  python3 apply.py --validate-only              # offline schema check (no token)
   export DISCORD_BOT_TOKEN=...
   export DISCORD_GUILD_ID=...
-  python3 apply.py                 # dry run
-  python3 apply.py --apply         # mutate
-  python3 apply.py --export        # live guild as server.json-shaped JSON
+  python3 apply.py                              # dry run (default)
+  python3 apply.py --dry-run                    # same as default
+  DISCORD_APPLY_CONFIRM=1 python3 apply.py --apply   # mutate (human only)
+  python3 apply.py --export                     # live guild as server.json shape
 """
 from __future__ import annotations
 
@@ -30,6 +34,8 @@ from pathlib import Path
 API = "https://discord.com/api/v10"
 HERE = Path(__file__).resolve().parent
 MAX_WAIT = 60
+MUTATING = frozenset({"POST", "PUT", "PATCH", "DELETE"})
+APPLY_CONFIRM_VALUES = frozenset({"1", "true", "yes", "on"})
 
 PERM_BITS = {n: i for i, n in enumerate(
     "CREATE_INSTANT_INVITE KICK_MEMBERS BAN_MEMBERS ADMINISTRATOR MANAGE_CHANNELS MANAGE_GUILD ADD_REACTIONS "
@@ -132,9 +138,39 @@ def explain(status, method, path, detail):
 IDEMPOTENT = ("GET", "PUT", "DELETE", "PATCH")
 
 
+def env_truthy(name):
+    return os.environ.get(name, "").strip().lower() in APPLY_CONFIRM_VALUES
+
+
+def in_ci():
+    """True when running under common CI indicators (never mutate from CI)."""
+    for name in ("CI", "GITHUB_ACTIONS", "GITLAB_CI", "BUILDKITE", "CIRCLECI", "TF_BUILD"):
+        val = os.environ.get(name, "").strip().lower()
+        if val and val not in ("0", "false", "no", "off"):
+            return True
+    return False
+
+
+def apply_allowed(want_apply):
+    """Return None if apply is OK, else a human-readable refusal reason."""
+    if not want_apply:
+        return None
+    if in_ci():
+        return (
+            "--apply is refused in CI. Discord mutations are human-only: run locally "
+            "with DISCORD_APPLY_CONFIRM=1 after a dry run."
+        )
+    if not env_truthy("DISCORD_APPLY_CONFIRM"):
+        return (
+            "--apply requires DISCORD_APPLY_CONFIRM=1 (in addition to --apply). "
+            "Default is dry run; nothing was changed."
+        )
+    return None
+
+
 class Discord:
     def __init__(self, token, apply):
-        self.apply = apply
+        self.apply = bool(apply)
         self.dry_n = 0
         self.headers = {
             "Authorization": "Bot " + token,
@@ -143,6 +179,14 @@ class Discord:
         }
 
     def call(self, method, path, body=None):
+        method = method.upper()
+        if not self.apply and method in MUTATING:
+            raise ApiError(
+                0, None,
+                f"Refusing mutating {method} {path} while dry-run (apply=False). "
+                "This is a bug guard; nothing was sent.",
+                method, path,
+            )
         for attempt in range(6):
             try:
                 status, hdrs, raw = http_request(method, API + path, self.headers, body)
@@ -193,10 +237,17 @@ class Discord:
         return self.call("GET", path)
 
     def write(self, method, path, body=None, dry=None):
-        if self.apply:
-            return self.call(method, path, body)
-        self.dry_n += 1
-        return dict(dry or {}, id=f"dry-{self.dry_n}")
+        method = method.upper()
+        if method == "DELETE":
+            raise ApiError(
+                0, None,
+                f"apply.py never deletes ({method} {path}). Extras stay unmanaged.",
+                method, path,
+            )
+        if not self.apply:
+            self.dry_n += 1
+            return dict(dry or {}, id=f"dry-{self.dry_n}")
+        return self.call(method, path, body)
 
 
 def is_dry(i):
@@ -786,14 +837,29 @@ def load_spec(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-def main(argv=None):
+def parse_args(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--guild", help="guild (server) id; default env DISCORD_GUILD_ID")
-    ap.add_argument("--apply", action="store_true", help="make the changes (default is a dry run)")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--apply",
+        action="store_true",
+        help="mutate the live server (also requires DISCORD_APPLY_CONFIRM=1; refused in CI)",
+    )
+    mode.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="plan only: read live guild, print create/update, mutate nothing (default)",
+    )
     ap.add_argument("--export", action="store_true", help="print the live guild in server.json shape and exit")
     ap.add_argument("--config", default=str(HERE / "server.json"))
-    ap.add_argument("--validate-only", action="store_true", help="validate server.json and exit (no network)")
-    args = ap.parse_args(argv)
+    ap.add_argument("--validate-only", action="store_true", help="validate server.json and exit (no network, no token)")
+    return ap.parse_args(argv)
+
+
+def main(argv=None):
+    args = parse_args(argv)
+    want_apply = bool(args.apply) and not args.dry_run
 
     cfg = Path(args.config)
     try:
@@ -805,8 +871,12 @@ def main(argv=None):
         sys.exit(f"config error: {e}")
 
     if args.validate_only:
-        print(f"OK: {cfg} validates")
+        print(f"OK: {cfg} validates (offline; no Discord calls)")
         return 0
+
+    refuse = apply_allowed(want_apply)
+    if refuse:
+        sys.exit(f"error: {refuse}")
 
     token = os.environ.get("DISCORD_BOT_TOKEN", "").strip()
     if not token:
@@ -821,12 +891,17 @@ def main(argv=None):
             "(right-click the server with Developer Mode on)."
         )
 
-    api = Discord(token, args.apply)
+    # Final guard: export and dry-run never enable write path.
+    mutate = want_apply and not args.export
+    api = Discord(token, mutate)
     try:
         if args.export:
             print(json.dumps(export_guild(api, gid), indent=2, ensure_ascii=False))
             return 0
-        print(("APPLYING" if args.apply else "DRY RUN (no changes; add --apply)") + f" for guild {gid}")
+        if mutate:
+            print(f"APPLYING (mutations enabled) for guild {gid}")
+        else:
+            print(f"DRY RUN (no mutations; pass --apply with DISCORD_APPLY_CONFIRM=1) for guild {gid}")
         run = run_all(api, spec, gid)
     except ConfigError as e:
         sys.exit(f"config error: {e}")
@@ -837,8 +912,13 @@ def main(argv=None):
     for action, _, _ in run.log:
         counts[action] = counts.get(action, 0) + 1
     print("\nSummary: " + ", ".join(f"{n} {a}" for a, n in sorted(counts.items())))
-    if not args.apply and (counts.get("create") or counts.get("update")):
-        print("Dry run only. Re-run with --apply to make these changes.")
+    if not mutate and (counts.get("create") or counts.get("update")):
+        print(
+            "Dry run only — server unchanged. To mutate (human, non-CI): "
+            "DISCORD_APPLY_CONFIRM=1 python3 apply.py --apply"
+        )
+    elif mutate:
+        print("Apply finished. Re-run without --apply to confirm the live guild matches.")
     return 0
 
 
