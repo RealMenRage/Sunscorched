@@ -1,4 +1,10 @@
 # Local development stack (Phase 2). Not used in cloud. Dev-only credentials below are intentionally weak.
+#
+# Inter-container bridge TCP is unreliable in some Linux agent/CI hosts (DNS works,
+# connect times out). Nakama therefore reaches Postgres/Valkey via the published
+# host ports through host.docker.internal (Compose host-gateway). On a healthy
+# Docker bridge you can switch those addresses back to service names `postgres`
+# and `valkey` if you prefer.
 services:
   postgres:
     image: postgres:16-alpine
@@ -26,18 +32,27 @@ services:
     depends_on:
       postgres: { condition: service_healthy }
       valkey: { condition: service_healthy }
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     entrypoint:
       - /bin/sh
       - -ecx
       - >
-        /nakama/nakama migrate up --database.address nakama:localdev@postgres:5432/nakama &&
-        exec /nakama/nakama --name local-c01 --database.address nakama:localdev@postgres:5432/nakama
+        /nakama/nakama migrate up --database.address nakama:localdev@host.docker.internal:5432/nakama &&
+        exec /nakama/nakama --name local-c01 --database.address nakama:localdev@host.docker.internal:5432/nakama
         --runtime.path /nakama/data/modules --logger.level DEBUG
+        --session.token_expiry_sec 7200
     volumes: ["./nakama/modules:/nakama/data/modules"]
     environment:
       REALM_CELL_ID: c01
-      VALKEY_ADDR: valkey:6379
+      VALKEY_ADDR: host.docker.internal:6379
     ports: ["7350:7350", "7351:7351"]
+    healthcheck:
+      test: ["CMD", "/nakama/nakama", "healthcheck"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
 
 volumes:
   pgdata:
