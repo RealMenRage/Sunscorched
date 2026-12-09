@@ -39,6 +39,11 @@ function prefersFinePointer(): boolean {
   return typeof window !== 'undefined' && window.matchMedia(FINE_POINTER_QUERY).matches
 }
 
+/** Mute CSS transform transitions on .btn so GSAP Cobble elastic is not CSS-smoothed. */
+function muteCssTransformTransition(el: HTMLElement) {
+  el.style.transitionProperty = 'background, color, border-color, box-shadow'
+}
+
 function useMagneticHandlers(
   strength: number,
   reducedMotion: boolean,
@@ -51,9 +56,11 @@ function useMagneticHandlers(
       if (reducedMotion || !elasticSettle || !rootRef.current || !prefersFinePointer()) {
         return
       }
+      const el = rootRef.current
+      muteCssTransformTransition(el)
       // Cobble letter hover: squash then elastic settle. Only touches scaleX/scaleY.
       gsap.fromTo(
-        rootRef.current,
+        el,
         { scaleX: 1.25, scaleY: 0.72 },
         {
           scaleX: 1,
@@ -72,12 +79,14 @@ function useMagneticHandlers(
       if (reducedMotion || !rootRef.current || !prefersFinePointer()) {
         return
       }
-      const rect = rootRef.current.getBoundingClientRect()
+      const el = rootRef.current
+      muteCssTransformTransition(el)
+      const rect = el.getBoundingClientRect()
       const x = event.clientX - rect.left - rect.width / 2
       const y = event.clientY - rect.top - rect.height / 2
       // When elastic settle owns scaleX/scaleY, magnetic pull is translation only so
       // overwrite:'auto' does not kill the Cobble squash tween.
-      gsap.to(rootRef.current, {
+      gsap.to(el, {
         x: x * strength,
         y: y * strength,
         ...(elasticSettle ? {} : { scale: 1.045 }),
@@ -93,7 +102,9 @@ function useMagneticHandlers(
     if (reducedMotion || !rootRef.current) {
       return
     }
-    gsap.to(rootRef.current, {
+    const el = rootRef.current
+    muteCssTransformTransition(el)
+    gsap.to(el, {
       x: 0,
       y: 0,
       scale: 1,
