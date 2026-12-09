@@ -20,6 +20,9 @@ Format: `finding | how verified | date | area`
 | Open-source Nakama does not cluster; multi-node is Enterprise / Heroic Cloud. Scale OSS vertically or shard (realm cells). | Heroic Labs forum + docs | 2026-12-08 |
 | Nakama 3.42.0 (Nov 2026) adds Go-runtime IAP/subscription validation with refund hooks; 3.40 improved Apple JWS validation. | Nakama release notes | 2026-12-08 |
 | ElastiCache Valkey is 20% cheaper (nodes) / 33% cheaper (serverless) than Redis OSS. | AWS Database Blog | 2026-12-08 |
+| Some Docker bridges resolve Compose DNS but drop inter-container TCP (Nakama migrate hangs on `postgres:5432`). Workaround: publish Postgres/Valkey host ports + `extra_hosts: host.docker.internal:host-gateway`. | Reproduced on Cloud Agent; host-gateway `psql` OK, bridge TCP timed out | 2026-12-09 |
+| Nakama 3.42.0 Go plugins need Go 1.27.3 + `nakama-common` v1.49.0. Prefer `heroiclabs/nakama-pluginbuilder:3.42.0` (`scripts/backend/build_nakama_plugin.sh`). Host `GOTOOLCHAIN=auto -buildmode=plugin` can fail with `internal/goarch` mismatch even when `go version` matches. | Heroic Labs docs; Cloud Agent load failure then pluginbuilder success | 2026-12-09 |
+| Nakama HTTP RPC: `?unwrap=true` wants a raw JSON body; without unwrap (or with `http_key`) the body is a JSON-encoded string. | Smoke curl matrix 2026-12-09 | 2026-12-09 |
 
 ## Client
 
