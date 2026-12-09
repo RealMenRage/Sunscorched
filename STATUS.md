@@ -8,7 +8,7 @@ Last updated: 2026-12-09 by Claude (Phase 1 pushed to main at Nimish's request).
 
 ## Decisions
 
-Approved 2026-12-08 by Nimish: D1, D2, D3 (React), D5 (lean budget). D7 deferred. Still open: D4, D6, D8.
+Approved 2026-12-08 by Nimish: D1, D2, D3 (React), D5 (lean budget). D7 deferred. Still open: D4, D6, D8 (vendor pick after quotes).
 
 | # | Question | Recommendation |
 |---|---|---|
@@ -19,10 +19,11 @@ Approved 2026-12-08 by Nimish: D1, D2, D3 (React), D5 (lean budget). D7 deferred
 | D5 | Budget | **Approved: lean plan** (`docs/BUDGET.md`): staging alarm $75, prod $100 pre-launch then $500 at soft launch, year 1 about $2.3k-2.75k |
 | D6 | Claude Team plan: switch now or later? (`docs/claude-team-migration.md`) | Switch before Phase 2 so both engineers share one org |
 | D7 | LLC | **Later** (before public paid launch). Apple as Individual for now |
-| D8 | Web-shop payment provider (`docs/plans/store-iap.md`) | Games web-shop merchant of record (Xsolla / Appcharge / Stash class; get quotes) over Stripe direct |
+| D8 | Web-shop payment provider (`docs/plans/store-iap.md`) | **Direction approved 2026-12-09:** games web-shop merchant of record over Stripe direct. Quotes pending (`docs/store/web-shop-vendor-quotes.md`) |
 
 ## Owner actions (start now: long lead times)
 
+- [ ] Send the web-shop quote request to Xsolla, Appcharge and Stash from a role email (`docs/store/web-shop-vendor-quotes.md`)
 - [ ] Apple Developer Program (Individual now; Organization + D-U-N-S after LLC)
 - [ ] Role emails on the domain via Cloudflare Email Routing (`admin@`, `billing@`, `dev@`, `support@`, `security@`)
 - [ ] Each engineer: install Serena once (`docs/TOKEN_EFFICIENCY.md` setup)

@@ -122,7 +122,7 @@ Sandbox on staging -> internal testers with real cards and immediate refunds -> 
 
 ## Open questions
 
-1. D8 provider (recommend a web-shop merchant of record; shortlist and quotes).
+1. D8 provider: direction approved (games web-shop merchant of record); quote kit in `docs/store/web-shop-vendor-quotes.md`, vendor pick pending.
 2. ~~Web discount policy~~ **Decided 2026-12-09 (Nimish):** same price as in-app; the web adds a bonus on **every** product (gems, passes, bundles); in-app has no bonus. Bonus sizes live in `store.json` (`web_bonus`).
 3. Which countries at soft launch (drives tax, payment methods, link-out rules)?
 4. Privacy policy and ToS (refunds, negative balance) must be live before the first real sale.
