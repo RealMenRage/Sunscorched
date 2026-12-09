@@ -60,14 +60,16 @@ img {
 }
 
 .site-nav {
-  position: absolute;
+  position: fixed;
   inset: 0 0 auto;
   z-index: 4;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1.25rem clamp(1.25rem, 4vw, 3rem);
+  padding: 1.1rem clamp(1.25rem, 4vw, 3rem);
   pointer-events: none;
+  border-bottom: 1px solid transparent;
+  will-change: background-color, backdrop-filter, opacity;
 }
 
 .site-nav a {
@@ -217,6 +219,7 @@ img {
 .hero-brand-letter {
   display: inline-block;
   transform-origin: 50% 80%;
+  will-change: transform, opacity, filter;
 }
 
 .hero-headline {
@@ -301,14 +304,31 @@ img {
 }
 
 .beats {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: clamp(3.5rem, 10vh, 6.5rem);
   padding: clamp(3.5rem, 10vh, 6rem) clamp(1.25rem, 4vw, 3rem) clamp(2rem, 6vh, 4rem);
   width: min(42rem, 100%);
+  isolation: isolate;
+}
+
+.beats-wash {
+  position: absolute;
+  inset: -8% -20% -12% -30%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 40% at 20% 20%, rgba(232, 160, 69, 0.16), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 80% 70%, rgba(184, 115, 51, 0.2), transparent 68%),
+    linear-gradient(180deg, transparent 0%, rgba(61, 42, 28, 0.35) 50%, transparent 100%);
+  filter: blur(2px);
+  will-change: transform, opacity;
 }
 
 .beat {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
@@ -341,6 +361,11 @@ img {
   font-size: clamp(1.55rem, 3.8vw, 2.15rem);
   line-height: 1.15;
   color: var(--bone);
+}
+
+.beat-word {
+  display: inline-block;
+  will-change: transform, opacity, filter;
 }
 
 .beat-lede {
@@ -393,12 +418,24 @@ img {
   }
 
   .hero-brand-letter,
+  .beat-word,
   .btn,
   .btn-primary:hover,
   .btn-primary:active,
   .btn-ghost:hover,
   .btn-ghost:active {
     transform: none !important;
+    filter: none !important;
+  }
+
+  .beats-wash {
+    display: none;
+  }
+
+  .site-nav {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    opacity: 1 !important;
   }
 
   .beat-rule {
