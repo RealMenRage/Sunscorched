@@ -16,14 +16,27 @@ var _climbing: bool = false
 var _running: bool = false
 var _label: Label
 var _glider: ColorRect
+var _climb_btn: Button
+var _hint: Label
+var _status_scroll: ScrollContainer
 var _cached_y: float = 0.0
 
 
 func _ready() -> void:
-	_label = get_node_or_null("HUD/StatusLabel") as Label
+	_label = get_node_or_null("HUD/Root/StatusScroll/StatusLabel") as Label
 	_glider = get_node_or_null("Glider") as ColorRect
+	_climb_btn = get_node_or_null("HUD/Root/ClimbButton") as Button
+	_hint = get_node_or_null("HUD/Root/ThumbHint") as Label
+	_status_scroll = get_node_or_null("HUD/Root/StatusScroll") as ScrollContainer
+	TouchChrome.apply_button(_climb_btn)
+	TouchChrome.apply_readout_label(_label)
+	TouchChrome.apply_hint_label(_hint)
+	TouchChrome.configure_scroll(_status_scroll)
 	if _glider != null:
 		_cached_y = _glider.position.y
+	if _climb_btn != null:
+		_climb_btn.button_down.connect(_on_climb_down)
+		_climb_btn.button_up.connect(_on_climb_up)
 	_running = true
 	_elapsed = 0.0
 	_altitude = 0.0
@@ -54,16 +67,27 @@ func _process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not _running:
 		return
-	if event is InputEventScreenTouch:
-		_climbing = event.pressed
-	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		_climbing = event.pressed
+	if TouchChrome.is_primary_press(event):
+		_climbing = true
+	elif TouchChrome.is_primary_release(event):
+		_climbing = false
+
+
+func _on_climb_down() -> void:
+	if _running:
+		_climbing = true
+
+
+func _on_climb_up() -> void:
+	_climbing = false
 
 
 func _refresh_label() -> void:
 	if _label == null:
 		return
 	if not _running:
+		if _climb_btn != null:
+			_climb_btn.disabled = true
 		_label.text = "Glider Run — distance %dm (stub)" % int(_distance)
 		return
 	_label.text = "Glider stub — alt %.1f — %dm — hold thermal" % [_altitude, int(_distance)]

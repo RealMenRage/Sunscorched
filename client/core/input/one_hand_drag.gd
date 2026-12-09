@@ -39,8 +39,13 @@ func _input(event: InputEvent) -> void:
 	elif event is InputEventScreenDrag:
 		_handle_drag(event as InputEventScreenDrag)
 	elif event is InputEventMouseButton:
+		# Skip mouse when emulate_touch_from_mouse is on (Godot 4.8 desktop touch test).
+		if Input.is_emulating_touch_from_mouse():
+			return
 		_handle_mouse_button(event as InputEventMouseButton)
 	elif event is InputEventMouseMotion and _active:
+		if Input.is_emulating_touch_from_mouse():
+			return
 		_handle_mouse_motion(event as InputEventMouseMotion)
 
 
