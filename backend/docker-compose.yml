@@ -16,11 +16,16 @@ services:
   valkey:
     image: valkey/valkey:8-alpine
     ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 3s
+      retries: 10
 
   nakama:
     image: heroiclabs/nakama:3.42.0
     depends_on:
       postgres: { condition: service_healthy }
+      valkey: { condition: service_healthy }
     entrypoint:
       - /bin/sh
       - -ecx
