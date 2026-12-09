@@ -1,6 +1,6 @@
 extends Node2D
-## Oasis Outpost hub stub: building slots mirror backend/config/balance/buildings.json hub_slots.
-## Conceptual layout only — no build timers or spend. Server owns economy.
+## Oasis Outpost hub: building slots mirror backend/config/balance/buildings.json hub_slots.
+## Visual polish only — no build timers, spend, or client-side grants. Server owns economy.
 
 signal slot_selected(slot_id: String)
 
@@ -19,28 +19,102 @@ const HUB_SLOTS: Array = [
 ]
 
 const SLOT_SCALE: float = 96.0
+const SLOT_SIZE: Vector2 = Vector2(76, 76)
+const IDLE_BOB_X: float = 2.2
+const IDLE_BOB_Y: float = 3.4
+const IDLE_SPEED: float = 1.35
+
+const BUILDING_TITLES: Dictionary = {
+	"command_citadel": "Command Citadel",
+	"outpost_wall": "Outpost Wall",
+	"water_condenser": "Water Condenser",
+	"barracks_bruiser": "Barracks — Bruiser",
+	"barracks_sharpshooter": "Barracks — Sharpshooter",
+	"barracks_artillery": "Barracks — Artillery",
+	"tech_lab": "Tech Lab",
+	"oasis_med_bay": "Oasis Med-Bay",
+	"arcade_hall": "Arcade Hall",
+	"caravan_garage": "Caravan Garage",
+}
+
+const COLOR_SLOT: Color = Color(0.58, 0.42, 0.24, 0.96)
+const COLOR_SLOT_HOVER: Color = Color(0.78, 0.58, 0.32, 1.0)
+const COLOR_SLOT_SELECTED: Color = Color(0.92, 0.72, 0.38, 1.0)
+const COLOR_BORDER: Color = Color(0.95, 0.82, 0.48, 0.0)
+const COLOR_BORDER_ON: Color = Color(0.98, 0.88, 0.52, 0.95)
 
 var _slots_root: Node2D
 var _status: Label
+var _detail_title: Label
+var _detail_body: Label
+var _oasis_glow: CanvasItem
 var _slot_ids: PackedStringArray = PackedStringArray()
+var _slot_nodes: Array[Node2D] = []
+var _slot_base_pos: PackedVector2Array = PackedVector2Array()
+var _slot_bodies: Array[ColorRect] = []
+var _slot_borders: Array[ColorRect] = []
+var _slot_buildings: PackedStringArray = PackedStringArray()
+var _selected_index: int = -1
+var _hover_index: int = -1
+var _idle_t: float = 0.0
+var _select_tween: Tween
 
 
 func _ready() -> void:
-	_slots_root = get_node_or_null("Slots") as Node2D
-	_status = get_node_or_null("HUD/StatusLabel") as Label
+	_slots_root = get_node_or_null("World/Slots") as Node2D
+	if _slots_root == null:
+		_slots_root = get_node_or_null("Slots") as Node2D
+	_status = get_node_or_null("HUD/TopBar/StatusLabel") as Label
+	if _status == null:
+		_status = get_node_or_null("HUD/StatusLabel") as Label
+	_detail_title = get_node_or_null("HUD/DetailPanel/DetailTitle") as Label
+	_detail_body = get_node_or_null("HUD/DetailPanel/DetailBody") as Label
+	_oasis_glow = get_node_or_null("World/OasisGlow") as CanvasItem
 	if _slots_root == null:
 		_slots_root = Node2D.new()
 		_slots_root.name = "Slots"
-		add_child(_slots_root)
+		var world: Node = get_node_or_null("World")
+		if world != null:
+			world.add_child(_slots_root)
+		else:
+			add_child(_slots_root)
 	_build_slots(HUB_SLOTS)
-	if _status != null:
-		_status.text = "Outpost hub — %d slots (buildings.json)" % _slot_ids.size()
+	_set_status("Oasis Outpost — %d building slots (layout only)" % _slot_ids.size())
+	_set_detail("Select a pad", "Stub hub. Tap a slot to inspect. Build / upgrade intents are server RPCs — no local grants.")
+	if _oasis_glow != null:
+		_start_oasis_idle()
+	var hint: CanvasItem = get_node_or_null("HUD/ThumbHint") as CanvasItem
+	if hint != null:
+		get_tree().create_timer(3.2).timeout.connect(func() -> void:
+			if is_instance_valid(hint):
+				hint.visible = false
+		)
+
+
+func _process(delta: float) -> void:
+	_idle_t += delta
+	var count: int = _slot_nodes.size()
+	for i: int in count:
+		var node: Node2D = _slot_nodes[i]
+		if node == null or not is_instance_valid(node):
+			continue
+		var phase: float = _idle_t * IDLE_SPEED + float(i) * 0.55
+		var bob: Vector2 = Vector2(sin(phase) * IDLE_BOB_X, cos(phase * 0.85) * IDLE_BOB_Y)
+		node.position = _slot_base_pos[i] + bob
 
 
 func _build_slots(slots: Array) -> void:
 	for child: Node in _slots_root.get_children():
 		child.queue_free()
 	_slot_ids.clear()
+	_slot_nodes.clear()
+	_slot_base_pos = PackedVector2Array()
+	_slot_bodies.clear()
+	_slot_borders.clear()
+	_slot_buildings.clear()
+	_selected_index = -1
+	_hover_index = -1
+	var index: int = 0
 	for entry: Variant in slots:
 		if typeof(entry) != TYPE_DICTIONARY:
 			continue
@@ -49,39 +123,177 @@ func _build_slots(slots: Array) -> void:
 		var building: String = str(data.get("building", "unknown"))
 		var sx: float = float(data.get("x", 0.0)) * SLOT_SCALE
 		var sy: float = float(data.get("y", 0.0)) * SLOT_SCALE
-		var marker := ColorRect.new()
+		var marker := Node2D.new()
 		marker.name = slot_id
-		marker.size = Vector2(72, 72)
-		marker.position = Vector2(sx - 36.0, sy - 36.0)
-		marker.color = Color(0.62, 0.48, 0.28, 0.95)
-		marker.mouse_filter = Control.MOUSE_FILTER_STOP
-		marker.gui_input.connect(_on_slot_gui_input.bind(slot_id))
+		marker.position = Vector2(sx, sy)
 		_slots_root.add_child(marker)
+
+		var border := ColorRect.new()
+		border.name = "Border"
+		border.size = SLOT_SIZE + Vector2(8, 8)
+		border.position = -(SLOT_SIZE + Vector2(8, 8)) * 0.5
+		border.color = COLOR_BORDER
+		border.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		marker.add_child(border)
+
+		var body := ColorRect.new()
+		body.name = "Body"
+		body.size = SLOT_SIZE
+		body.position = -SLOT_SIZE * 0.5
+		body.color = COLOR_SLOT
+		body.mouse_filter = Control.MOUSE_FILTER_STOP
+		body.gui_input.connect(_on_slot_gui_input.bind(index, slot_id))
+		body.mouse_entered.connect(_on_slot_hover.bind(index, true))
+		body.mouse_exited.connect(_on_slot_hover.bind(index, false))
+		marker.add_child(body)
+
 		var caption := Label.new()
-		caption.text = building
-		caption.position = Vector2(0, 74)
-		caption.add_theme_font_size_override("font_size", 14)
+		caption.name = "Caption"
+		caption.text = _title_for(building)
+		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		caption.position = Vector2(-54, SLOT_SIZE.y * 0.5 + 6.0)
+		caption.size = Vector2(108, 40)
+		caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		caption.add_theme_font_size_override("font_size", 13)
+		caption.add_theme_color_override("font_color", Color(0.98, 0.93, 0.82, 1.0))
+		caption.add_theme_color_override("font_outline_color", Color(0.12, 0.08, 0.04, 0.9))
+		caption.add_theme_constant_override("outline_size", 4)
+		caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		marker.add_child(caption)
+
 		_slot_ids.append(slot_id)
+		_slot_nodes.append(marker)
+		_slot_base_pos.append(Vector2(sx, sy))
+		_slot_bodies.append(body)
+		_slot_borders.append(border)
+		_slot_buildings.append(building)
+		index += 1
 
 
-func _on_slot_gui_input(event: InputEvent, slot_id: String) -> void:
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		slot_selected.emit(slot_id)
-		if _status != null:
-			_status.text = "Selected %s (stub — no build RPC)" % slot_id
-	elif event is InputEventScreenTouch and event.pressed:
-		slot_selected.emit(slot_id)
-		if _status != null:
-			_status.text = "Selected %s (stub — no build RPC)" % slot_id
+func _on_slot_hover(index: int, entered: bool) -> void:
+	if index < 0 or index >= _slot_bodies.size():
+		return
+	if entered:
+		_hover_index = index
+	elif _hover_index == index:
+		_hover_index = -1
+	_refresh_slot_visual(index)
+
+
+func _on_slot_gui_input(event: InputEvent, index: int, slot_id: String) -> void:
+	var pressed: bool = false
+	if event is InputEventMouseButton:
+		var mb: InputEventMouseButton = event
+		pressed = mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT
+	elif event is InputEventScreenTouch:
+		var st: InputEventScreenTouch = event
+		pressed = st.pressed
+	if not pressed:
+		return
+	_select_slot(index, slot_id)
+
+
+func _select_slot(index: int, slot_id: String) -> void:
+	var prev: int = _selected_index
+	_selected_index = index
+	if prev >= 0:
+		_refresh_slot_visual(prev)
+	_refresh_slot_visual(index)
+	_pulse_slot(index)
+	slot_selected.emit(slot_id)
+	var building: String = _slot_buildings[index] if index < _slot_buildings.size() else "unknown"
+	var title: String = _title_for(building)
+	_set_status("Selected %s — inspect only (no build RPC)" % slot_id)
+	_set_detail(title, "Pad %s · building %s.\nServer computes timers, costs, and results. Client sends intents later." % [slot_id, building])
+
+
+func _pulse_slot(index: int) -> void:
+	if index < 0 or index >= _slot_nodes.size():
+		return
+	var node: Node2D = _slot_nodes[index]
+	if node == null:
+		return
+	if _select_tween != null and _select_tween.is_valid():
+		_select_tween.kill()
+	node.scale = Vector2.ONE
+	_select_tween = create_tween()
+	_select_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_select_tween.tween_property(node, "scale", Vector2(1.12, 1.12), 0.12)
+	_select_tween.tween_property(node, "scale", Vector2.ONE, 0.18)
+
+
+func _refresh_slot_visual(index: int) -> void:
+	if index < 0 or index >= _slot_bodies.size():
+		return
+	var body: ColorRect = _slot_bodies[index]
+	var border: ColorRect = _slot_borders[index]
+	if body == null or border == null:
+		return
+	var selected: bool = index == _selected_index
+	var hovered: bool = index == _hover_index
+	if selected:
+		body.color = COLOR_SLOT_SELECTED
+		border.color = COLOR_BORDER_ON
+	elif hovered:
+		body.color = COLOR_SLOT_HOVER
+		border.color = Color(COLOR_BORDER_ON.r, COLOR_BORDER_ON.g, COLOR_BORDER_ON.b, 0.45)
+	else:
+		body.color = COLOR_SLOT
+		border.color = COLOR_BORDER
+
+
+func _start_oasis_idle() -> void:
+	if _oasis_glow == null:
+		return
+	var tween: Tween = create_tween()
+	tween.set_loops()
+	tween.tween_property(_oasis_glow, "modulate:a", 0.55, 1.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(_oasis_glow, "modulate:a", 0.28, 1.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+func _title_for(building_id: String) -> String:
+	if BUILDING_TITLES.has(building_id):
+		return str(BUILDING_TITLES[building_id])
+	return building_id.replace("_", " ").capitalize()
+
+
+func _set_status(text: String) -> void:
+	if _status != null:
+		_status.text = text
+
+
+func _set_detail(title: String, body: String) -> void:
+	if _detail_title != null:
+		_detail_title.text = title
+	if _detail_body != null:
+		_detail_body.text = body
 
 
 func get_slot_ids() -> PackedStringArray:
 	return _slot_ids
 
 
+func get_selected_slot_id() -> String:
+	if _selected_index < 0 or _selected_index >= _slot_ids.size():
+		return ""
+	return _slot_ids[_selected_index]
+
+
+## Public select path for smoke / UI wiring (still no economy side effects).
+func select_slot_by_id(slot_id: String) -> bool:
+	var index: int = -1
+	for i: int in _slot_ids.size():
+		if _slot_ids[i] == slot_id:
+			index = i
+			break
+	if index < 0:
+		return false
+	_select_slot(index, slot_id)
+	return true
+
+
 ## Replace local fallback with a payload shaped like buildings.json hub_slots.
 func apply_hub_slots(slots: Array) -> void:
 	_build_slots(slots)
-	if _status != null:
-		_status.text = "Outpost hub — %d slots (remote)" % _slot_ids.size()
+	_set_status("Oasis Outpost — %d slots (remote layout)" % _slot_ids.size())
+	_set_detail("Select a pad", "Remote hub_slots applied. Economy still server-authoritative.")
