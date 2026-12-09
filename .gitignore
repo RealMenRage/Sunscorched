@@ -34,3 +34,6 @@ __pycache__/
 .cache/
 .serena/cache/
 .serena/project.local.yml
+
+# Local Godot editor binaries (never commit)
+/Godot_v*

@@ -29,6 +29,7 @@ Format: `finding | how verified | date | area`
 | Finding | Verified by | Date |
 |---|---|---|
 | Godot 4.6 makes Jolt the default 3D physics for new projects. | Godot 4.6 release notes | 2026-12-08 |
+| Godot **4.8-rc3** linux.x86_64 SHA-256 is `4282972a954e6e7f332247455d9c1a6e12a1f319ad73a4e908969e5173876f0a`; `Trail3D` exposes `emitting`, `lifetime`, `max_length`, `width`, `color`. | Download archive + ClassDB probe 2026-12-09 | 2026-12-09 |
 | Terrain3D mobile support is experimental; Compatibility renderer can't render its albedo (texture arrays). Use PNG/TGA + ETC2/ASTC import. | Terrain3D docs (mobile_web) | 2026-12-08 |
 | EffekseerForGodot4 lists Android and iOS as supported; Godot 4.0 is not supported. | Effekseer Godot docs | 2026-12-08 |
 | Godot Foundation now maintains Play Billing, Play Games Services and StoreKit 2 plugins. | Godot mobile update, Apr 2026 | 2026-12-08 |

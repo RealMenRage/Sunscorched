@@ -1,6 +1,6 @@
 # Sunscorch
 
-Portrait, one-handed mobile game (iOS + Android): fast arcade runs and 3 skill mini-games feed a 4X outpost, clan and State-vs-State strategy meta. Set in the Glass Flats, a sun-fused desert of copper rigs, canvas sails and amber cells. Godot 4.6 client, Nakama + Go backend on AWS, Cloudflare in front.
+Portrait, one-handed mobile game (iOS + Android): fast arcade runs and 3 skill mini-games feed a 4X outpost, clan and State-vs-State strategy meta. Set in the Glass Flats, a sun-fused desert of copper rigs, canvas sails and amber cells. Godot **4.8-rc3** client, Nakama + Go backend on AWS, Cloudflare in front.
 
 ## Where we are
 
@@ -72,7 +72,7 @@ Good first message to any session: "Take issue #N." The session reads the rules,
 
 ## Stack at a glance
 
-Godot 4.6 (Mobile renderer, Jolt, GDScript) · Terrain3D (world map only) · GPUParticles + Effekseer · Nakama 3.42 OSS in "realm cells" + Go services · ECS Fargate · RDS PostgreSQL 16 · ElastiCache Valkey · Cloudflare (DNS, WAF, DDoS, R2 CDN, Pages, Workers AI) · OpenTofu/Terraform · GitHub Actions (OIDC) · Discord.
+Godot 4.8-rc3 (Mobile renderer, Jolt, GDScript, Trail3D) · Terrain3D (world map only) · GPUParticles + Effekseer · Nakama 3.42 OSS in "realm cells" + Go services · ECS Fargate · RDS PostgreSQL 16 · ElastiCache Valkey · Cloudflare (DNS, WAF, DDoS, R2 CDN, Pages, Workers AI) · OpenTofu/Terraform · GitHub Actions (OIDC) · Discord.
 
 ## Changes from initial plan
 

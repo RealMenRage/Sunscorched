@@ -1,6 +1,6 @@
 # STATUS
 
-Last updated: 2026-12-09 by Cursor agent (Phase 2 approved; code-only buildout on `cursor/phase2-code-buildout-2119`).
+Last updated: 2026-12-09 by Cursor agent (Phase 2; Godot pin → 4.8-rc3 / 4.8C).
 
 ## Current phase
 
@@ -42,7 +42,7 @@ Day-to-day tasks live on the GitHub Projects board once it is set up (`docs/WORK
 | Task | Owner | Branch | Notes |
 |---|---|---|---|
 | Human review of draft `docs/plans/*` + merge Phase 2 scaffold PR | Nimish | `cursor/phase2-code-buildout-2119` | Code-only; no cloud apply |
-| Nakama Go plugin `.so` + local RPC smoke | Cursor | `cursor/nakama-plugin-smoke-2119` (+ session smoke follow-up) | Host-port compose; pluginbuilder build; PR #13 |
+| Godot 4.8-rc3 (4.8C) client pin + Trail3D / CI | Cursor | `cursor/godot-48-rc3-upgrade-2119` | Draft PR; website still parked |
 
 ## Next up (Phase 2a)
 
