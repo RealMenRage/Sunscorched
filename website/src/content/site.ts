@@ -2,10 +2,10 @@
 // Names follow docs/gdd/01-world-and-ip.md; run scripts/check_banned_terms.py after edits.
 
 export const nav = [
-  { href: '#run', label: 'The game' },
-  { href: '#flats', label: 'The Flats' },
-  { href: '#guilds', label: 'Guilds' },
-  { href: '#threats', label: 'Threats' },
+  { href: '/#run', label: 'The game' },
+  { href: '/#flats', label: 'The Flats' },
+  { href: '/#guilds', label: 'Guilds' },
+  { href: '/shop', label: 'Shop' },
 ];
 
 export const hero = {

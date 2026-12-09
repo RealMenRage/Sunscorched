@@ -5,13 +5,15 @@ import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { hero } from '../content/site';
 import { useMotion, hasWebGL } from '../lib/motion';
-import type { Variant } from '../lib/variants';
 import { Backdrop } from './Backdrops';
 import { CellFallback } from './CellFallback';
 
 const AmberCell = lazy(() => import('./AmberCell'));
 
-export function Hero({ variant }: { variant: Variant }) {
+// Colours handed to three.js (WebGL materials cannot read CSS variables). Keep in sync with theme.css.
+const CELL = { core: '#ffb21f', glow: '#ff7a1a', slab: '#bfe6e0', edge: '#2a1608', light: '#fff2d6' };
+
+export function Hero() {
   const scope = useRef<HTMLElement>(null);
   const { still } = useMotion();
   const [gl, setGl] = useState(false);
@@ -45,7 +47,7 @@ export function Hero({ variant }: { variant: Variant }) {
 
   return (
     <section className="hero" ref={scope} aria-labelledby="hero-h">
-      <Backdrop variant={variant.id} />
+      <Backdrop />
       <div className="haze" aria-hidden="true" />
       <div className="wrap hero-grid">
         <div className="hero-copy">
@@ -75,7 +77,7 @@ export function Hero({ variant }: { variant: Variant }) {
           <div className="cell-stage">
             {gl ? (
               <Suspense fallback={<CellFallback />}>
-                <AmberCell colors={variant.cell} dropKey={dropKey} still={still} />
+                <AmberCell colors={CELL} dropKey={dropKey} still={still} />
               </Suspense>
             ) : (
               <CellFallback />

@@ -5,6 +5,8 @@ Issue: #17 (backlog #37). Scope of this plan: the public marketing home page and
 
 ## Goal and done criteria
 
+> Update 2026-12-09: Nimish picked style **A "Hazard Tape"** of four variants; the others were removed. A `/shop` page (web shop UI shell, mocked) was added; its real flow is planned in `docs/plans/store-iap.md`.
+
 Build the Sunscorch home page the same way the Cobble Server site was built: take the loud, playful scroll-telling style and the motion/3D techniques of the **Huggo Tape Template by Kedhareswer Naidu (MIT)**, re-theme everything to Sunscorch, keep none of the template's content, and write our own look on top.
 
 Done when:

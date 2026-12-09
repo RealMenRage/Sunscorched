@@ -1,20 +1,19 @@
 // Field notes (world), guilds with counter wheel, threats, sign-up, header, footer, style picker.
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { nav, flats, guilds, threats, signup, footer } from '../content/site';
 import { useMotion } from '../lib/motion';
-import { variants, type VariantId } from '../lib/variants';
 import { Plate } from './Plate';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export function Header() {
+export function Header({ current, cta = { href: '/#signup', label: 'Launch news' } }: { current?: string; cta?: { href: string; label: string } }) {
   return (
     <header className="top">
       <div className="top-in">
-        <a className="brand" href="#top" aria-label="Sunscorch home">
+        <a className="brand" href="/" aria-label="Sunscorch home">
           <svg className="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
             <circle cx="32" cy="30" r="22" className="bm-sun" />
             <path d="M4 40h56M10 48h44M18 56h28" className="bm-lines" />
@@ -22,9 +21,9 @@ export function Header() {
           <span>Sunscorch</span>
         </a>
         <nav className="links" aria-label="Sections">
-          {nav.map((n) => <a key={n.href} href={n.href}>{n.label}</a>)}
+          {nav.map((n) => <a key={n.href} href={n.href} aria-current={n.href === current ? 'page' : undefined}>{n.label}</a>)}
         </nav>
-        <a className="btn sm" href="#signup">Launch news</a>
+        <a className="btn sm" href={cta.href}>{cta.label}</a>
       </div>
     </header>
   );
@@ -196,31 +195,5 @@ export function Footer() {
         </div>
       </div>
     </footer>
-  );
-}
-
-export function StylePicker({ current, onPick }: { current: VariantId; onPick: (v: VariantId) => void }) {
-  const [open, setOpen] = useState(false);
-  const cur = variants.find((v) => v.id === current)!;
-  return (
-    <aside className={`picker${open ? ' open' : ''}`} aria-label="Style picker (review only)">
-      <button type="button" className="picker-toggle" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
-        Style {cur.id.toUpperCase()}: {cur.name}
-      </button>
-      {open && (
-        <div className="picker-body">
-          <ul>
-            {variants.map((v) => (
-              <li key={v.id}>
-                <button type="button" onClick={() => onPick(v.id)} aria-pressed={v.id === current}>
-                  <strong>{v.id.toUpperCase()} · {v.name}</strong>
-                  <span>{v.blurb}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </aside>
   );
 }

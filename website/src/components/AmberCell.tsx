@@ -5,9 +5,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
-import type { Variant } from '../lib/variants';
 
-type Colors = Variant['cell'];
+type Colors = { core: string; glow: string; slab: string; edge: string; light: string };
 type Ctl = { tX: number; tY: number; vY: number; dragging: boolean; kick?: () => void };
 
 function crystalGeometry() {

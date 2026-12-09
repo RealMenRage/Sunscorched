@@ -10,23 +10,20 @@ npm run build      # tsc + vite build into dist/
 npm run preview    # serve dist/ on http://localhost:4173
 ```
 
-## Style variants (review)
+## Pages
 
-The home page ships in four looks so we can pick one. Same content, same motion, different theme:
-
-| `?v=` | Name | Look |
+| URL | Entry | What |
 |---|---|---|
-| `a` | Hazard Tape | Loud and playful: sand, ink borders, hard shadows, riveted plates (closest to the Cobble feel) |
-| `b` | Night Convoy | Dark desert night, glowing amber, teal patina |
-| `c` | Field Manual | Survey-map paper, contour lines, stencil type, stamps |
-| `d` | Heat Mirage | 70s sunset poster: stripe sun, warm gradients, rounded shapes |
+| `/` | `index.html` → `src/main.tsx` | Marketing home |
+| `/shop` | `shop.html` → `src/shop.tsx` | Web shop **UI shell**: sign-in, character picker, catalog, checkout are mocked (demo banner on the page). Real flow and payment provider: `docs/plans/store-iap.md` |
 
-The picker button (bottom left) switches between them. Once one is chosen, delete the other `src/styles/variant-*.css` files, the unused backdrops in `src/components/Backdrops.tsx`, the `StylePicker`, and fold the chosen tokens into `src/styles/base.css`.
+Theme: "Hazard Tape" (style A), picked by Nimish on 2026-12-09 from four variants (the other three are in git history, commit d73e3df).
 
 ## Where things live
 
 - `src/content/site.ts`: all copy. Run `python3 scripts/check_banned_terms.py` after edits.
-- `src/styles/base.css`: layout; every colour, font, border and shadow is a variable set by the active variant.
+- `src/styles/base.css`: layout; `src/styles/theme.css`: colours, shadows, signature decoration; `src/styles/shop.css`: shop page.
+- `src/content/shop.ts`: shop copy and the MOCK catalog (real catalog comes from `backend/config/balance/store.json` via the API).
 - `src/lib/motion.tsx`: reduced motion + "Pause motion" (WCAG 2.2.2). All animation respects it.
 - `public/_headers`: CSP (`'self'` only) and security headers for Cloudflare Pages.
 - `THIRD_PARTY_NOTICES.md`: MIT notice for the Huggo Tape Template and font licences.
