@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sunscorch.local/balance/combat.schema.json",
+  "title": "CombatBalance",
+  "type": "object",
+  "required": [
+    "version",
+    "triangle_multiplier",
+    "faction_wheel_multiplier",
+    "stack_exponent",
+    "def_constant_k",
+    "damage_roll",
+    "max_rounds",
+    "casualties"
+  ],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "triangle_multiplier": { "type": "number", "exclusiveMinimum": 0 },
+    "faction_wheel_multiplier": { "type": "number", "exclusiveMinimum": 0 },
+    "stack_exponent": { "type": "number", "minimum": 0 },
+    "def_constant_k": { "type": "number", "exclusiveMinimum": 0 },
+    "damage_roll": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": "number", "exclusiveMinimum": 0 }
+    },
+    "max_rounds": { "type": "integer", "minimum": 1 },
+    "casualties": {
+      "type": "object",
+      "required": ["home_defense", "attack_outpost", "contested_node", "pve", "svs_invasion"],
+      "properties": {
+        "home_defense": { "type": "object" },
+        "attack_outpost": { "type": "object" },
+        "contested_node": { "type": "object" },
+        "pve": { "type": "object" },
+        "svs_invasion": { "type": "object" }
+      },
+      "additionalProperties": true
+    },
+    "breach_shield_hours": { "type": "number", "minimum": 0 },
+    "breach_shield_lock_minutes": { "type": "number", "minimum": 0 },
+    "repeat_target_max_per_24h": { "type": "integer", "minimum": 0 },
+    "rally_cap_same_target_per_6h": { "type": "integer", "minimum": 0 },
+    "plunder_cap_fraction_of_excess": { "type": "number", "minimum": 0, "maximum": 1 },
+    "bully_power_ratio": { "type": "number", "minimum": 0 },
+    "bully_gather_speed_debuff": { "type": "number", "minimum": 0, "maximum": 1 },
+    "bully_duration_hours": { "type": "number", "minimum": 0 },
+    "beginner_shield_days": { "type": "integer", "minimum": 0 },
+    "beginner_shield_citadel_cap": { "type": "integer", "minimum": 1 }
+  },
+  "additionalProperties": true
+}

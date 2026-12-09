@@ -1,5 +1,6 @@
 {
-  "_comment": "Starting values from docs/gdd/03-combat-heroes-factions.md. Example only; schema and real tables arrive with docs/plans/combat-sim.md.",
+  "_comment": "Starting values from docs/gdd/03-combat-heroes-factions.md. Example only; prefer combat.json for live tables.",
+  "version": 1,
   "triangle_multiplier": 1.25,
   "faction_wheel_multiplier": 1.10,
   "stack_exponent": 1.0,
