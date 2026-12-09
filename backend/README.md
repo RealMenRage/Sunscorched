@@ -72,7 +72,14 @@ Nakama ports: `7350` (API/WS), `7351` (console). Default local `runtime.http_key
 | `GOTOOLCHAIN=auto go test ./...` (in `nakama/`) | Pass |
 | HTTP RPC smoke (`http_key=defaulthttpkey`, JSON **string** body) | `rpc_health` → `ok/c01/0.1.0-dev`; router → `c01` |
 
-Example RPC calls (Nakama expects a JSON-encoded **string** payload):
+Scripted session smoke (device auth + Bearer + `unwrap`):
+
+```bash
+chmod +x backend/scripts/smoke_rpc.sh
+backend/scripts/smoke_rpc.sh
+```
+
+Manual RPC via `http_key` (Nakama expects a JSON-encoded **string** payload in this style):
 
 ```bash
 curl -sS -X POST 'http://127.0.0.1:7350/v2/rpc/rpc_health?http_key=defaulthttpkey' \

@@ -42,6 +42,7 @@ Day-to-day tasks live on the GitHub Projects board once it is set up (`docs/WORK
 | Task | Owner | Branch | Notes |
 |---|---|---|---|
 | Human review of draft `docs/plans/*` + merge Phase 2 scaffold PR | Nimish | `cursor/phase2-code-buildout-2119` | Code-only; no cloud apply |
+| Nakama Go plugin `.so` + local RPC smoke | Cursor | `cursor/nakama-plugin-smoke-2119` (+ session smoke follow-up) | Host-port compose; pluginbuilder build; PR #13 |
 
 ## Next up (Phase 2a)
 
