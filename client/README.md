@@ -1,15 +1,25 @@
-# Client (Godot 4.6)
+# Client (Godot 4.8 RC3)
 
-Portrait mobile client for Sunscorch. Engine pin: `.godot-version` (`4.6.stable`). Renderer: **Mobile**. Physics: **Jolt**. Main scene: `scenes/boot.tscn`. Viewport: 1080×1920.
+Portrait mobile client for Sunscorch. Engine pin: `.godot-version` (`4.8-rc3`, aka **4.8C**). Renderer: **Mobile**. Physics: **Jolt**. Main scene: `scenes/boot.tscn`. Viewport: 1080×1920.
 
 Design: `docs/blueprint/MASTER_BLUEPRINT.md` §3, loops in `docs/gdd/02-core-loops.md`, map in `docs/ARCHITECTURE.md`. Critical gameplay plans (`expedition-run`, `perf-budgets`, `controls`) must be approved before Phase 3 logic beyond this scaffold.
+
+## 4.8 features in use
+
+| Feature | Where |
+|---|---|
+| `Trail3D` (native ribbon) | `features/expedition/trail_ribbon.gd` on expedition muzzle |
+| GPUParticles3D dust/muzzle | `scenes/expedition_run.tscn` |
+| Mobile renderer + Jolt | `project.godot` |
+| Headless CI on 4.8-rc3 | `.github/workflows/ci.yml` `godot-smoke` |
 
 ## Layout
 
 ```
 client/
-  project.godot              # Mobile renderer, Jolt, portrait, autoloads
-  .godot-version             # 4.6.stable
+  project.godot              # Mobile renderer, Jolt, portrait, autoloads (features=4.8)
+  .godot-version             # 4.8-rc3
+  export_presets.cfg         # Android/iOS debug placeholders
   VERSIONS.md                # addon pins + checksums (none vendored yet)
   icon.svg
   core/
@@ -19,7 +29,7 @@ client/
     config/remote_config.gd  # remote config cache (autoload RemoteConfig)
     input/one_hand_drag.gd   # one-thumb horizontal drag (thumb-zone)
   features/
-    expedition/              # run director, waves, gates, MultiMesh squad/bullets
+    expedition/              # run director, waves, gates, MultiMesh, Trail3D ribbon
   scenes/
     boot.tscn / boot.gd      # title beat → expedition run
     expedition_run.tscn      # local playable vertical slice
@@ -38,21 +48,8 @@ client/
 ## Play locally (Expedition Run slice)
 
 ```bash
-# Editor or windowed
+# Prefer the pinned 4.8-rc3 editor binary
 godot --path client
-
-# Flow: boot title → Start Run (auto after ~2.5s) → canyon run
-# Drag in the lower half of the screen to steer; squad auto-fires forward.
-# Pause via HUD. Gates modify squad count; boss appears near end of the stage timer.
-# Balance: ../backend/config/balance/expedition.json (repo-relative from client/)
-```
-
-## Verify
-
-```bash
-godot --headless --path client --quit-after 5
+# or headless:
 godot --headless --path client --script res://tools/smoke_expedition.gd
-python3 scripts/check_banned_terms.py
 ```
-
-Addon install order and checksums: `VERSIONS.md`. Do not vendor unpinned plugins.

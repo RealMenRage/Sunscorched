@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://cq8sunscorchexrun1"]
+[gd_scene load_steps=21 format=3 uid="uid://cq8sunscorchexrun1"]
 
 [ext_resource type="Script" path="res://features/expedition/run_director.gd" id="1_dir"]
 [ext_resource type="Script" path="res://features/expedition/player_rig_controller.gd" id="2_rig"]
@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://features/expedition/squad_multimesh.gd" id="6_squad"]
 [ext_resource type="Script" path="res://features/expedition/bullet_pool.gd" id="7_bullets"]
 [ext_resource type="Script" path="res://features/expedition/run_hud.gd" id="8_hud"]
+[ext_resource type="Script" path="res://features/expedition/trail_ribbon.gd" id="9_trail"]
 
 [sub_resource type="StandardMaterial3D" id="mat_sand"]
 albedo_color = Color(0.78, 0.58, 0.34, 1)
@@ -146,10 +147,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -1.1)
 
 [node name="MuzzleFlash" type="GPUParticles3D" parent="PlayerRig/Muzzle"]
 emitting = false
-amount = 8
-lifetime = 0.08
+amount = 12
+lifetime = 0.1
 one_shot = true
 explosiveness = 1.0
+local_coords = true
+
+[node name="MuzzleTrail" type="Node3D" parent="PlayerRig/Muzzle"]
+script = ExtResource("9_trail")
+max_length = 2.8
+width = 0.07
+lifetime = 0.22
 
 [node name="WaveSpawner" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
@@ -213,8 +221,11 @@ outline_size = 8
 
 [node name="DustParticles" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -6)
-amount = 48
-lifetime = 2.2
+amount = 64
+lifetime = 2.4
+explosiveness = 0.05
+randomness = 0.35
+visibility_aabb = AABB(-8, -2, -16, 16, 8, 40)
 process_material = SubResource("ppm_dust")
 draw_pass_1 = SubResource("mesh_dust")
 

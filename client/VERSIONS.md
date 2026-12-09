@@ -10,7 +10,7 @@ Planned (not vendored yet):
 
 | Addon | Planned pin | Purpose |
 |---|---|---|
-| Terrain3D | 1.x for Godot 4.6 | World map / outpost backdrop only |
-| EffekseerForGodot4 | latest compatible | VFX |
-| nakama-godot | 3.x | Session / RPC / socket client |
+| Terrain3D | 1.x for Godot **4.8** | World map / outpost backdrop only |
+| EffekseerForGodot4 | latest compatible with 4.8 | VFX |
+| nakama-godot | 3.x (verify 4.8) | Session / RPC / socket client |
 | StoreKit 2 / Play Billing / Play Games | Godot Foundation | Mobile IAP + auth |
