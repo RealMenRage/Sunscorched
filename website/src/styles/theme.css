@@ -1,0 +1,33 @@
+/* Sunscorch theme ("Hazard Tape", chosen by Nimish 2026-12-09). Loud and playful: sun-bleached sand,
+   burnt-umber ink borders, hard offset shadows, riveted copper plates, hazard-stripe tape. */
+:root {
+  --bg: #f6e7c8; --sec-a: #f6e7c8; --sec-b: #f1dcb2; --text: #2a1608; --muted: #5b4330; --ink: #2a1608;
+  --paper: #fffaf0; --accent: #ffb21f; --accent-ink: #2a1608; --glass: #bfe6e0; --sail: #f3e3bf;
+  --c-amber: #ffb21f; --c-teal: #2fa093; --c-copper: #d4672a; --c-brass: #e8c25a; --c-rust: #c2522f; --c-ochre: #e09a2b;
+  --shadow: 6px 6px 0 var(--ink); --shadow-sm: 4px 4px 0 var(--ink); --shadow-press: 1px 1px 0 var(--ink);
+  --hero-bg: linear-gradient(180deg, #ffe3a3 0%, #ffcb73 55%, #f7b45e 100%);
+  --rb-under: #d4672a; --rb-band: #ffb21f; --rb-text: #2a1608; --rb-line: #2a1608;
+  --track-bed: rgba(42, 22, 8, 0.12); --track-tread: #2a1608;
+  --cta-bg: #2fa093; --cta-fg: #fffaf0; --badge-line: #fffaf0;
+  --wm-outline-fill: #fffaf0; --kicker-bg: #2a1608; --kicker-fg: #ffb21f;
+}
+.bd-a .sun { fill: #ffd84d; stroke: #2a1608; stroke-width: 4; }
+.bd-a .ring { fill: none; stroke: #2a1608; stroke-width: 3; stroke-dasharray: 14 18; opacity: 0.35; }
+.bd-a .sun-rings { transform-origin: 1120px 170px; animation: spin 40s linear infinite; }
+.bd-a .ridge.back { fill: #e9a25a; stroke: #2a1608; stroke-width: 3; }
+.bd-a .ridge.mid { fill: #d4672a; stroke: #2a1608; stroke-width: 3; }
+.bd-a .glass { fill: #bfe6e0; stroke: #2a1608; stroke-width: 3; }
+.bd-a .glints path { fill: #fff; }
+.haze { background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0) 0 10px, rgba(255, 255, 255, 0.035) 10px 12px); animation: haze 3s ease-in-out infinite alternate; mask-image: linear-gradient(transparent 40%, #000 75%); }
+.rb-stripe { stroke: none; }
+/* riveted plates with a hazard header strip */
+.plate { padding-top: 40px; overflow: hidden; }
+.plate::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 14px; border-bottom: 3px solid var(--ink); background: repeating-linear-gradient(-45deg, var(--pc) 0 14px, var(--ink) 14px 28px); }
+.rivet { display: block; position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--c-brass); border: 2px solid var(--ink); box-shadow: inset -2px -2px 0 rgba(0, 0, 0, 0.25); }
+.rivet.tl { top: 22px; left: 10px; } .rivet.tr { top: 22px; right: 10px; }
+.rivet.bl { bottom: 10px; left: 10px; } .rivet.br { bottom: 10px; right: 10px; }
+.sticker::after { content: ''; position: absolute; top: -12px; right: 18px; width: 60px; height: 22px; background: rgba(255, 178, 31, 0.85); border: 2px solid var(--ink); transform: rotate(6deg); }
+.s-cta { border-top: var(--bw) solid var(--ink); background: repeating-linear-gradient(-45deg, #2fa093 0 40px, #2a9387 40px 80px); }
+.s-cta .kicker { background: #ffb21f; color: #2a1608; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes haze { from { transform: translateY(0) skewX(0deg); } to { transform: translateY(-6px) skewX(-1.5deg); } }
