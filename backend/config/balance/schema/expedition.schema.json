@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sunscorch.local/balance/expedition.schema.json",
+  "title": "ExpeditionBalance",
+  "type": "object",
+  "required": [
+    "version",
+    "fixed_hz",
+    "default_stage_id",
+    "enemy_templates",
+    "wave_templates",
+    "stages"
+  ],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "fixed_hz": { "type": "integer", "minimum": 1 },
+    "input_log_hz": { "type": "integer", "minimum": 1 },
+    "daily_full_reward_allowance": { "type": "integer", "minimum": 0 },
+    "post_allowance_reward_mult": { "type": "number", "minimum": 0, "maximum": 1 },
+    "storm_front_unlock_citadel": { "type": "integer", "minimum": 1 },
+    "verify_sample_rate_prod": { "type": "number", "minimum": 0, "maximum": 1 },
+    "default_stage_id": { "type": "string", "minLength": 1 },
+    "gate_ops": { "type": "object" },
+    "enemy_templates": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["hp", "speed", "radius", "score"],
+        "properties": {
+          "hp": { "type": "number", "exclusiveMinimum": 0 },
+          "speed": { "type": "number", "exclusiveMinimum": 0 },
+          "radius": { "type": "number", "exclusiveMinimum": 0 },
+          "score": { "type": "number", "minimum": 0 },
+          "strafe_amp": { "type": "number" },
+          "color_rgb": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": { "type": "number" }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "wave_templates": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["enemy", "count"],
+        "properties": {
+          "enemy": { "type": "string", "minLength": 1 },
+          "count": { "type": "integer", "minimum": 1 },
+          "spacing_z": { "type": "number" },
+          "lane_spread": { "type": "number" },
+          "alt_enemy": { "type": "string" },
+          "alt_every": { "type": "integer", "minimum": 1 }
+        },
+        "additionalProperties": true
+      }
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "seed", "duration_sec", "waves", "rewards"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "seed": { "type": "integer" },
+          "duration_sec": { "type": "number", "exclusiveMinimum": 0 },
+          "scroll_speed": { "type": "number", "exclusiveMinimum": 0 },
+          "lane_half_width": { "type": "number", "exclusiveMinimum": 0 },
+          "start_squad": { "type": "integer", "minimum": 1 },
+          "max_squad": { "type": "integer", "minimum": 1 },
+          "fire_interval_sec": { "type": "number", "exclusiveMinimum": 0 },
+          "bullet_speed": { "type": "number", "exclusiveMinimum": 0 },
+          "bullet_damage": { "type": "number", "exclusiveMinimum": 0 },
+          "boss_at_sec": { "type": "number", "minimum": 0 },
+          "boss": { "type": "string" },
+          "gates": { "type": "array" },
+          "waves": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["at_sec", "template"],
+              "properties": {
+                "at_sec": { "type": "number", "minimum": 0 },
+                "template": { "type": "string", "minLength": 1 }
+              },
+              "additionalProperties": true
+            }
+          },
+          "stars": { "type": "object" },
+          "rewards": { "type": "object" }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

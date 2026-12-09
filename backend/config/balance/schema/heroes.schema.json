@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sunscorch.local/balance/heroes.schema.json",
+  "title": "HeroesBalance",
+  "type": "object",
+  "required": ["version", "level_cap", "factions", "faction_wheel", "pity", "roster"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "level_cap": { "type": "integer", "minimum": 1 },
+    "star_cap": { "type": "integer", "minimum": 1 },
+    "gear_slots": { "type": "integer", "minimum": 0 },
+    "march_hero_slots": { "type": "integer", "minimum": 0 },
+    "defense_line_slots": { "type": "integer", "minimum": 0 },
+    "factions": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "faction_wheel": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "deployment_auras": { "type": "object" },
+    "pity": {
+      "type": "object",
+      "required": ["legendary_base_rate", "hard_pity"],
+      "properties": {
+        "legendary_base_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "soft_pity_start": { "type": "integer", "minimum": 0 },
+        "soft_pity_bonus_per_pull": { "type": "number", "minimum": 0 },
+        "hard_pity": { "type": "integer", "minimum": 1 },
+        "featured_5050": { "type": "boolean" }
+      },
+      "additionalProperties": true
+    },
+    "roster": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "rarity", "faction"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "rarity": { "type": "string", "minLength": 1 },
+          "faction": { "type": "string", "minLength": 1 },
+          "troop_affinity": { "type": "string" },
+          "expedition_skill": { "type": "string" },
+          "battle_skills": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "passive": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "shard_costs_by_star": {
+      "type": "array",
+      "items": { "type": "number", "minimum": 0 }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sunscorch.local/balance/store.schema.json",
+  "title": "StoreBalance",
+  "type": "object",
+  "required": ["version", "rules", "products"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "rules": {
+      "type": "object",
+      "required": ["no_interstitial_popups"],
+      "properties": {
+        "no_interstitial_popups": { "type": "boolean" },
+        "max_contextual_offers_per_day": { "type": "integer", "minimum": 0 },
+        "min_offer_duration_hours": { "type": "number", "minimum": 0 },
+        "cosmetic_stat_bonus_max_each": { "type": "number", "minimum": 0 },
+        "cosmetic_stat_bonus_cap_total": { "type": "number", "minimum": 0 }
+      },
+      "additionalProperties": true
+    },
+    "products": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "sku_ios", "sku_android", "price_usd", "type", "grants"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "sku_ios": { "type": "string", "minLength": 1 },
+          "sku_android": { "type": "string", "minLength": 1 },
+          "price_usd": { "type": "number", "exclusiveMinimum": 0 },
+          "type": {
+            "type": "string",
+            "enum": [
+              "subscription",
+              "consumable",
+              "consumable_season",
+              "one_time",
+              "non_consumable"
+            ]
+          },
+          "grants": { "type": "object" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "hero_banner_pull_cost_gems": { "type": "integer", "minimum": 0 },
+    "hero_banner_ten_pull_cost_gems": { "type": "integer", "minimum": 0 }
+  },
+  "additionalProperties": true
+}
