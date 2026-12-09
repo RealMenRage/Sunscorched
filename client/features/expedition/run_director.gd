@@ -100,6 +100,22 @@ func get_score() -> int:
 	return _score
 
 
+func is_run_active() -> bool:
+	return _state == RunState.RUNNING or _state == RunState.BOSS
+
+
+func get_active_stage_id() -> String:
+	return str(_stage.get("id", ""))
+
+
+func get_run_distance() -> float:
+	return _distance
+
+
+func get_run_time() -> float:
+	return _run_time
+
+
 func _boot_run() -> void:
 	if _stage.is_empty():
 		push_error("RunDirector: no stage data; check expedition.json")
