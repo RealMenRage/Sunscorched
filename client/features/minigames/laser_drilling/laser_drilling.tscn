@@ -18,6 +18,8 @@ offset_right = 120.0
 offset_bottom = 800.0
 color = Color(0.22, 0.18, 0.14, 1)
 
+[node name="WindowPool" type="Node2D" parent="."]
+
 [node name="CoreGlow" type="ColorRect" parent="."]
 offset_left = -40.0
 offset_top = 200.0
@@ -31,15 +33,15 @@ color = Color(0.85, 0.45, 0.15, 1)
 offset_left = 24.0
 offset_top = 48.0
 offset_right = 1056.0
-offset_bottom = 120.0
-theme_override_font_sizes/font_size = 28
-text = "Laser Drilling stub"
+offset_bottom = 140.0
+theme_override_font_sizes/font_size = 26
+text = "Laser Drilling — hold to dig"
 horizontal_alignment = 1
 
 [node name="HeatBar" type="ProgressBar" parent="HUD"]
 offset_left = 240.0
-offset_top = 140.0
+offset_top = 150.0
 offset_right = 840.0
-offset_bottom = 172.0
+offset_bottom = 182.0
 max_value = 1.0
 show_percentage = false
