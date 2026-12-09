@@ -1,44 +1,337 @@
-[gd_scene load_steps=5 format=3 uid="uid://cq8sunscorchexrun1"]
+[gd_scene load_steps=20 format=3 uid="uid://cq8sunscorchexrun1"]
 
-[ext_resource type="Script" path="res://features/expedition/player_rig_controller.gd" id="1_rig"]
-[ext_resource type="Script" path="res://features/expedition/wave_spawner.gd" id="2_waves"]
-[ext_resource type="Script" path="res://features/expedition/boost_gate.gd" id="3_gate"]
-[ext_resource type="Script" path="res://core/input/one_hand_drag.gd" id="4_drag"]
+[ext_resource type="Script" path="res://features/expedition/run_director.gd" id="1_dir"]
+[ext_resource type="Script" path="res://features/expedition/player_rig_controller.gd" id="2_rig"]
+[ext_resource type="Script" path="res://features/expedition/wave_spawner.gd" id="3_waves"]
+[ext_resource type="Script" path="res://features/expedition/boost_gate.gd" id="4_gate"]
+[ext_resource type="Script" path="res://core/input/one_hand_drag.gd" id="5_drag"]
+[ext_resource type="Script" path="res://features/expedition/squad_multimesh.gd" id="6_squad"]
+[ext_resource type="Script" path="res://features/expedition/bullet_pool.gd" id="7_bullets"]
+[ext_resource type="Script" path="res://features/expedition/run_hud.gd" id="8_hud"]
+
+[sub_resource type="StandardMaterial3D" id="mat_sand"]
+albedo_color = Color(0.78, 0.58, 0.34, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="mat_copper"]
+albedo_color = Color(0.55, 0.32, 0.2, 1)
+roughness = 0.8
+metallic = 0.15
+
+[sub_resource type="StandardMaterial3D" id="mat_gate_l"]
+albedo_color = Color(0.25, 0.55, 0.4, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="mat_gate_r"]
+albedo_color = Color(0.65, 0.28, 0.22, 1)
+roughness = 0.7
+
+[sub_resource type="BoxShape3D" id="shape_gate"]
+size = Vector3(2.4, 2.2, 1.2)
+
+[sub_resource type="BoxShape3D" id="shape_player"]
+size = Vector3(1.2, 1.0, 1.6)
+
+[sub_resource type="BoxMesh" id="mesh_gate"]
+size = Vector3(2.2, 2.0, 0.6)
+
+[sub_resource type="BoxMesh" id="mesh_rig"]
+size = Vector3(1.1, 0.7, 1.8)
+
+[sub_resource type="StandardMaterial3D" id="mat_rig"]
+albedo_color = Color(0.62, 0.4, 0.26, 1)
+roughness = 0.75
+metallic = 0.2
+
+[sub_resource type="ParticleProcessMaterial" id="ppm_dust"]
+emission_shape = 3
+emission_box_extents = Vector3(5, 0.2, 12)
+direction = Vector3(0, 0.4, 1)
+spread = 25.0
+initial_velocity_min = 0.5
+initial_velocity_max = 2.0
+gravity = Vector3(0, 0.2, 0)
+scale_min = 0.2
+scale_max = 0.6
+color = Color(0.82, 0.65, 0.4, 0.55)
+
+[sub_resource type="SphereMesh" id="mesh_dust"]
+radius = 0.12
+height = 0.24
 
 [node name="ExpeditionRun" type="Node3D"]
+script = ExtResource("1_dir")
+player_path = NodePath("PlayerRig")
+spawner_path = NodePath("WaveSpawner")
+bullet_pool_path = NodePath("BulletPool")
+track_path = NodePath("CanyonTrack")
+gate_left_path = NodePath("Gates/BoostGateLeft")
+gate_right_path = NodePath("Gates/BoostGateRight")
+dust_path = NodePath("DustParticles")
+stage_id = "glass_flats_01"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 14, 4)
+light_color = Color(1, 0.9, 0.7, 1)
+light_energy = 1.15
+shadow_enabled = false
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, 0, 8, 10)
+transform = Transform3D(1, 0, 0, 0, 0.887011, 0.461749, 0, -0.461749, 0.887011, 0, 9.5, 11.5)
 current = true
+fov = 55.0
+near = 0.2
+far = 180.0
 
-[node name="PlayerRig" type="Node3D" parent="."]
-script = ExtResource("1_rig")
+[node name="CanyonTrack" type="Node3D" parent="."]
+
+[node name="Floor" type="CSGBox3D" parent="CanyonTrack"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, -20)
+size = Vector3(14, 0.5, 80)
+material = SubResource("mat_sand")
+
+[node name="FloorB" type="CSGBox3D" parent="CanyonTrack"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, -60)
+size = Vector3(14, 0.5, 80)
+material = SubResource("mat_sand")
+
+[node name="WallLeft" type="CSGBox3D" parent="CanyonTrack"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 3, -30)
+size = Vector3(2, 8, 100)
+material = SubResource("mat_copper")
+
+[node name="WallRight" type="CSGBox3D" parent="CanyonTrack"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3, -30)
+size = Vector3(2, 8, 100)
+material = SubResource("mat_copper")
+
+[node name="RimLeft" type="CSGBox3D" parent="CanyonTrack"]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, -6.2, 0.6, -20)
+size = Vector3(1.4, 1.2, 70)
+material = SubResource("mat_copper")
+
+[node name="RimRight" type="CSGBox3D" parent="CanyonTrack"]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, 6.2, 0.6, -20)
+size = Vector3(1.4, 1.2, 70)
+material = SubResource("mat_copper")
+
+[node name="PlayerRig" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("2_rig")
+squad_visual_path = NodePath("SquadMultiMesh")
+muzzle_path = NodePath("Muzzle")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerRig"]
+shape = SubResource("shape_player")
+
+[node name="RigBody" type="MeshInstance3D" parent="PlayerRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0.2)
+mesh = SubResource("mesh_rig")
+surface_material_override/0 = SubResource("mat_rig")
 
 [node name="OneHandDrag" type="Node" parent="PlayerRig"]
-script = ExtResource("4_drag")
+script = ExtResource("5_drag")
+thumb_zone_frac = 0.5
+
+[node name="SquadMultiMesh" type="MultiMeshInstance3D" parent="PlayerRig"]
+script = ExtResource("6_squad")
+max_instances = 128
+
+[node name="Muzzle" type="Marker3D" parent="PlayerRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -1.1)
+
+[node name="MuzzleFlash" type="GPUParticles3D" parent="PlayerRig/Muzzle"]
+emitting = false
+amount = 8
+lifetime = 0.08
+one_shot = true
+explosiveness = 1.0
 
 [node name="WaveSpawner" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
-script = ExtResource("2_waves")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+script = ExtResource("3_waves")
+enemy_multimesh_path = NodePath("EnemyMultiMesh")
 
-[node name="BoostGateLeft" type="Area3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.5, -12)
-script = ExtResource("3_gate")
+[node name="EnemyMultiMesh" type="MultiMeshInstance3D" parent="WaveSpawner"]
+
+[node name="BulletPool" type="MultiMeshInstance3D" parent="."]
+script = ExtResource("7_bullets")
+
+[node name="Gates" type="Node3D" parent="."]
+
+[node name="BoostGateLeft" type="Area3D" parent="Gates"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.8, -28)
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("4_gate")
 op = 0
 magnitude = 6
 lane_index = 0
+label_path = NodePath("Label3D")
 
-[node name="BoostGateCollision" type="CollisionShape3D" parent="BoostGateLeft"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Gates/BoostGateLeft"]
+mesh = SubResource("mesh_gate")
+surface_material_override/0 = SubResource("mat_gate_l")
 
-[node name="BoostGateRight" type="Area3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.5, -12)
-script = ExtResource("3_gate")
+[node name="BoostGateCollision" type="CollisionShape3D" parent="Gates/BoostGateLeft"]
+shape = SubResource("shape_gate")
+
+[node name="Label3D" type="Label3D" parent="Gates/BoostGateLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+pixel_size = 0.02
+text = "+6"
+font_size = 64
+outline_size = 8
+
+[node name="BoostGateRight" type="Area3D" parent="Gates"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.8, -28)
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("4_gate")
 op = 1
 magnitude = 2
 lane_index = 1
+label_path = NodePath("Label3D")
 
-[node name="BoostGateCollision" type="CollisionShape3D" parent="BoostGateRight"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Gates/BoostGateRight"]
+mesh = SubResource("mesh_gate")
+surface_material_override/0 = SubResource("mat_gate_r")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 10, 0)
-shadow_enabled = false
+[node name="BoostGateCollision" type="CollisionShape3D" parent="Gates/BoostGateRight"]
+shape = SubResource("shape_gate")
+
+[node name="Label3D" type="Label3D" parent="Gates/BoostGateRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+pixel_size = 0.02
+text = "x2"
+font_size = 64
+outline_size = 8
+
+[node name="DustParticles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -6)
+amount = 48
+lifetime = 2.2
+process_material = SubResource("ppm_dust")
+draw_pass_1 = SubResource("mesh_dust")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("8_hud")
+director_path = NodePath("..")
+
+[node name="Root" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBar" type="HBoxContainer" parent="HUD/Root"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 96.0
+grow_horizontal = 2
+theme_override_constants/separation = 24
+
+[node name="SquadLabel" type="Label" parent="HUD/Root/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.88, 0.7, 1)
+theme_override_font_sizes/font_size = 32
+text = "Squad 8"
+
+[node name="TimeLabel" type="Label" parent="HUD/Root/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.88, 0.7, 1)
+theme_override_font_sizes/font_size = 32
+text = "100s"
+horizontal_alignment = 1
+
+[node name="DistLabel" type="Label" parent="HUD/Root/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.88, 0.7, 1)
+theme_override_font_sizes/font_size = 32
+text = "0m"
+horizontal_alignment = 2
+
+[node name="PauseButton" type="Button" parent="HUD/Root/TopBar"]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Pause"
+
+[node name="BossBar" type="ProgressBar" parent="HUD/Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 80.0
+offset_top = 110.0
+offset_right = -80.0
+offset_bottom = 142.0
+grow_horizontal = 2
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="ThumbHint" type="Label" parent="HUD/Root"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -220.0
+offset_right = 300.0
+offset_bottom = -140.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.9, 0.78, 0.55, 0.85)
+theme_override_font_sizes/font_size = 26
+text = "Drag in lower half to steer"
+horizontal_alignment = 1
+
+[node name="PauseDim" type="ColorRect" parent="HUD/Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05, 0.03, 0.02, 0.45)
+
+[node name="EndPanel" type="PanelContainer" parent="HUD/Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -160.0
+offset_right = 260.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EndLabel" type="Label" parent="HUD/Root/EndPanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Run complete"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,17 +1,30 @@
-extends Node
-## Cold boot: apply remote-config defaults, open a stub Nakama session, then hand off.
-## Keep this scene allocation-heavy work off the expedition hot path.
+extends Control
+## Cold boot: title beat, then Expedition Run (local vertical slice, no Nakama yet).
 
 const EXPEDITION_SCENE: String = "res://scenes/expedition_run.tscn"
+const TITLE_BEAT_SEC: float = 1.6
+
+@onready var _title: Label = $Title
+@onready var _subtitle: Label = $Subtitle
+@onready var _start_btn: Button = $StartButton
+@onready var _status: Label = $Status
 
 
 func _ready() -> void:
 	Telemetry.track(&"boot_start")
 	_apply_local_config()
 	_connect_backend()
+	_start_btn.visible = false
+	_start_btn.pressed.connect(_go_expedition)
+	_status.text = "Warming amber cells…"
 	Telemetry.track(&"boot_ready")
-	# Deferred: change_scene during _ready races the tree's enter/exit bookkeeping.
-	call_deferred("_go_expedition")
+	var tween: Tween = create_tween()
+	_title.modulate.a = 0.0
+	_subtitle.modulate.a = 0.0
+	tween.tween_property(_title, "modulate:a", 1.0, 0.55)
+	tween.parallel().tween_property(_subtitle, "modulate:a", 1.0, 0.8)
+	tween.tween_interval(TITLE_BEAT_SEC)
+	tween.tween_callback(_show_start)
 
 
 func _apply_local_config() -> void:
@@ -29,9 +42,20 @@ func _connect_backend() -> void:
 	NakamaClient.connect_session(device_id)
 
 
+func _show_start() -> void:
+	_status.text = "Local vertical slice — no server rewards yet"
+	_start_btn.visible = true
+	# Auto-advance so headless / smoke still reaches the run scene.
+	get_tree().create_timer(0.8).timeout.connect(_go_expedition)
+
+
 func _go_expedition() -> void:
-	# FTUE: cold open lands in first Expedition Run (GDD 02). Stub jump for scaffold.
+	if not is_inside_tree():
+		return
+	_start_btn.disabled = true
 	var err: Error = get_tree().change_scene_to_file(EXPEDITION_SCENE)
 	if err != OK:
 		push_error("boot: failed to load %s (%s)" % [EXPEDITION_SCENE, error_string(err)])
 		Telemetry.track(&"boot_scene_error", {"err": err})
+		_status.text = "Failed to load run scene"
+		_start_btn.disabled = false

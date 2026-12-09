@@ -17,14 +17,15 @@ client/
     net/nakama_client.gd     # intent-only Nakama facade (autoload NakamaClient)
     telemetry/telemetry.gd   # event buffer (autoload Telemetry)
     config/remote_config.gd  # remote config cache (autoload RemoteConfig)
-    input/one_hand_drag.gd   # one-thumb horizontal drag (class_name OneHandDrag)
+    input/one_hand_drag.gd   # one-thumb horizontal drag (thumb-zone)
   features/
-    expedition/              # player_rig_controller, wave_spawner, boost_gate + README
+    expedition/              # run director, waves, gates, MultiMesh squad/bullets
   scenes/
-    boot.tscn / boot.gd      # cold open → expedition stub
-    expedition_run.tscn      # run scene wiring
-  assets/CREDITS.md          # third-party art/audio credits
+    boot.tscn / boot.gd      # title beat → expedition run
+    expedition_run.tscn      # local playable vertical slice
+  assets/CREDITS.md
   addons/                    # pinned plugins only (see VERSIONS.md)
+  tools/smoke_expedition.gd  # headless script smoke
 ```
 
 ## Rules
@@ -34,13 +35,24 @@ client/
 - Balance numbers live in `backend/config/balance/`, not client constants.
 - No secrets in the project. No banned terms (`python3 scripts/check_banned_terms.py`).
 
-## Run
+## Play locally (Expedition Run slice)
 
 ```bash
-# Editor or CLI (binary often at /usr/local/bin/godot)
+# Editor or windowed
 godot --path client
-# Headless smoke (quits after one frame)
-godot --headless --path client --quit
+
+# Flow: boot title → Start Run (auto after ~2.5s) → canyon run
+# Drag in the lower half of the screen to steer; squad auto-fires forward.
+# Pause via HUD. Gates modify squad count; boss appears near end of the stage timer.
+# Balance: ../backend/config/balance/expedition.json (repo-relative from client/)
+```
+
+## Verify
+
+```bash
+godot --headless --path client --quit-after 5
+godot --headless --path client --script res://tools/smoke_expedition.gd
+python3 scripts/check_banned_terms.py
 ```
 
 Addon install order and checksums: `VERSIONS.md`. Do not vendor unpinned plugins.
