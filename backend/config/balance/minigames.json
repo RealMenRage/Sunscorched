@@ -22,6 +22,33 @@
           "10": { "alloy": 90, "blueprints": 2 },
           "30": { "alloy": 220, "blueprints": 4 }
         }
+      },
+      "local_stub": {
+        "_comment": "Client-only playable stub numbers. Server still owns real rewards.",
+        "convoy_hp": 100,
+        "crawl_speed": 16,
+        "rim_x": 300,
+        "convoy_hit_radius": 52,
+        "enemies": {
+          "raider": { "hp": 3, "speed": 75, "radius": 14, "damage": 10, "score": 10, "color": [0.85, 0.3, 0.2] },
+          "drone": { "hp": 2, "speed": 100, "radius": 11, "damage": 6, "score": 15, "color": [0.4, 0.7, 0.95] },
+          "stalker": { "hp": 8, "speed": 52, "radius": 18, "damage": 16, "score": 30, "color": [0.55, 0.2, 0.55] }
+        },
+        "turrets": {
+          "harpoon": { "range": 320, "cooldown": 0.4, "damage": 2, "projectile_speed": 420, "hit_radius": 16 },
+          "arc_caster": { "range": 280, "cooldown": 0.28, "damage": 1, "projectile_speed": 460, "hit_radius": 14 },
+          "mortar": { "range": 360, "cooldown": 0.85, "damage": 4, "projectile_speed": 280, "hit_radius": 24 },
+          "flak": { "range": 260, "cooldown": 0.22, "damage": 1, "projectile_speed": 480, "hit_radius": 18 }
+        },
+        "waves": [
+          { "at_sec": 1.0, "count": 4, "kind": "raider" },
+          { "at_sec": 8.0, "count": 5, "kind": "drone" },
+          { "at_sec": 16.0, "count": 6, "kind": "raider" },
+          { "at_sec": 24.0, "count": 3, "kind": "stalker" },
+          { "at_sec": 32.0, "count": 8, "kind": "drone" },
+          { "at_sec": 42.0, "count": 4, "kind": "stalker" },
+          { "at_sec": 52.0, "count": 10, "kind": "raider" }
+        ]
       }
     },
     "laser_drilling": {

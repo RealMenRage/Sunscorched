@@ -58,7 +58,7 @@ community/discord/              # Discord desired state
 | State routing / realm cells | blueprint §2.1 | plans/backend-sharding.md | nakama/features/router | core/net | — | router tests |
 | Accounts, auth, deletion | GDD 07 | plans/auth.md | nakama/features/accounts | features/settings | — | accounts tests |
 | Expedition Run | GDD 02 | plans/expedition-run.md | services/replayverify | features/expedition | expedition.json | sim determinism tests |
-| Mini-games | GDD 02 | — | nakama/features/events (rewards) | features/minigames/* | minigames.json | |
+| Mini-games | GDD 02 | — | nakama/features/events (rewards) | features/minigames/* | minigames.json | tools/smoke_convoy.gd (convoy stub) |
 | Outpost + timers | GDD 04 | plans/economy.md | nakama/features/outpost | features/outpost | buildings.json | |
 | Research | GDD 04 | plans/economy.md | nakama/features/research | features/outpost | research.json | |
 | Troops + Med-Bay | GDD 03 | plans/combat-sim.md | nakama/features/troops | features/outpost | troops.json | |
