@@ -3,6 +3,7 @@ extends CharacterBody3D
 ## Cache child refs in _ready. _process / _physics_process must not allocate or look up nodes.
 
 const OneHandDragScript := preload("res://core/input/one_hand_drag.gd")
+const RunVfx := preload("res://features/expedition/run_vfx.gd")
 
 signal squad_changed(count: int)
 signal gate_applied(op: int, magnitude: int)
@@ -11,6 +12,7 @@ signal gate_applied(op: int, magnitude: int)
 @export var move_lerp: float = 18.0
 @export var squad_visual_path: NodePath
 @export var muzzle_path: NodePath
+@export var muzzle_flash_path: NodePath
 
 var _drag: OneHandDragScript
 var _target_x: float = 0.0
@@ -24,7 +26,10 @@ var _overcharge_left: float = 0.0
 var _shield_charges: int = 0
 var _squad_visual: Node
 var _muzzle: Node3D
+var _muzzle_flash: GPUParticles3D
 var _bullet_pool: Node
+var _shot_streaks: Node
+var _rig_wake: Node3D
 var _paused: bool = false
 
 
@@ -42,6 +47,11 @@ func _ready() -> void:
 	_muzzle = get_node_or_null(muzzle_path) as Node3D
 	if _muzzle == null:
 		_muzzle = get_node_or_null("Muzzle") as Node3D
+	_muzzle_flash = get_node_or_null(muzzle_flash_path) as GPUParticles3D
+	if _muzzle_flash == null and _muzzle != null:
+		_muzzle_flash = _muzzle.get_node_or_null("MuzzleFlash") as GPUParticles3D
+	RunVfx.ensure_muzzle_flash(_muzzle_flash)
+	_rig_wake = RunVfx.attach_rig_wake(self)
 	# CharacterBody needs a shape for optional Area gate backup.
 	if get_node_or_null("CollisionShape3D") == null:
 		var shape_node := CollisionShape3D.new()
@@ -62,8 +72,14 @@ func bind_bullet_pool(pool: Node) -> void:
 	_bullet_pool = pool
 
 
+func bind_shot_streaks(streaks: Node) -> void:
+	_shot_streaks = streaks
+
+
 func set_paused(p: bool) -> void:
 	_paused = p
+	if _rig_wake != null:
+		_rig_wake.set("emitting", not p)
 
 
 func fixed_step(delta: float) -> void:
@@ -147,6 +163,7 @@ func _fire_burst() -> void:
 	var origin: Vector3 = global_position + Vector3(0.0, 0.6, -1.2)
 	if _muzzle != null:
 		origin = _muzzle.global_position
+	RunVfx.pulse_muzzle(_muzzle_flash)
 	# Firepower scales softly with squad size without per-frame alloc.
 	var shots: int = clampi(1 + _squad_count / 20, 1, 5)
 	var i: int = 0
@@ -154,4 +171,6 @@ func _fire_burst() -> void:
 		var spread: float = float(i) - float(shots - 1) * 0.5
 		var o: Vector3 = origin + Vector3(spread * 0.25, 0.0, 0.0)
 		_bullet_pool.call("fire", o)
+		if _shot_streaks != null and _shot_streaks.has_method("spawn"):
+			_shot_streaks.call("spawn", o)
 		i += 1

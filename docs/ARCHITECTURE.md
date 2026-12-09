@@ -42,7 +42,7 @@ backend/
 client/
   core/                         # pool_manager, net (Nakama), telemetry, config, input
   features/
-    expedition/                 # player_rig_controller, wave_spawner, boost_gate, boss
+    expedition/                 # player_rig, waves, gates, Trail3D/GPUParticles VFX (4.8-aware)
     minigames/convoy_defense/  minigames/laser_drilling/  minigames/glider_run/
     outpost/  worldmap/  heroes/  clans/  store/  mail/  settings/  ftue/
   assets/                       # shared art/audio; feature-only assets live in the feature

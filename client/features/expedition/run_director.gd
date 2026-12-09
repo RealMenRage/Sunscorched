@@ -6,6 +6,7 @@ const BalanceLoader := preload("res://features/expedition/balance_loader.gd")
 const BoostGateScript := preload("res://features/expedition/boost_gate.gd")
 const RunScoring := preload("res://features/expedition/run_scoring.gd")
 const RunVfx := preload("res://features/expedition/run_vfx.gd")
+const ShotStreaksScript := preload("res://features/expedition/shot_streaks.gd")
 
 signal run_started(stage_id: String)
 signal run_ended(stars: int, score: int, distance: float)
@@ -26,6 +27,7 @@ enum RunState {
 @export var gate_left_path: NodePath
 @export var gate_right_path: NodePath
 @export var dust_path: NodePath
+@export var shot_streaks_path: NodePath
 @export var stage_id: String = ""
 
 var _state: RunState = RunState.BOOT
@@ -50,6 +52,7 @@ var _track: Node3D
 var _gate_left: Node
 var _gate_right: Node
 var _dust: GPUParticles3D
+var _shot_streaks: Node
 var _gate_pairs: Array = []
 var _gate_pair_index: int = 0
 var _next_gate_z: float = 0.0
@@ -73,6 +76,13 @@ func _ready() -> void:
 	_gate_left = get_node_or_null(gate_left_path)
 	_gate_right = get_node_or_null(gate_right_path)
 	_dust = get_node_or_null(dust_path) as GPUParticles3D
+	_shot_streaks = get_node_or_null(shot_streaks_path)
+	if _shot_streaks == null:
+		_shot_streaks = get_node_or_null("ShotStreaks")
+	if _shot_streaks == null:
+		_shot_streaks = ShotStreaksScript.new()
+		_shot_streaks.name = "ShotStreaks"
+		add_child(_shot_streaks)
 	_balance = BalanceLoader.load_balance()
 	_stage = BalanceLoader.get_stage(_balance, stage_id)
 	_fixed_dt = 1.0 / maxf(1.0, float(_balance.get("fixed_hz", 60)))
@@ -116,17 +126,22 @@ func _boot_run() -> void:
 		_player.call("configure_stage", _peak_squad, max_squad, lane_half, fire_iv)
 	if _player != null and _player.has_method("bind_bullet_pool"):
 		_player.call("bind_bullet_pool", _bullets)
+	if _player != null and _player.has_method("bind_shot_streaks"):
+		_player.call("bind_shot_streaks", _shot_streaks)
 	if _player != null and _player.has_signal("squad_changed"):
 		_player.connect("squad_changed", _on_squad_changed)
 
+	var bullet_speed: float = float(_stage.get("bullet_speed", 42.0))
 	if _bullets != null and _bullets.has_method("configure"):
 		_bullets.call(
 			"configure",
-			float(_stage.get("bullet_speed", 42.0)),
+			bullet_speed,
 			int(_stage.get("bullet_damage", 1))
 		)
 	if _bullets != null and _bullets.has_method("start_pool"):
 		_bullets.call("start_pool")
+	if _shot_streaks != null and _shot_streaks.has_method("configure"):
+		_shot_streaks.call("configure", bullet_speed)
 
 	if _spawner != null and _spawner.has_method("configure_from_balance"):
 		_spawner.call("configure_from_balance", _balance, _stage)
@@ -142,8 +157,7 @@ func _boot_run() -> void:
 	_setup_gates()
 	_bind_enemy_buffers()
 	RunVfx.register_explosion_pool(_explosion_pool_id)
-	if _dust != null:
-		_dust.emitting = true
+	RunVfx.polish_dust(_dust)
 
 	_state = RunState.RUNNING
 	_run_time = 0.0
@@ -181,6 +195,9 @@ func _fixed_tick(dt: float) -> void:
 
 	if _player != null and _player.has_method("fixed_step"):
 		_player.call("fixed_step", dt)
+
+	if _shot_streaks != null and _shot_streaks.has_method("step"):
+		_shot_streaks.call("step", dt)
 
 	_update_gates()
 
@@ -338,6 +355,8 @@ func _finish_run(survived: bool) -> void:
 		_spawner.call("stop_run")
 	if _bullets != null and _bullets.has_method("stop_pool"):
 		_bullets.call("stop_pool")
+	if _shot_streaks != null and _shot_streaks.has_method("stop_all"):
+		_shot_streaks.call("stop_all")
 	if _dust != null:
 		_dust.emitting = false
 	var squad: int = 0

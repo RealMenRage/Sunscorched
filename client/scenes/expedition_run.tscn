@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://cq8sunscorchexrun1"]
+[gd_scene load_steps=22 format=3 uid="uid://cq8sunscorchexrun1"]
 
 [ext_resource type="Script" path="res://features/expedition/run_director.gd" id="1_dir"]
 [ext_resource type="Script" path="res://features/expedition/player_rig_controller.gd" id="2_rig"]
@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://features/expedition/squad_multimesh.gd" id="6_squad"]
 [ext_resource type="Script" path="res://features/expedition/bullet_pool.gd" id="7_bullets"]
 [ext_resource type="Script" path="res://features/expedition/run_hud.gd" id="8_hud"]
+[ext_resource type="Script" path="res://features/expedition/shot_streaks.gd" id="9_streaks"]
 
 [sub_resource type="StandardMaterial3D" id="mat_sand"]
 albedo_color = Color(0.78, 0.58, 0.34, 1)
@@ -45,19 +46,33 @@ metallic = 0.2
 
 [sub_resource type="ParticleProcessMaterial" id="ppm_dust"]
 emission_shape = 3
-emission_box_extents = Vector3(5, 0.2, 12)
-direction = Vector3(0, 0.4, 1)
-spread = 25.0
-initial_velocity_min = 0.5
-initial_velocity_max = 2.0
-gravity = Vector3(0, 0.2, 0)
-scale_min = 0.2
-scale_max = 0.6
-color = Color(0.82, 0.65, 0.4, 0.55)
+emission_box_extents = Vector3(5, 0.25, 14)
+direction = Vector3(0, 0.45, 1)
+spread = 28.0
+initial_velocity_min = 0.6
+initial_velocity_max = 2.4
+gravity = Vector3(0, 0.15, 0)
+scale_min = 0.18
+scale_max = 0.55
+color = Color(0.84, 0.66, 0.42, 0.5)
 
 [sub_resource type="SphereMesh" id="mesh_dust"]
-radius = 0.12
-height = 0.24
+radius = 0.11
+height = 0.22
+
+[sub_resource type="ParticleProcessMaterial" id="ppm_muzzle"]
+direction = Vector3(0, 0.15, -1)
+spread = 28.0
+initial_velocity_min = 4.0
+initial_velocity_max = 9.0
+gravity = Vector3(0, -2, 0)
+scale_min = 0.08
+scale_max = 0.22
+color = Color(1, 0.72, 0.28, 1)
+
+[sub_resource type="SphereMesh" id="mesh_muzzle"]
+radius = 0.06
+height = 0.12
 
 [node name="ExpeditionRun" type="Node3D"]
 script = ExtResource("1_dir")
@@ -68,6 +83,7 @@ track_path = NodePath("CanyonTrack")
 gate_left_path = NodePath("Gates/BoostGateLeft")
 gate_right_path = NodePath("Gates/BoostGateRight")
 dust_path = NodePath("DustParticles")
+shot_streaks_path = NodePath("ShotStreaks")
 stage_id = "glass_flats_01"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
@@ -124,6 +140,7 @@ collision_mask = 1
 script = ExtResource("2_rig")
 squad_visual_path = NodePath("SquadMultiMesh")
 muzzle_path = NodePath("Muzzle")
+muzzle_flash_path = NodePath("Muzzle/MuzzleFlash")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerRig"]
 shape = SubResource("shape_player")
@@ -146,10 +163,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -1.1)
 
 [node name="MuzzleFlash" type="GPUParticles3D" parent="PlayerRig/Muzzle"]
 emitting = false
-amount = 8
-lifetime = 0.08
+amount = 12
+lifetime = 0.07
 one_shot = true
 explosiveness = 1.0
+local_coords = true
+process_material = SubResource("ppm_muzzle")
+draw_pass_1 = SubResource("mesh_muzzle")
 
 [node name="WaveSpawner" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
@@ -160,6 +180,9 @@ enemy_multimesh_path = NodePath("EnemyMultiMesh")
 
 [node name="BulletPool" type="MultiMeshInstance3D" parent="."]
 script = ExtResource("7_bullets")
+
+[node name="ShotStreaks" type="Node3D" parent="."]
+script = ExtResource("9_streaks")
 
 [node name="Gates" type="Node3D" parent="."]
 
@@ -213,8 +236,9 @@ outline_size = 8
 
 [node name="DustParticles" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -6)
-amount = 48
-lifetime = 2.2
+amount = 72
+lifetime = 2.4
+visibility_aabb = AABB(-8, -2, -40, 16, 8, 80)
 process_material = SubResource("ppm_dust")
 draw_pass_1 = SubResource("mesh_dust")
 
