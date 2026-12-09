@@ -33,7 +33,7 @@ Done when (web shop): a logged-in player picks a character, picks a pack, pays i
 Consequences:
 - The web shop must work fully on its own (direct traffic), not only as a link-out.
 - In-app "Buy on web" button is a **remote-config flag per storefront country**, off by default, on only where the rule above allows it. The in-app store stays complete everywhere.
-- Web prices are set per region from the *net* we keep, so a web-linked US sale can still be cheaper than IAP even after a future Apple/Google link fee.
+- Web price = in-app price in every region (Nimish, 2026-12-09); the web bonus is sized from the *net* we keep so a web-linked sale stays better value even after a future Apple/Google link fee.
 - Sources: neonpay.com Apple fees 2026 summary, Android Developers Blog "Expanded billing choice" (Jun 2026), Allocents web-store comparison. Vendor blogs; confirm on Apple/Google developer docs before launch.
 
 ## Design
@@ -66,7 +66,7 @@ Player on sunscorch.com/shop
 
 ### Interfaces
 
-- `backend/config/balance/store.json`: products (sku, contents, gem-equivalent, region price points, web bonus, limits per account, age restrictions, country blocks). One catalog for IAP and web; web adds `web_price` and `web_bonus`. Website reads a public, filtered copy at build time. (Balance numbers never in code: hard rule 6.)
+- `backend/config/balance/store.json`: products (sku, contents, gem-equivalent, region price points, web bonus, limits per account, age restrictions, country blocks). One catalog for IAP and web; prices are the same on both, the web adds `web_bonus` on every product. Website reads a public, filtered copy at build time. (Balance numbers never in code: hard rule 6.)
 - Pages Functions: `POST /api/shop/checkout`, `GET /api/shop/order/:id`, `GET /api/shop/catalog` (region-priced), `POST /webhooks/shop`.
 - Nakama Go RPC (server-to-server key, never exposed): `economy_grant(source, external_id, character_id, sku)`, `economy_revoke(source, external_id)`.
 - Tables: `shop_orders (id, account_id, character_id, sku, region, price, currency, provider, provider_ref, status, created_at, granted_at)`, unique `(provider, provider_ref)`; grants reuse `wallet_ledger` with `source='web'`.
@@ -123,7 +123,7 @@ Sandbox on staging -> internal testers with real cards and immediate refunds -> 
 ## Open questions
 
 1. D8 provider (recommend a web-shop merchant of record; shortlist and quotes).
-2. Web discount policy: same price with bonus gems (+10-20%), or lower price? Bonus is usual and keeps parity with app-store price rules.
+2. ~~Web discount policy~~ **Decided 2026-12-09 (Nimish):** same price as in-app; the web adds a bonus on **every** product (gems, passes, bundles); in-app has no bonus. Bonus sizes live in `store.json` (`web_bonus`).
 3. Which countries at soft launch (drives tax, payment methods, link-out rules)?
 4. Privacy policy and ToS (refunds, negative balance) must be live before the first real sale.
 5. LLC (D7) must exist before payouts; most providers require a business entity.

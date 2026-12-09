@@ -5,6 +5,7 @@ Newest first. Format: date, decision, why, status (proposed / approved / superse
 | Date | Decision | Why | Status |
 |---|---|---|---|
 | 2026-12-09 | Website theme = style A "Hazard Tape"; site gets a web shop (cheaper than in-app via web bonus), plan in `docs/plans/store-iap.md` | Nimish: "I like A", wants a clean, easy web shop like Last Z | Approved (theme); shop plan proposed |
+| 2026-12-09 | Web shop pricing: same price as in-app; bonus on every web product; no bonus in-app | Nimish: "Bonus everything on web. In game will have no bonus. Same price" | Approved |
 | 2026-12-09 | D8: web-shop payment provider. Recommend a games web-shop merchant of record (Xsolla / Appcharge / Stash class) over Stripe direct | MoR handles VAT/GST, fraud, chargebacks for a two-person studio | Proposed |
 | 2026-12-09 | Website home page built now (Phase 1, local only) from Huggo Tape Template techniques via the Cobble adaptation, re-themed; four style variants for review | Nimish asked for it directly and for 3-4 styles | Proposed (pick a variant in PR) |
 | 2026-12-09 | Claude pushes Phase 1 to `main` (one-time exception to "humans merge"; normal flow stays draft PR + human merge) | Nimish: "push everything to main once completed" | Approved |

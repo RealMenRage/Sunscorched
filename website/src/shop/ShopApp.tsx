@@ -33,7 +33,11 @@ function ProductCard({ p, onBuy }: { p: Product; onBuy: (p: Product) => void }) 
             <p className="vs-app">In-app: {p.appGems!.toLocaleString('en-US')} gems</p>
           </>
         ) : (
-          <p className="contents">{p.contents}</p>
+          <>
+            <p className="contents">{p.contents}</p>
+            {p.webExtra && <p className="bonus">Web bonus <strong className="num">{p.webExtra}</strong></p>}
+            {p.webExtra && <p className="vs-app">In-app: no bonus</p>}
+          </>
         )}
         <button type="button" className="btn buy" onClick={() => onBuy(p)}>
           Buy <span className="num">{money(p.price)}</span>
@@ -74,7 +78,7 @@ function Checkout({ p, charId, onClose }: { p: Product; charId: string; onClose:
             <span className="kicker">Checkout</span>
             <h2 id="co-h" className="sheet-h">{p.name}</h2>
             <dl className="summary">
-              <div><dt>You get</dt><dd>{p.webGems ? `${p.webGems.toLocaleString('en-US')} gems` : p.contents}</dd></div>
+              <div><dt>You get</dt><dd>{p.webGems ? `${p.webGems.toLocaleString('en-US')} gems` : `${p.name}${p.webExtra ? ` + ${p.webExtra}` : ''}`}</dd></div>
               <div><dt>Deliver to</dt><dd>{ch.name} · {ch.state}</dd></div>
               <div className="total"><dt>Total</dt><dd className="num">{money(p.price)}</dd></div>
             </dl>

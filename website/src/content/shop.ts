@@ -16,14 +16,15 @@ export type Product = {
   tag?: string;
   color: 'amber' | 'teal' | 'copper' | 'brass' | 'rust' | 'ochre';
   limit?: string;
+  webExtra?: string; // web-only bonus on non-gem products (in-app gets none)
 };
 
 export const shopCopy = {
   demoBanner: 'Preview only · example prices · no real payments yet',
   kicker: 'Sunscorch Web Shop',
   title: 'Supply Depot',
-  sub: 'Same account, same items, more gems. Buying here skips the app-store fee, so every gem pack carries a web bonus.',
-  perks: ['+20% gems on every pack', 'Apple Pay · Google Pay · card · PayPal', 'Lands in your in-game mail'],
+  sub: 'Same account, same items, more gems. Buying here skips the app-store fee, so everything here carries a web bonus. Same price as in-app.',
+  perks: ['Web bonus on everything', 'Apple Pay · Google Pay · card · PayPal', 'Lands in your in-game mail'],
   signInTitle: 'Sign in with the account you play with',
   signInNote: 'We never see your password. Purchases go to the character you pick.',
   tabs: [
@@ -39,7 +40,7 @@ export const shopCopy = {
     { t: 'Buy in one tap', b: 'Pay with Apple Pay, Google Pay, card or PayPal. Items arrive in game mail within seconds.' },
   ],
   faq: [
-    { q: 'Why is it better value than in-app?', a: 'App stores keep up to 30% of in-app purchases. On the web that fee does not apply, so we pass most of it back to you as bonus gems.' },
+    { q: 'Why is it better value than in-app?', a: 'App stores keep up to 30% of in-app purchases. On the web that fee does not apply, so we pass it back to you as a bonus on every item, at the same price.' },
     { q: 'Where do my items go?', a: 'To the in-game mail of the character you picked. Open the game and claim them from the mailbox.' },
     { q: 'Is it safe?', a: 'Payments are handled by a certified payment provider. We never see or store your card details.' },
     { q: 'Can I get a refund?', a: 'Contact support from the game or this site. Refunds follow our Terms of Service, which will be published before the shop opens.' },
@@ -60,10 +61,10 @@ export const products: Product[] = [
   { sku: 'gems_2500', category: 'gems', name: 'Strongbox of gems', contents: 'Gems', price: 19.99, appGems: 2500, webGems: 3000, color: 'ochre' },
   { sku: 'gems_6500', category: 'gems', name: 'Rig hold of gems', contents: 'Gems', price: 49.99, appGems: 6500, webGems: 7800, color: 'ochre' },
   { sku: 'gems_14000', category: 'gems', name: 'Vault of gems', contents: 'Gems', price: 99.99, appGems: 14000, webGems: 16800, color: 'copper' },
-  { sku: 'supply_card', category: 'passes', name: 'Monthly Supply Card', contents: 'Daily gems for 30 days, 2nd builder queue, +4 h Convoy Patrol cap', price: 4.99, color: 'teal', limit: '30 days' },
-  { sku: 'season_pass', category: 'passes', name: 'Season Pass', contents: 'Premium reward track and an exclusive rig skin for this season', price: 9.99, color: 'teal', limit: 'This season' },
-  { sku: 'growth_fund', category: 'bundles', name: 'Growth Fund', contents: 'Gems paid back at Citadel milestones', price: 9.99, color: 'brass', limit: 'Once per account' },
-  { sku: 'skin_copper_sail', category: 'bundles', name: 'Copper Sail rig skin', contents: 'Cosmetic rig skin (+1% march speed, capped)', price: 4.99, color: 'rust' },
+  { sku: 'supply_card', category: 'passes', name: 'Monthly Supply Card', contents: 'Daily gems for 30 days, 2nd builder queue, +4 h Convoy Patrol cap', price: 4.99, color: 'teal', limit: '30 days', webExtra: '+120 gems' },
+  { sku: 'season_pass', category: 'passes', name: 'Season Pass', contents: 'Premium reward track and an exclusive rig skin for this season', price: 9.99, color: 'teal', limit: 'This season', webExtra: '+240 gems' },
+  { sku: 'growth_fund', category: 'bundles', name: 'Growth Fund', contents: 'Gems paid back at Citadel milestones', price: 9.99, color: 'brass', limit: 'Once per account', webExtra: '+240 gems' },
+  { sku: 'skin_copper_sail', category: 'bundles', name: 'Copper Sail rig skin', contents: 'Cosmetic rig skin (+1% march speed, capped)', price: 4.99, color: 'rust', webExtra: '+120 gems' },
 ];
 
 export const payMethods = ['Apple Pay', 'Google Pay', 'Card', 'PayPal'];
