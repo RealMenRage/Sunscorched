@@ -76,7 +76,7 @@ community/discord/              # Discord desired state
 | Discord bot + linking | GDD 07 | — | services/discordbot | features/settings | — | |
 | Infra | topology.md | — | infra/terraform | — | — | tofu validate |
 
-Status today (Phase 1): only docs, Terraform skeleton, Discord JSON and tooling exist. Every code path above is a target.
+Status today (Phase 2 start): docs + Terraform skeleton + Discord JSON; critical plans and local scaffolds landing on `cursor/phase2-code-buildout-2119`. Cloud still unapplied.
 
 ## How a session finds things (progressive retrieval)
 
