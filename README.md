@@ -51,6 +51,7 @@ Good first message to any session: "Take issue #N." The session reads the rules,
 | `benchmarks/` | Token benchmark tasks, protocol, results |
 | `docs/infra/topology.md` | AWS + Cloudflare topology, costs, Terraform layout |
 | `docs/security.md` | Threat model, controls, required security reviews (R1-R10) |
+| `docs/BUDGET.md` | 12-month lean budget per service, credits, alarms |
 | `docs/BUILD_GUIDE.md` | Tools, MCPs, accounts, downloads, hardware, Slack and Claude Team answers |
 | `docs/WORKFLOW.md` | GitHub Issues + Projects board, communication, bug pipeline |
 | `docs/HANDOFF.md` | Ownership areas, branch/PR rules, picking up work |
@@ -63,7 +64,7 @@ Good first message to any session: "Take issue #N." The session reads the rules,
 | `infra/terraform/` | Skeleton IaC: bootstrap, modules, staging/prod envs (**not applied**) |
 | `backend/` | Nakama Go modules, Go services, migrations, balance config, local docker compose |
 | `client/` | Godot project (Phase 3) |
-| `website/` | sunscorch.com (Cobble-site stack) |
+| `website/` | sunscorch.com (React + Vite, Cobble-like animation) |
 | `community/discord/` | Discord server as code (desired-state JSON) |
 | `scripts/` | `check_banned_terms.py` (IP guardrail); `ai/` tools: `repo_map.py` (symbol index), `affected_tests.py`, `run_quiet.sh`, `token_report.py` |
 | `.mcp.json`, `.serena/` | Serena code-index MCP config (shared) |
@@ -91,7 +92,7 @@ Every deviation from [`docs/brief/original-brief.md`](docs/brief/original-brief.
 | 10 | Provision/operate live through AWS/Cloudflare/Discord/Godot/Blender MCPs | Lasting changes via git + CI (Terraform PRs, Discord desired-state JSON, Godot text files + headless export). MCPs used for inspection, debugging, one-off ops | Reproducible, reviewable by the second engineer, no untracked resources (the brief's own rule) |
 | 11 | Claude queries CloudWatch and RDS, opens tested fix PR | Deterministic triage worker gathers **redacted** data from a read-only replica; Claude works only on GitHub; draft PRs; humans merge | Prompt-injection and data-leak risk from player-written text |
 | 12 | Claude job generates weekly gift codes | Scheduler (EventBridge) runs the drop from a reviewed list; Claude drafts next month's codes as a PR | Drop must not depend on an AI session; human review of rewards |
-| 13 | Website "same React" as the Cobble site | Cobble site is **not React**: static HTML from Python `build.py` + GSAP/ScrollTrigger + three.js on Cloudflare Pages. We copy that real stack. **Needs sign-off.** | Matches the reference site exactly |
+| 13 | Website "same React" as the Cobble site | React (Vite + TypeScript) on Cloudflare Pages, with GSAP + three.js for Cobble-like animation feel, but our own game look. Cobble is a direction, not a template. **Approved 2026-12-08.** | Nimish clarified: Cobble was a direction; React wanted |
 | 14 | Free chatbot behind login | Cloudflare Workers AI (free 10k neurons/day) behind game-account login, per-account quotas, WAF rate limit, no tools; staff pages behind Cloudflare Access | Free, sits on our existing edge, abuse-resistant |
 | 15 | Mini-game "Dune Rig Convoy Defense" | **Canyon Convoy Defense** | Banned-term rule |
 | 16 | "Dune Sharpshooters" | **Ridgeline Sharpshooters** | Banned-term rule |
@@ -110,6 +111,7 @@ Every deviation from [`docs/brief/original-brief.md`](docs/brief/original-brief.
 | 29 | Not specified | **Code index on now**: Serena MCP (free, local, Go/GDScript/Python/Terraform) via `.mcp.json`, plus a stdlib fallback index (`scripts/ai/repo_map.py`) for any tool. Semantic/vector search deferred until benchmarks justify it | Evaluated existing MCPs before building; "don't overengineer" |
 | 30 | Apple org enrollment implied | Apple **Individual** enrollment now; LLC + Organization before the public paid launch. Google personal accounts need 12 testers x 14 days closed testing | Faster start; legal entity needed later anyway |
 | 31 | Not specified | Account model: personal GitHub accounts in a company GitHub org; company-owned services on role emails (Cloudflare Email Routing); AWS Identity Center per person; shared password manager; form an LLC before org store enrollment | Nimish's follow-up ask |
+| 32 | Budget caps $250 staging / $1,500 prod | Lean plan: staging ~$50/mo (alarm $75), prod ~$330/mo at soft launch (alarm $100 pre-launch, $500 at launch); year 1 about $2.3k-2.75k. Staging drops NAT and interface endpoints (public-subnet tasks, SG-locked), t4g.micro DB/cache; prod starts with one realm cell, no read replica | Nimish: "we will budget less" (`docs/BUDGET.md`) |
 
 ## Contact
 

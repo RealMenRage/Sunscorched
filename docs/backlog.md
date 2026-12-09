@@ -57,8 +57,11 @@ Turn these into GitHub issues once the Projects board exists (`docs/WORKFLOW.md`
 
 | # | Title | Area | Tier |
 |---|---|---|---|
-| 37 | Port Cobble site generator + theme to Sunscorch (copper/sand/amber) | web | S |
+| 37 | React + Vite site skeleton, Sunscorch theme, GSAP/three.js hero (Cobble-like feel) | web | S |
 | 38 | Login (Apple/Google OAuth → Nakama session) in Pages Functions | web | O then S |
 | 39 | Chatbot behind login (Workers AI, quotas, AI Gateway) | web | S |
 | 40 | Redeem portal + account deletion page | web | S |
 | 41 | Security review R7 (website) | security | O + Human |
+| 42 | Staging: Cloudflare Tunnel instead of ALB (saves ~$16/mo) | infra | S |
+| 43 | Prod: fck-nat instance instead of NAT gateway | infra | S |
+| 44 | Budgets module: staging $75, prod $100 then $500, management $25, Cost Anomaly Detection | infra | S |

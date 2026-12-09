@@ -5,6 +5,11 @@ variable "env" { type = string }
 variable "cidr" { type = string }
 variable "azs" { type = list(string) }
 variable "enable_nat" { type = bool }
+variable "enable_interface_endpoints" {
+  description = "Interface endpoints cost ~$7/mo each per AZ. Off in lean staging (tasks use public IPs instead)."
+  type        = bool
+  default     = true
+}
 
 data "aws_region" "current" {}
 
@@ -96,7 +101,7 @@ resource "aws_vpc_endpoint" "s3" {
 }
 
 resource "aws_vpc_endpoint" "interface" {
-  for_each            = toset(["ecr.api", "ecr.dkr", "logs", "secretsmanager", "sts"])
+  for_each            = var.enable_interface_endpoints ? toset(["ecr.api", "ecr.dkr", "logs", "secretsmanager", "sts"]) : toset([])
   vpc_id              = aws_vpc.this.id
   service_name        = "com.amazonaws.${data.aws_region.current.region}.${each.key}"
   vpc_endpoint_type   = "Interface"

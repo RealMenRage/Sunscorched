@@ -58,20 +58,15 @@ Images in ECR (scan on push, immutable tags = git SHA). Built and pushed by GitH
 - Alarms: 5xx rate on ALB, task restarts, RDS CPU/free storage/replica lag, Valkey memory, budget thresholds. Alarm → SNS → email + Lambda → Discord `#ops-alerts` webhook.
 - Logs Insights saved queries for the bug-triage worker (parameterized).
 
-## Costs (rough, us-east-1 on-demand list prices, verify in AWS Pricing Calculator before apply)
+## Costs
 
-| Item | Staging / month | Prod soft launch / month |
-|---|---|---|
-| Fargate (Nakama cells + services + workers) | ~$60 (scaled down nightly) | ~$350-500 |
-| RDS | ~$55 | ~$400-450 (Multi-AZ m7g.large + replica + storage) |
-| Valkey | ~$20 | ~$190 |
-| ALB | ~$20 | ~$30-60 |
-| NAT / endpoints | ~$35 (endpoints) | ~$70 |
-| CloudWatch, S3, Secrets, ECR | ~$15 | ~$60-120 |
-| Cloudflare | $0 (Free) + R2 storage pennies | $25 (Pro) + R2 + Workers Paid $5 |
-| **Total** | **~$200** | **~$1,150-1,400** |
+The approved budget is `docs/BUDGET.md` (lean plan, 12 months, per service, with credits and alarms). Short version: staging about $45-55/month, prod soft launch about $315-340/month.
 
-Budget suggestion: staging $250/month hard alarm, prod $1,500 at soft launch. Savings Plans/Reserved Instances only after 2 months of stable usage.
+Lean choices that differ from the diagram above:
+
+- **Staging** has no NAT gateway and no interface endpoints: Nakama tasks run in public subnets with a public IP, locked by security groups (`assign_public_ip = true`, `enable_interface_endpoints = false`). RDS and Valkey stay in private subnets on t4g.micro. Scale to zero outside working hours. Backlog: replace the staging ALB with a Cloudflare Tunnel.
+- **Prod** starts with one realm cell (`c01`), RDS db.t4g.medium Multi-AZ without a read replica, cache.t4g.small. Backlog: fck-nat instance instead of a managed NAT gateway. Add cells, replicas and bigger instances only when load tests or real traffic need them.
+- Savings Plans only after two months of stable usage.
 
 ## Terraform layout
 

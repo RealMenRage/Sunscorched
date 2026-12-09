@@ -1,22 +1,24 @@
 # STATUS
 
-Last updated: 2026-12-08 by Claude (Phase 1 PR).
+Last updated: 2026-12-09 by Claude (Phase 1 PR, decisions round 1 recorded).
 
 ## Current phase
 
 **Phase 1: plan + repo skeleton — waiting for Nimish's review.** Nothing is provisioned. Phase 2 starts only after written approval (see `docs/blueprint/MASTER_BLUEPRINT.md` §6).
 
-## Decisions needed from Nimish (blocking Phase 2)
+## Decisions
+
+Approved 2026-12-08 by Nimish: D1, D2, D3 (React), D5 (lean budget). D7 deferred. Still open: D4, D6.
 
 | # | Question | Recommendation |
 |---|---|---|
-| D1 | Approve renames "Outriders" → "Rigrunners" and "Sunspire" → "Zenith Citadel"? | Approve (trademark risk) |
-| D2 | Approve realm-cell sharding on OSS Nakama (vs paying for Heroic Cloud from day one)? | Approve; revisit at soft launch |
-| D3 | Website: follow the Cobble site's actual stack (static + GSAP + three.js), not React? | Approve; React only if the player hub grows into an app |
+| D1 | Renames "Outriders" → "Rigrunners", "Sunspire" → "Zenith Citadel" | **Approved** |
+| D2 | Realm-cell sharding on OSS Nakama | **Approved**; revisit at soft launch |
+| D3 | Website stack | **Approved: React (Vite + TS) + GSAP + three.js**; Cobble = animation direction, own game look |
 | D4 | Ownership split in `docs/HANDOFF.md` §1 | Confirm or edit |
-| D5 | Monthly budget caps: staging $250, prod $1,500 at soft launch | Confirm |
+| D5 | Budget | **Approved: lean plan** (`docs/BUDGET.md`): staging alarm $75, prod $100 pre-launch then $500 at soft launch, year 1 about $2.3k-2.75k |
 | D6 | Claude Team plan: switch now or later? (`docs/claude-team-migration.md`) | Switch before Phase 2 so both engineers share one org |
-| D7 | Form an LLC now or later? (`docs/BUILD_GUIDE.md` §3a) | Start Apple as Individual now; form LLC before the public paid launch and move stores to Organization |
+| D7 | LLC | **Later** (before public paid launch). Apple as Individual for now |
 
 ## Owner actions (start now: long lead times)
 
@@ -58,5 +60,6 @@ None yet.
 
 ## Done
 
+- 2026-12-09: Lean 12-month budget (`docs/BUDGET.md`) and matching Terraform sizing; website plan switched to React; D1/D2/D3/D5 recorded.
 - 2026-12-08: Token-efficient AI dev setup (feature map, LESSONS, Serena code index, repo_map, affected tests, quiet logs, skills, token report, benchmarks); account ownership model.
 - 2026-12-08: Phase 1 GDD, blueprint, security plan, topology, skeleton Terraform (validated offline), repo layout, CLAUDE.md, handoff docs.

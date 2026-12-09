@@ -37,7 +37,7 @@ variable "frontier_image" { type = string }
 module "budgets" {
   source            = "../../modules/budgets"
   env               = "staging"
-  monthly_limit_usd = 250
+  monthly_limit_usd = 75 # docs/BUDGET.md §7
   alert_emails      = var.alert_emails
 }
 
@@ -47,6 +47,8 @@ module "network" {
   cidr       = "10.20.0.0/16"
   azs        = ["us-east-1a", "us-east-1b"]
   enable_nat = false
+  # Lean staging: no interface endpoints (~$36/mo); tasks use public IPs.
+  enable_interface_endpoints = false
 }
 
 module "ecs" {
@@ -60,9 +62,11 @@ module "ecs" {
   realm_cells                 = ["c01"]
   nakama_image                = var.nakama_image
   frontier_image              = var.frontier_image
-  nakama_cpu                  = 2048
-  nakama_memory               = 4096
+  nakama_cpu                  = 1024
+  nakama_memory               = 2048
   frontier_desired            = 1
+  task_subnet_ids             = module.network.public_subnet_ids
+  assign_public_ip            = true
   secrets = {
     DB_SECRET     = module.rds.master_secret_arn
     VALKEY_SECRET = module.cache.auth_secret_arn
@@ -75,9 +79,9 @@ module "rds" {
   vpc_id                = module.network.vpc_id
   subnet_ids            = module.network.private_subnet_ids
   allowed_sg_ids        = [module.ecs.tasks_security_group_id]
-  instance_class        = "db.t4g.medium"
+  instance_class        = "db.t4g.micro"
   multi_az              = false
-  allocated_storage_gb  = 50
+  allocated_storage_gb  = 20
   backup_retention_days = 7
   create_read_replica   = false
 }
@@ -88,7 +92,7 @@ module "cache" {
   vpc_id         = module.network.vpc_id
   subnet_ids     = module.network.private_subnet_ids
   allowed_sg_ids = [module.ecs.tasks_security_group_id]
-  node_type      = "cache.t4g.small"
+  node_type      = "cache.t4g.micro"
   replicas       = 0
 }
 

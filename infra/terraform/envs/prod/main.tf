@@ -37,7 +37,7 @@ variable "frontier_image" { type = string }
 module "budgets" {
   source            = "../../modules/budgets"
   env               = "prod"
-  monthly_limit_usd = 1500
+  monthly_limit_usd = 500 # soft launch; $100 while only load testing (docs/BUDGET.md §7)
   alert_emails      = var.alert_emails
 }
 
@@ -46,7 +46,7 @@ module "network" {
   env        = "prod"
   cidr       = "10.30.0.0/16"
   azs        = ["us-east-1a", "us-east-1b"]
-  enable_nat = true
+  enable_nat = true # TODO Phase 2: swap NAT Gateway for fck-nat on t4g.nano (docs/BUDGET.md)
 }
 
 module "ecs" {
@@ -57,11 +57,11 @@ module "ecs" {
   private_subnet_ids          = module.network.private_subnet_ids
   acm_certificate_arn         = var.acm_certificate_arn
   origin_mtls_trust_store_arn = var.origin_mtls_trust_store_arn
-  realm_cells                 = ["c01", "c02"]
+  realm_cells                 = ["c01"]
   nakama_image                = var.nakama_image
   frontier_image              = var.frontier_image
-  nakama_cpu                  = 4096
-  nakama_memory               = 8192
+  nakama_cpu                  = 2048
+  nakama_memory               = 4096
   frontier_desired            = 2
   secrets = {
     DB_SECRET     = module.rds.master_secret_arn
@@ -75,11 +75,11 @@ module "rds" {
   vpc_id                = module.network.vpc_id
   subnet_ids            = module.network.private_subnet_ids
   allowed_sg_ids        = [module.ecs.tasks_security_group_id]
-  instance_class        = "db.m7g.large"
+  instance_class        = "db.t4g.medium"
   multi_az              = true
-  allocated_storage_gb  = 200
+  allocated_storage_gb  = 50
   backup_retention_days = 30
-  create_read_replica   = true
+  create_read_replica   = false
 }
 
 module "cache" {
@@ -88,7 +88,7 @@ module "cache" {
   vpc_id         = module.network.vpc_id
   subnet_ids     = module.network.private_subnet_ids
   allowed_sg_ids = [module.ecs.tasks_security_group_id]
-  node_type      = "cache.m7g.large"
+  node_type      = "cache.t4g.small"
   replicas       = 1
 }
 

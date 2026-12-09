@@ -21,6 +21,16 @@ variable "frontier_image" { type = string }
 variable "nakama_cpu" { type = number }
 variable "nakama_memory" { type = number }
 variable "frontier_desired" { type = number }
+variable "assign_public_ip" {
+  description = "Lean staging: run tasks in public subnets with a public IP (no NAT/endpoints). Inbound stays closed by the tasks security group."
+  type        = bool
+  default     = false
+}
+variable "task_subnet_ids" {
+  description = "Subnets for tasks. Defaults to private_subnet_ids when empty."
+  type        = list(string)
+  default     = []
+}
 variable "secrets" {
   description = "Map of env var name => Secrets Manager ARN injected into containers."
   type        = map(string)
@@ -155,7 +165,8 @@ resource "aws_iam_role" "task" {
 }
 
 locals {
-  secret_env = [for k, arn in var.secrets : { name = k, valueFrom = arn }]
+  task_subnets = length(var.task_subnet_ids) > 0 ? var.task_subnet_ids : var.private_subnet_ids
+  secret_env   = [for k, arn in var.secrets : { name = k, valueFrom = arn }]
 }
 
 # --- Realm cells: one target group + one service with desired_count = 1 each ---
@@ -231,8 +242,9 @@ resource "aws_ecs_service" "cell" {
   deployment_minimum_healthy_percent = 0
   deployment_maximum_percent         = 100
   network_configuration {
-    subnets         = var.private_subnet_ids
-    security_groups = [aws_security_group.tasks.id]
+    subnets          = local.task_subnets
+    security_groups  = [aws_security_group.tasks.id]
+    assign_public_ip = var.assign_public_ip
   }
   load_balancer {
     target_group_arn = aws_lb_target_group.cell[each.key].arn
@@ -299,8 +311,9 @@ resource "aws_ecs_service" "frontier" {
   desired_count   = var.frontier_desired
   launch_type     = "FARGATE"
   network_configuration {
-    subnets         = var.private_subnet_ids
-    security_groups = [aws_security_group.tasks.id]
+    subnets          = local.task_subnets
+    security_groups  = [aws_security_group.tasks.id]
+    assign_public_ip = var.assign_public_ip
   }
   load_balancer {
     target_group_arn = aws_lb_target_group.frontier.arn
