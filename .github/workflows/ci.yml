@@ -70,3 +70,36 @@ jobs:
           git checkout -q FETCH_HEAD
       - name: Trivy config scan (report only in Phase 1)
         run: docker run --rm -v "$PWD:/src" aquasec/trivy:0.58.2 config /src/infra/terraform --severity HIGH,CRITICAL --exit-code 0
+
+  go-test:
+    runs-on: ubuntu-latest
+    env:
+      GOTOOLCHAIN: auto
+    steps:
+      # The repo uses SHA-256 object format, which actions/checkout@v4 cannot fetch.
+      - name: Checkout (SHA-256 repo)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}"
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic ${AUTH}" fetch -q --depth=1 origin "${GITHUB_SHA}"
+          git checkout -q FETCH_HEAD
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: backend/nakama/go.mod
+          cache-dependency-path: |
+            backend/nakama/go.sum
+            backend/go.work.sum
+      - name: Nakama module tests
+        working-directory: backend/nakama
+        run: go test ./...
+      - name: Frontier service tests
+        run: |
+          set -euo pipefail
+          for d in backend/services/*/; do
+            echo "::group::go test ${d}"
+            (cd "$d" && go test ./...)
+            echo "::endgroup::"
+          done
