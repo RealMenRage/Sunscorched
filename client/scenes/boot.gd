@@ -45,7 +45,16 @@ func _connect_backend() -> void:
 	var device_id: String = OS.get_unique_id()
 	if device_id.is_empty():
 		device_id = "dev-device"
-	NakamaClient.connect_session(device_id)
+	var scheme: String = RemoteConfig.get_string("nakama_scheme", "http")
+	NakamaClient.configure(NakamaClient.host, NakamaClient.port, scheme)
+	var session: Dictionary = await NakamaClient.connect_session(device_id)
+	if session.get("ok", false):
+		if session.get("stub", false):
+			Telemetry.track(&"nakama_session_stub")
+		else:
+			Telemetry.track(&"nakama_session_ok", {"user_id": str(session.get("user_id", ""))})
+	else:
+		Telemetry.track(&"nakama_session_error", {"error": str(session.get("error", ""))})
 
 
 func _show_start() -> void:
