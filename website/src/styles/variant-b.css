@@ -1,0 +1,45 @@
+/* Variant B: "Night Convoy". Dark desert night, glowing amber cells, teal patina,
+   rig headlights. Thin glowing lines instead of chunky ink. */
+html[data-variant='b'] {
+  color-scheme: dark;
+  --bg: #0e0b14; --sec-a: #110d19; --sec-b: #161120; --text: #f6ead6; --muted: #bfae93; --ink: #07050b; --heading: #fff4e0;
+  --paper: #1c1628; --text-on-paper: #f6ead6; --accent: #ffb000; --accent-ink: #1a0f00; --alt-btn: transparent; --focus: #5ff2d8;
+  --glass: #1f5552; --sail: #e8d6b0;
+  --c-amber: #ffb000; --c-teal: #2fd1b8; --c-copper: #e0743a; --c-brass: #e2c068; --c-rust: #d0553a; --c-ochre: #e5a33b;
+  --shadow: 0 0 0 1px rgba(255, 176, 0, 0.25), 0 18px 50px -12px rgba(255, 120, 0, 0.35); --shadow-sm: 0 0 0 1px rgba(255, 176, 0, 0.3), 0 8px 24px -8px rgba(255, 120, 0, 0.4);
+  --hero-bg: radial-gradient(120% 90% at 78% 20%, #2a1d3d 0%, #150f22 45%, #0b0811 100%);
+  --hero-text: #f6ead6; --wm-fill: #ffb000; --wm-outline-fill: transparent; --wm-stroke: 2px; --wm-stroke-color: #2fd1b8;
+  --rb-under: #ff6a00; --rb-band: #ffb000; --rb-text: #1a0f00; --rb-line: #fff3d6;
+  --track-bed: rgba(47, 209, 184, 0.08); --track-tread: #2fd1b8;
+  --top-bg: rgba(14, 11, 20, 0.82); --top-line: rgba(255, 176, 0, 0.25); --top-blur: blur(10px); --brand-fg: #fff4e0;
+  --kicker-bg: transparent; --kicker-fg: #2fd1b8; --link-hover: rgba(255, 176, 0, 0.15); --link-hover-fg: #ffb000;
+  --scrap-bg: #241d33; --scrap-fg: #f6ead6; --tape: rgba(47, 209, 184, 0.55); --note: #ffb000; --wheel-arrow: #2fd1b8;
+  --cta-bg: radial-gradient(80% 120% at 50% 100%, #3a1d05 0%, #0e0b14 70%); --cta-fg: #fff4e0; --badge-line: #ffb000; --badge-fg: #ffb000;
+  --foot-bg: #07050b; --foot-fg: #bfae93; --flats-sky: linear-gradient(#2a1d3d, #4a2a3a);
+}
+html[data-variant='b'] .kicker { border: 1px solid #2fd1b8; box-shadow: 0 0 18px rgba(47, 209, 184, 0.35); }
+html[data-variant='b'] .btn { border-width: 0; box-shadow: 0 0 0 1px #ffb000, 0 0 26px rgba(255, 176, 0, 0.55); }
+html[data-variant='b'] .btn:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px #ffd166, 0 0 40px rgba(255, 176, 0, 0.8); }
+html[data-variant='b'] .btn.alt { color: #ffb000; box-shadow: inset 0 0 0 1px #ffb000; }
+html[data-variant='b'] .eyebrow, html[data-variant='b'] .proof > div { border: 1px solid rgba(255, 176, 0, 0.35); background: rgba(28, 22, 40, 0.75); }
+html[data-variant='b'] .wordmark .row-0 { text-shadow: 0 0 30px rgba(255, 150, 0, 0.6), 0 0 80px rgba(255, 106, 0, 0.35); }
+html[data-variant='b'] .wordmark .l.o { filter: drop-shadow(0 0 12px rgba(47, 209, 184, 0.6)); }
+html[data-variant='b'] .hero { border-bottom: 1px solid rgba(255, 176, 0, 0.25); }
+html[data-variant='b'] .bd-b .star { fill: #fff6e0; opacity: 0.75; }
+html[data-variant='b'] .bd-b .star.tw { animation: twinkle 2.4s ease-in-out infinite alternate; }
+html[data-variant='b'] .bd-b .moon { fill: #ffe2a8; }
+html[data-variant='b'] .bd-b .ridge.back { fill: #1d1530; }
+html[data-variant='b'] .bd-b .ridge.mid { fill: #140f22; }
+html[data-variant='b'] .bd-b .glass { fill: #0f2a2b; }
+html[data-variant='b'] .bd-b .beams path { fill: rgba(255, 210, 120, 0.12); animation: beam 3s ease-in-out infinite alternate; }
+html[data-variant='b'] .plate, html[data-variant='b'] .sticker, html[data-variant='b'] .flats-art, html[data-variant='b'] .scrap { border: 1px solid rgba(255, 176, 0, 0.28); }
+html[data-variant='b'] .plate { background: linear-gradient(180deg, rgba(36, 28, 52, 0.95), rgba(22, 17, 32, 0.95)); }
+html[data-variant='b'] .plate::before { content: ''; position: absolute; left: 20px; right: 20px; top: -1px; height: 2px; background: var(--pc); box-shadow: 0 0 18px var(--pc); }
+html[data-variant='b'] .plate-tag { border: 0; box-shadow: 0 0 16px color-mix(in srgb, var(--pc) 60%, transparent); }
+html[data-variant='b'] .sticker { box-shadow: inset 0 0 0 1px rgba(47, 209, 184, 0.15), 0 10px 40px -10px rgba(47, 209, 184, 0.3); }
+html[data-variant='b'] .st-level { background: #2fd1b8; color: #07050b; }
+html[data-variant='b'] .wheel-node circle { stroke: #07050b; }
+html[data-variant='b'] .wheel-ring { stroke: #ffb000; }
+html[data-variant='b'] .badge { border-style: solid; border-width: 1px; box-shadow: 0 0 20px rgba(255, 176, 0, 0.3); }
+@keyframes twinkle { from { opacity: 0.25; } to { opacity: 1; } }
+@keyframes beam { from { opacity: 0.6; } to { opacity: 1; } }

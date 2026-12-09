@@ -1,0 +1,43 @@
+/* Variant C: "Field Manual". Guild survey map: cream paper with grid, navy ink, contour lines,
+   stencil headings, rubber-stamp tags and index-card plates. Calmer, editorial. */
+html[data-variant='c'] {
+  --display: 'Saira Stencil One', Impact, sans-serif;
+  --bg: #efe6cf; --sec-a: #efe6cf; --sec-b: #e7dcc0; --text: #1f2a44; --muted: #44506b; --ink: #1f2a44;
+  --paper: #fffaf0; --accent: #c2410c; --accent-ink: #fffaf0; --glass: #cfe3dc; --sail: #fffaf0;
+  --c-amber: #e8892b; --c-teal: #3f8f86; --c-copper: #c2410c; --c-brass: #c9a24a; --c-rust: #a3402a; --c-ochre: #cf8a2e;
+  --bw: 2px; --radius: 4px; --btn-radius: 4px; --sticker-radius: 4px;
+  --shadow: 0 1px 0 var(--ink), 0 10px 22px -14px rgba(31, 42, 68, 0.5); --shadow-sm: 0 1px 0 var(--ink); --shadow-press: none;
+  --hero-bg: #efe6cf; --wm-fill: #1f2a44; --wm-outline-fill: #c2410c; --wm-stroke: 0px;
+  --rb-under: #c2410c; --rb-band: #1f2a44; --rb-text: #fffaf0; --rb-line: #fffaf0;
+  --track-bed: transparent; --track-tread: #c2410c;
+  --kicker-bg: transparent; --kicker-fg: #c2410c; --pc-ink: #fffaf0;
+  --scrap-bg: #fffaf0; --tape: rgba(63, 143, 134, 0.5); --note: #c2410c; --wheel-arrow: #c2410c;
+  --cta-bg: #1f2a44; --cta-fg: #efe6cf; --badge-line: #efe6cf; --foot-bg: #18213a; --foot-fg: #d9cfb4; --flats-sky: #f6efdc;
+  --top-bg: rgba(239, 230, 207, 0.95);
+}
+html[data-variant='c'] body { background-image: linear-gradient(rgba(31, 42, 68, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(31, 42, 68, 0.06) 1px, transparent 1px); background-size: 32px 32px; }
+html[data-variant='c'] .s-run, html[data-variant='c'] .s-guilds, html[data-variant='c'] .s-flats, html[data-variant='c'] .s-threats, html[data-variant='c'] .hero { background: transparent; }
+html[data-variant='c'] .s-flats, html[data-variant='c'] .s-threats { border-top: 2px dashed rgba(31, 42, 68, 0.35); border-bottom: 2px dashed rgba(31, 42, 68, 0.35); }
+html[data-variant='c'] h2, html[data-variant='c'] h3, html[data-variant='c'] .plate-title, html[data-variant='c'] .brand, html[data-variant='c'] .foot-brand { font-weight: 400; letter-spacing: 0.02em; }
+html[data-variant='c'] .wordmark { font-weight: 400; font-size: clamp(68px, 11.5vw, 160px); line-height: 0.88; }
+html[data-variant='c'] .kicker { border: 2px solid #c2410c; border-radius: 3px; transform: rotate(-2deg); }
+html[data-variant='c'] .eyebrow { border-radius: 3px; border-style: dashed; }
+html[data-variant='c'] .bd-c .gridline { fill: none; stroke: rgba(31, 42, 68, 0.08); }
+html[data-variant='c'] .bd-c .contours ellipse { fill: none; stroke: #8a6a3f; stroke-width: 1.5; opacity: 0.45; }
+html[data-variant='c'] .bd-c .route { fill: none; stroke: #c2410c; stroke-width: 4; stroke-dasharray: 2 14; stroke-linecap: round; }
+html[data-variant='c'] .bd-c .xmark path { stroke: #c2410c; stroke-width: 6; stroke-linecap: round; }
+html[data-variant='c'] .bd-c .compass circle { fill: none; stroke: #1f2a44; stroke-width: 2; }
+html[data-variant='c'] .bd-c .compass path { fill: #1f2a44; }
+html[data-variant='c'] .bd-c .compass text { font: 400 20px var(--stencil); fill: #1f2a44; }
+html[data-variant='c'] .hero { border-bottom: 2px solid var(--ink); }
+/* index cards: ruled lines, red margin, stamped tag */
+html[data-variant='c'] .plate { background: repeating-linear-gradient(180deg, #fffaf0 0 29px, rgba(31, 42, 68, 0.12) 29px 30px), #fffaf0; background-position: 0 14px; }
+html[data-variant='c'] .plate::before { content: ''; position: absolute; top: 0; bottom: 0; left: 14px; width: 2px; background: rgba(194, 65, 12, 0.45); }
+html[data-variant='c'] .plate-tag { position: absolute; top: -14px; right: 16px; margin: 0; border-radius: 3px; border: 2px solid var(--pc); background: #fffaf0; color: var(--pc); transform: rotate(3deg); }
+html[data-variant='c'] .plate .note { color: #c2410c; }
+html[data-variant='c'] .sticker { border-style: dashed; }
+html[data-variant='c'] .sticker:nth-child(n) { transform: none; }
+html[data-variant='c'] .st-level { background: transparent; color: #c2410c; border: 2px solid #c2410c; border-radius: 50%; padding: 10px 8px; transform: rotate(-10deg); }
+html[data-variant='c'] .wheel-node text { fill: #fffaf0; }
+html[data-variant='c'] .wheel-ring { stroke: #8a6a3f; }
+html[data-variant='c'] .s-cta { background-image: none; }

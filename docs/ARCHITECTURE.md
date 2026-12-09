@@ -46,7 +46,7 @@ client/
     minigames/convoy_defense/  minigames/laser_drilling/  minigames/glider_run/
     outpost/  worldmap/  heroes/  clans/  store/  mail/  settings/  ftue/
   assets/                       # shared art/audio; feature-only assets live in the feature
-website/                        # Cobble-style static site (see website/README.md)
+website/                        # React + Vite marketing site, 4 style variants for review (see website/README.md)
 infra/terraform/                # modules per AWS/Cloudflare concern
 community/discord/              # Discord desired state
 ```

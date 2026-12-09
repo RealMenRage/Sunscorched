@@ -112,6 +112,7 @@ Every deviation from [`docs/brief/original-brief.md`](docs/brief/original-brief.
 | 30 | Apple org enrollment implied | Apple **Individual** enrollment now; LLC + Organization before the public paid launch. Google personal accounts need 12 testers x 14 days closed testing | Faster start; legal entity needed later anyway |
 | 31 | Not specified | Account model: personal GitHub accounts in a company GitHub org; company-owned services on role emails (Cloudflare Email Routing); AWS Identity Center per person; shared password manager; form an LLC before org store enrollment | Nimish's follow-up ask |
 | 32 | Budget caps $250 staging / $1,500 prod | Lean plan: staging ~$50/mo (alarm $75), prod ~$330/mo at soft launch (alarm $100 pre-launch, $500 at launch); year 1 about $2.3k-2.75k. Staging drops NAT and interface endpoints (public-subnet tasks, SG-locked), t4g.micro DB/cache; prod starts with one realm cell, no read replica | Nimish: "we will budget less" (`docs/BUDGET.md`) |
+| 33 | Website after Phase 2 approval; Cobble a direction, not a template | Home page built in Phase 1 on Nimish's request (local build, nothing deployed), the way the Cobble site was made: techniques from the MIT-licensed Huggo Tape Template (via the Cobble adaptation), fully re-themed, own look. Four style variants (`?v=a..d`) for Nimish to pick one | Nimish, 2026-12-09: "do something like this for our website", then "make me 3-4 different styles" (`docs/plans/website.md`) |
 
 ## Contact
 

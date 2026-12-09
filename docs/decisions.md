@@ -4,6 +4,7 @@ Newest first. Format: date, decision, why, status (proposed / approved / superse
 
 | Date | Decision | Why | Status |
 |---|---|---|---|
+| 2026-12-09 | Website home page built now (Phase 1, local only) from Huggo Tape Template techniques via the Cobble adaptation, re-themed; four style variants for review | Nimish asked for it directly and for 3-4 styles | Proposed (pick a variant in PR) |
 | 2026-12-09 | Claude pushes Phase 1 to `main` (one-time exception to "humans merge"; normal flow stays draft PR + human merge) | Nimish: "push everything to main once completed" | Approved |
 | 2026-12-08 | Lean year-1 budget (`docs/BUDGET.md`): staging alarm $75, prod $100 pre-launch then $500 at soft launch; lean staging network; one prod cell | Nimish: budget less | Approved (D5) |
 | 2026-12-08 | Website: React (Vite + TS) + GSAP + three.js on CF Pages; Cobble = animation direction only, own game look | Nimish: "That's why I said React" | Approved (D3) |
