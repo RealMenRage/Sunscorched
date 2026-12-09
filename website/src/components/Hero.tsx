@@ -6,6 +6,8 @@ import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 
 const HeroScene = lazy(() => import('./HeroScene'))
 
+const BRAND = 'Sunscorch'
+
 export function Hero() {
   const rootRef = useRef<HTMLElement>(null)
   const reducedMotion = usePrefersReducedMotion()
@@ -15,17 +17,26 @@ export function Hero() {
       if (reducedMotion || !rootRef.current) {
         return
       }
-      const targets = rootRef.current.querySelectorAll('[data-hero-animate]')
-      gsap.fromTo(
-        targets,
-        { y: 28, opacity: 0 },
+
+      const letters = rootRef.current.querySelectorAll('[data-brand-letter]')
+      const copy = rootRef.current.querySelectorAll('[data-hero-animate]')
+
+      const tl = gsap.timeline({ defaults: { ease: 'power2.out' } })
+      tl.from(letters, {
+        y: 36,
+        opacity: 0,
+        rotateX: -40,
+        duration: 0.7,
+        stagger: 0.045,
+      }).from(
+        copy,
         {
-          y: 0,
-          opacity: 1,
-          duration: 0.9,
+          y: 24,
+          opacity: 0,
+          duration: 0.85,
           stagger: 0.12,
-          ease: 'power2.out',
         },
+        '-=0.35',
       )
     },
     { dependencies: [reducedMotion], scope: rootRef },
@@ -39,9 +50,20 @@ export function Hero() {
         </Suspense>
       ) : null}
       <div className="hero-wash" />
+      <div className="hero-shimmer" aria-hidden="true" />
+      <div className="hero-haze" aria-hidden="true" />
       <div className="hero-content">
-        <p className="hero-brand" data-hero-animate>
-          Sunscorch
+        <p className="hero-brand" aria-label={BRAND}>
+          {BRAND.split('').map((char, index) => (
+            <span
+              key={`${char}-${index}`}
+              className="hero-brand-letter"
+              data-brand-letter
+              aria-hidden="true"
+            >
+              {char}
+            </span>
+          ))}
         </p>
         <h1 className="hero-headline" data-hero-animate>
           Forge heat into an outpost that lasts.

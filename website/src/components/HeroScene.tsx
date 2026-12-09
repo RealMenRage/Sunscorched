@@ -1,19 +1,40 @@
 import { Canvas, useFrame } from '@react-three/fiber'
-import { useRef } from 'react'
-import type { Mesh } from 'three'
+import { useMemo, useRef } from 'react'
+import type { Mesh, MeshStandardMaterial, PerspectiveCamera } from 'three'
 
-function DuneField() {
+type DuneFieldProps = {
+  reducedMotion: boolean
+}
+
+function DuneField({ reducedMotion }: DuneFieldProps) {
   const meshRef = useRef<Mesh>(null)
   const sunRef = useRef<Mesh>(null)
+  const baseCamera = useMemo(() => ({ x: 0, y: 0.6, z: 5.5 }), [])
 
   useFrame((state) => {
+    if (reducedMotion) {
+      return
+    }
+
     const t = state.clock.getElapsedTime()
+    const camera = state.camera as PerspectiveCamera
+
+    camera.position.x = baseCamera.x + Math.sin(t * 0.11) * 0.18
+    camera.position.y = baseCamera.y + Math.cos(t * 0.08) * 0.09
+    camera.position.z = baseCamera.z + Math.sin(t * 0.05) * 0.12
+    camera.lookAt(0.2, 0.1, -2)
+
     if (meshRef.current) {
       meshRef.current.rotation.z = Math.sin(t * 0.08) * 0.03
       meshRef.current.position.y = -1.4 + Math.sin(t * 0.2) * 0.05
     }
+
     if (sunRef.current) {
       sunRef.current.position.y = 2.4 + Math.sin(t * 0.15) * 0.08
+      const material = sunRef.current.material as MeshStandardMaterial
+      material.emissiveIntensity = 0.7 + (Math.sin(t * 0.85) * 0.5 + 0.5) * 0.45
+      const pulse = 1 + Math.sin(t * 0.85) * 0.035
+      sunRef.current.scale.setScalar(pulse)
     }
   })
 
@@ -43,7 +64,15 @@ function DuneField() {
   )
 }
 
-export default function HeroScene() {
+type HeroSceneProps = {
+  reducedMotion?: boolean
+}
+
+export default function HeroScene({ reducedMotion = false }: HeroSceneProps) {
+  if (reducedMotion) {
+    return null
+  }
+
   return (
     <div className="hero-scene" aria-hidden="true">
       <Canvas
@@ -51,7 +80,7 @@ export default function HeroScene() {
         camera={{ position: [0, 0.6, 5.5], fov: 42 }}
         gl={{ antialias: true, alpha: true }}
       >
-        <DuneField />
+        <DuneField reducedMotion={reducedMotion} />
       </Canvas>
     </div>
   )
