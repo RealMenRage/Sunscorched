@@ -1,9 +1,12 @@
 extends Node3D
 ## Seed-driven enemy wave spawner for Expedition Run.
 ## Spawns into preallocated MultiMesh enemy slots from balance wave templates.
-## Never instantiate or allocate in _process / _physics_process.
+##
+## Godot 4.6–4.8: one MultiMeshInstance3D per archetype; Packed*Array SoA buffers.
+## Never instantiate, Array.resize, or Dictionary.insert in fixed_step / physics.
 
 const ENEMY_CAPACITY: int = 128
+const PARK_Y: float = -100.0
 
 signal enemy_killed(world_pos: Vector3, score: int)
 signal boss_spawned()
@@ -40,6 +43,10 @@ var _alive_count: int = 0
 
 var _mmi: MultiMeshInstance3D
 var _mm: MultiMesh
+## Reused for set_instance_transform — mutate origin/basis, do not .new() per enemy.
+var _scratch_xf: Transform3D = Transform3D.IDENTITY
+var _scratch_basis_unit: Basis = Basis.IDENTITY
+var _scratch_basis_boss: Basis = Basis.from_scale(Vector3(2.8, 2.2, 3.2))
 
 
 func _ready() -> void:
@@ -143,7 +150,9 @@ func _ensure_enemy_mesh() -> void:
 		return
 	if _mmi.multimesh != null:
 		_mm = _mmi.multimesh
+		# Cap may already be set in the scene; keep whatever instance_count is present.
 		return
+	# Setup-time only.
 	_mm = MultiMesh.new()
 	_mm.transform_format = MultiMesh.TRANSFORM_3D
 	_mm.instance_count = ENEMY_CAPACITY
@@ -164,10 +173,9 @@ func _clear_enemies() -> void:
 		_hp[i] = 0
 		_is_boss[i] = 0
 		_pos_x[i] = 0.0
-		_pos_y[i] = -100.0
+		_pos_y[i] = PARK_Y
 		_pos_z[i] = 0.0
-		if _mm != null:
-			_mm.set_instance_transform(i, Transform3D(Basis.IDENTITY, Vector3(0, -100, 0)))
+		_park_slot(i)
 	_alive_count = 0
 	if _mm != null:
 		_mm.visible_instance_count = ENEMY_CAPACITY
@@ -307,14 +315,24 @@ func _despawn_slot(slot: int) -> void:
 	_alive_count = maxi(0, _alive_count - 1)
 	if slot == _boss_slot:
 		_boss_slot = -1
-	if _mm != null:
-		_mm.set_instance_transform(slot, Transform3D(Basis.IDENTITY, Vector3(0, -100, 0)))
+	_park_slot(slot)
+
+
+func _park_slot(slot: int) -> void:
+	if _mm == null:
+		return
+	_scratch_xf.basis = _scratch_basis_unit
+	_scratch_xf.origin.x = 0.0
+	_scratch_xf.origin.y = PARK_Y
+	_scratch_xf.origin.z = 0.0
+	_mm.set_instance_transform(slot, _scratch_xf)
 
 
 func _write_enemy_xform(slot: int, as_boss: bool) -> void:
 	if _mm == null:
 		return
-	var scale_v: Vector3 = Vector3(2.8, 2.2, 3.2) if as_boss else Vector3.ONE
-	var basis := Basis.from_scale(scale_v)
-	var xf := Transform3D(basis, Vector3(_pos_x[slot], _pos_y[slot], _pos_z[slot]))
-	_mm.set_instance_transform(slot, xf)
+	_scratch_xf.basis = _scratch_basis_boss if as_boss else _scratch_basis_unit
+	_scratch_xf.origin.x = _pos_x[slot]
+	_scratch_xf.origin.y = _pos_y[slot]
+	_scratch_xf.origin.z = _pos_z[slot]
+	_mm.set_instance_transform(slot, _scratch_xf)

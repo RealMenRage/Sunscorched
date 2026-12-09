@@ -1,6 +1,11 @@
 extends MultiMeshInstance3D
-## Syncs MultiMesh instance transforms to current squad size.
-## Formation is a staggered wedge behind the rig. Hot path: no allocate, no get_node.
+## Squad crowd as one MultiMeshInstance3D (1–max_instances Rigrunners).
+##
+## Godot 4.6–4.8 notes:
+## - Set instance_count once at setup; change visible_instance_count when size changes.
+## - Layout only on set_squad_count — not every frame. Parent follows the rig transform.
+## - No get_node / Dictionary / Array growth on the layout path.
+## - Scratch Transform3D reused; identity basis, origin only.
 
 @export var max_instances: int = 128
 @export var row_spacing: float = 0.55
@@ -9,6 +14,7 @@ extends MultiMeshInstance3D
 
 var _squad_count: int = 0
 var _mesh_ready: bool = false
+var _scratch_xf: Transform3D = Transform3D.IDENTITY
 
 
 func _ready() -> void:
@@ -18,6 +24,7 @@ func _ready() -> void:
 func _ensure_multimesh() -> void:
 	if multimesh != null and _mesh_ready:
 		return
+	# Setup-time allocate only.
 	var mm: MultiMesh = MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.instance_count = max_instances
@@ -33,6 +40,7 @@ func _ensure_multimesh() -> void:
 	_mesh_ready = true
 
 
+## Rebuild wedge formation for `count` members. Call when squad size changes only.
 func set_squad_count(count: int) -> void:
 	_ensure_multimesh()
 	_squad_count = clampi(count, 0, max_instances)
@@ -45,8 +53,7 @@ func get_squad_count() -> int:
 
 
 func _layout_all() -> void:
-	# Pre-layout relative to this node (rig-local). No per-frame rebuild needed
-	# unless count changes; call again only from set_squad_count.
+	# Rig-local staggered wedge. No per-frame rebuild.
 	var placed: int = 0
 	var row: int = 0
 	while placed < _squad_count:
@@ -56,9 +63,9 @@ func _layout_all() -> void:
 		for c: int in cols:
 			if placed >= _squad_count:
 				break
-			var x: float = start_x + float(c) * col_spacing
-			var z: float = back_offset + float(row) * row_spacing
-			var xf: Transform3D = Transform3D(Basis.IDENTITY, Vector3(x, 0.3, z))
-			multimesh.set_instance_transform(placed, xf)
+			_scratch_xf.origin.x = start_x + float(c) * col_spacing
+			_scratch_xf.origin.y = 0.3
+			_scratch_xf.origin.z = back_offset + float(row) * row_spacing
+			multimesh.set_instance_transform(placed, _scratch_xf)
 			placed += 1
 		row += 1
