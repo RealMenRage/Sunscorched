@@ -51,6 +51,7 @@ function useMagneticHandlers(
       if (reducedMotion || !elasticSettle || !rootRef.current || !prefersFinePointer()) {
         return
       }
+      // Cobble letter hover: squash then elastic settle. Only touches scaleX/scaleY.
       gsap.fromTo(
         rootRef.current,
         { scaleX: 1.25, scaleY: 0.72 },
@@ -74,16 +75,18 @@ function useMagneticHandlers(
       const rect = rootRef.current.getBoundingClientRect()
       const x = event.clientX - rect.left - rect.width / 2
       const y = event.clientY - rect.top - rect.height / 2
+      // When elastic settle owns scaleX/scaleY, magnetic pull is translation only so
+      // overwrite:'auto' does not kill the Cobble squash tween.
       gsap.to(rootRef.current, {
         x: x * strength,
         y: y * strength,
-        scale: 1.045,
+        ...(elasticSettle ? {} : { scale: 1.045 }),
         duration: 0.45,
         ease: 'power4.out',
         overwrite: 'auto',
       })
     },
-    [reducedMotion, strength],
+    [elasticSettle, reducedMotion, strength],
   )
 
   const onLeave = useCallback(() => {

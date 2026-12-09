@@ -172,7 +172,12 @@ img {
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(180deg, rgba(26, 18, 12, 0.15) 0%, rgba(26, 18, 12, 0.35) 40%, rgba(26, 18, 12, 0.92) 100%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--sand-deep) 15%, transparent) 0%,
+      color-mix(in srgb, var(--sand-deep) 35%, transparent) 40%,
+      color-mix(in srgb, var(--sand-deep) 92%, transparent) 100%
+    ),
     radial-gradient(ellipse 70% 50% at 50% 0%, var(--haze), transparent 70%);
   pointer-events: none;
 }
@@ -186,9 +191,9 @@ img {
     115deg,
     transparent 0%,
     transparent 38%,
-    rgba(242, 193, 78, 0.07) 46%,
-    rgba(240, 226, 201, 0.12) 50%,
-    rgba(232, 160, 69, 0.08) 54%,
+    color-mix(in srgb, var(--amber-hot) 12%, transparent) 46%,
+    color-mix(in srgb, var(--bone) 18%, transparent) 50%,
+    color-mix(in srgb, var(--amber) 14%, transparent) 54%,
     transparent 62%,
     transparent 100%
   );
@@ -203,8 +208,16 @@ img {
   z-index: 1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 55% 40% at 65% 30%, rgba(232, 160, 69, 0.18), transparent 70%),
-    radial-gradient(ellipse 40% 35% at 30% 55%, rgba(184, 115, 51, 0.14), transparent 65%);
+    radial-gradient(
+      ellipse 55% 40% at 65% 30%,
+      color-mix(in srgb, var(--amber) 28%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 40% 35% at 30% 55%,
+      color-mix(in srgb, var(--copper) 22%, transparent),
+      transparent 65%
+    );
   filter: blur(18px);
   transform-origin: 60% 40%;
   animation: heat-haze 7.5s ease-in-out infinite alternate;

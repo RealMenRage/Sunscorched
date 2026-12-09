@@ -1,17 +1,71 @@
 import { Canvas, useFrame } from '@react-three/fiber'
-import { useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Mesh, MeshStandardMaterial, PerspectiveCamera } from 'three'
 import { getScrollState } from '../hooks/useSmoothScroll'
 
+type ThemePalette = {
+  bg: string
+  dust: string
+  amber: string
+  copper: string
+  sandRidge: string
+}
+
+const FALLBACK_PALETTE: ThemePalette = {
+  bg: '#1a120c',
+  dust: '#d4a574',
+  amber: '#e8a045',
+  copper: '#b87333',
+  sandRidge: '#3d2a1c',
+}
+
+function readPalette(): ThemePalette {
+  if (typeof document === 'undefined') {
+    return FALLBACK_PALETTE
+  }
+
+  const styles = getComputedStyle(document.documentElement)
+  const pick = (name: keyof ThemePalette, cssVar: string): string =>
+    styles.getPropertyValue(cssVar).trim() || FALLBACK_PALETTE[name]
+
+  return {
+    bg: pick('bg', '--sand-deep'),
+    dust: pick('dust', '--dust'),
+    amber: pick('amber', '--amber'),
+    copper: pick('copper', '--copper'),
+    sandRidge: pick('sandRidge', '--sand-ridge'),
+  }
+}
+
+function useThemePalette(): ThemePalette {
+  const [palette, setPalette] = useState<ThemePalette>(() => readPalette())
+
+  useEffect(() => {
+    const sync = () => setPalette(readPalette())
+    sync()
+
+    const observer = new MutationObserver(sync)
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    })
+
+    return () => observer.disconnect()
+  }, [])
+
+  return palette
+}
+
 type DuneFieldProps = {
   reducedMotion: boolean
+  palette: ThemePalette
 }
 
 function damp(current: number, target: number, lambda: number, dt: number): number {
   return current + (target - current) * (1 - Math.exp(-lambda * dt))
 }
 
-function DuneField({ reducedMotion }: DuneFieldProps) {
+function DuneField({ reducedMotion, palette }: DuneFieldProps) {
   const meshRef = useRef<Mesh>(null)
   const sunRef = useRef<Mesh>(null)
   const scrollDrive = useRef({ x: 0, y: 0, z: 0, sunY: 0 })
@@ -61,25 +115,25 @@ function DuneField({ reducedMotion }: DuneFieldProps) {
 
   return (
     <>
-      <color attach="background" args={['#1a120c']} />
-      <ambientLight intensity={0.35} color="#d4a574" />
-      <directionalLight position={[4, 6, 2]} intensity={1.4} color="#f2c14e" />
+      <color attach="background" args={[palette.bg]} />
+      <ambientLight intensity={0.35} color={palette.dust} />
+      <directionalLight position={[4, 6, 2]} intensity={1.4} color={palette.amber} />
       <mesh ref={sunRef} position={[3.2, 2.4, -6]}>
         <sphereGeometry args={[1.35, 32, 32]} />
         <meshStandardMaterial
-          color="#e8a045"
-          emissive="#b87333"
+          color={palette.amber}
+          emissive={palette.copper}
           emissiveIntensity={0.85}
           roughness={0.45}
         />
       </mesh>
       <mesh ref={meshRef} position={[0, -1.4, -1]} rotation={[-0.55, 0.15, 0.05]}>
         <planeGeometry args={[18, 10, 48, 24]} />
-        <meshStandardMaterial color="#3d2a1c" roughness={0.92} metalness={0.08} />
+        <meshStandardMaterial color={palette.sandRidge} roughness={0.92} metalness={0.08} />
       </mesh>
       <mesh position={[-2.5, -0.6, 0.5]} rotation={[-0.4, 0.4, -0.1]}>
         <planeGeometry args={[10, 5, 24, 12]} />
-        <meshStandardMaterial color="#b87333" roughness={0.85} metalness={0.2} />
+        <meshStandardMaterial color={palette.copper} roughness={0.85} metalness={0.2} />
       </mesh>
     </>
   )
@@ -90,6 +144,8 @@ type HeroSceneProps = {
 }
 
 export default function HeroScene({ reducedMotion = false }: HeroSceneProps) {
+  const palette = useThemePalette()
+
   if (reducedMotion) {
     return null
   }
@@ -97,11 +153,12 @@ export default function HeroScene({ reducedMotion = false }: HeroSceneProps) {
   return (
     <div className="hero-scene" aria-hidden="true">
       <Canvas
+        key={palette.bg}
         dpr={[1, 1.5]}
         camera={{ position: [0, 0.6, 5.5], fov: 42 }}
         gl={{ antialias: true, alpha: true }}
       >
-        <DuneField reducedMotion={reducedMotion} />
+        <DuneField reducedMotion={reducedMotion} palette={palette} />
       </Canvas>
     </div>
   )
