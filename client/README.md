@@ -1,17 +1,46 @@
 # Client (Godot 4.6)
 
-Phase 3. Nothing here yet. Plan: `docs/blueprint/MASTER_BLUEPRINT.md` §3, gameplay in `docs/gdd/02-core-loops.md`, budgets in `docs/plans/perf-budgets.md` (to be written).
+Portrait mobile client for Sunscorch. Engine pin: `.godot-version` (`4.6.stable`). Renderer: **Mobile**. Physics: **Jolt**. Main scene: `scenes/boot.tscn`. Viewport: 1080×1920.
 
-Planned layout:
+Design: `docs/blueprint/MASTER_BLUEPRINT.md` §3, loops in `docs/gdd/02-core-loops.md`, map in `docs/ARCHITECTURE.md`. Critical gameplay plans (`expedition-run`, `perf-budgets`, `controls`) must be approved before Phase 3 logic beyond this scaffold.
+
+## Layout
 
 ```
 client/
-  project.godot           # Mobile renderer, Jolt, portrait
-  .godot-version          # exact engine version pin
-  addons/                 # Terrain3D, Effekseer, nakama-godot, store/auth plugins (pinned, see VERSIONS.md)
-  core/                   # pool_manager.gd, net/, telemetry/, config/
-  modes/expedition/       # player_rig_controller.gd, wave_spawner.gd, boost_gate.gd, boss/
-  modes/minigames/        # convoy_defense/, laser_drilling/, glider_run/
-  outpost/  worldmap/  ui/
-  assets/                 # .glb, textures (ASTC/ETC2), audio; CREDITS.md
+  project.godot              # Mobile renderer, Jolt, portrait, autoloads
+  .godot-version             # 4.6.stable
+  VERSIONS.md                # addon pins + checksums (none vendored yet)
+  icon.svg
+  core/
+    pool_manager.gd          # pre-allocated pools (autoload PoolManager)
+    net/nakama_client.gd     # intent-only Nakama facade (autoload NakamaClient)
+    telemetry/telemetry.gd   # event buffer (autoload Telemetry)
+    config/remote_config.gd  # remote config cache (autoload RemoteConfig)
+    input/one_hand_drag.gd   # one-thumb horizontal drag (class_name OneHandDrag)
+  features/
+    expedition/              # player_rig_controller, wave_spawner, boost_gate + README
+  scenes/
+    boot.tscn / boot.gd      # cold open → expedition stub
+    expedition_run.tscn      # run scene wiring
+  assets/CREDITS.md          # third-party art/audio credits
+  addons/                    # pinned plugins only (see VERSIONS.md)
 ```
+
+## Rules
+
+- Typed GDScript. Server authority: client sends intents; never trust client amounts.
+- `_process` / `_physics_process`: no allocations, no node path lookups; cache in `_ready`; pool everything; MultiMesh for swarms.
+- Balance numbers live in `backend/config/balance/`, not client constants.
+- No secrets in the project. No banned terms (`python3 scripts/check_banned_terms.py`).
+
+## Run
+
+```bash
+# Editor or CLI (binary often at /usr/local/bin/godot)
+godot --path client
+# Headless smoke (quits after one frame)
+godot --headless --path client --quit
+```
+
+Addon install order and checksums: `VERSIONS.md`. Do not vendor unpinned plugins.
