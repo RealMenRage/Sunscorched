@@ -1,6 +1,8 @@
 # Website (sunscorch.com)
 
-Phase 2+ after approval. **React (Vite + TypeScript)** on Cloudflare Pages + Pages Functions. GSAP + ScrollTrigger (`@gsap/react`) and three.js (`@react-three/fiber`, lazy-loaded) give a Cobble-like animation feel; the Cobble site (`gamehost-platform/website`) is a direction only, not a template. Own Sunscorch game look (copper, sand, amber). Strict `'self'` CSP with bundled assets, self-hosted fonts (`Syne` + `Manrope` via `@fontsource`), reduced-motion support. Design: `docs/blueprint/MASTER_BLUEPRINT.md` §5.
+Phase 2+ after approval. **React (Vite + TypeScript)** on Cloudflare Pages + Pages Functions. Motion stack aims at Cobble-level fluidity: **Lenis** smooth scroll synced to the GSAP ticker, **ScrollTrigger** scrubbed beat reveals, magnetic CTAs, and a lazy three.js hero that eases with scroll. The Cobble site (`gamehost-platform/website`) is animation direction only, not a template. Own Sunscorch look (copper, sand, amber). Self-hosted fonts (`Syne` + `Manrope`). `prefers-reduced-motion` disables Lenis, scrub timelines, and the 3D hero. Design: `docs/blueprint/MASTER_BLUEPRINT.md` §5.
+
+**Figma:** editable marketing frames live at [Sunscorch Website](https://www.figma.com/design/Gen9ukE9wlRcaOmrWLruTo) (tokens + `Desktop / Home`, plus an html-to-design capture reference).
 
 ## Local
 
