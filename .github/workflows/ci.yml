@@ -70,3 +70,37 @@ jobs:
           git checkout -q FETCH_HEAD
       - name: Trivy config scan (report only in Phase 1)
         run: docker run --rm -v "$PWD:/src" aquasec/trivy:0.58.2 config /src/infra/terraform --severity HIGH,CRITICAL --exit-code 0
+
+  godot-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      # The repo uses SHA-256 object format, which actions/checkout@v4 cannot fetch.
+      - name: Checkout (SHA-256 repo)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}"
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic ${AUTH}" fetch -q --depth=1 origin "${GITHUB_SHA}"
+          git checkout -q FETCH_HEAD
+      - name: Install Godot 4.8-rc3 (linux x86_64)
+        env:
+          GODOT_ZIP: Godot_v4.8-rc3_linux.x86_64.zip
+          GODOT_URL: https://github.com/godotengine/godot-builds/releases/download/4.8-rc3/Godot_v4.8-rc3_linux.x86_64.zip
+          GODOT_SHA256: 4282972a954e6e7f332247455d9c1a6e12a1f319ad73a4e908969e5173876f0a
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o "$GODOT_ZIP" "$GODOT_URL"
+          echo "${GODOT_SHA256}  ${GODOT_ZIP}" | sha256sum -c -
+          unzip -q "$GODOT_ZIP"
+          chmod +x Godot_v4.8-rc3_linux.x86_64
+          echo "GODOT_BIN=$PWD/Godot_v4.8-rc3_linux.x86_64" >> "$GITHUB_ENV"
+      - name: Project boot (quit-after)
+        run: |
+          set -euo pipefail
+          "$GODOT_BIN" --headless --path client --quit-after 3
+      - name: Expedition smoke script
+        run: |
+          set -euo pipefail
+          "$GODOT_BIN" --headless --path client --script res://tools/smoke_expedition.gd

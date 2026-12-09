@@ -82,7 +82,7 @@ Opus writes `docs/plans/backend-sharding.md` and gets it reviewed before any bac
 
 | Item | Choice | Status / risk (checked Dec 2026) |
 |---|---|---|
-| Engine | Godot **4.6.x** stable (pin exact version in `client/.godot-version`) | 4.6 ships Jolt as default 3D physics for new projects |
+| Engine | Godot **4.8-rc3** (4.8C; pin in `client/.godot-version`) | Trail3D + touch GUI; Jolt remains default 3D physics |
 | Renderer | **Mobile** renderer (Vulkan / Metal). Compatibility (GLES3) as low-end fallback only if testing demands | |
 | Physics | Jolt (built in) | Used for collision queries; gameplay motion is deterministic code |
 | Terrain | **Terrain3D** only for the world map and outpost backdrop | Mobile support is **experimental**; Compatibility renderer is not supported (texture arrays). Use PNG/TGA sources + ETC2/ASTC import. Fallback: baked low-poly mesh terrain from Blender. Expedition Run uses pooled modular canyon chunks, not Terrain3D. |

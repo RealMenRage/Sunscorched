@@ -4,6 +4,7 @@ Newest first. Format: date, decision, why, status (proposed / approved / superse
 
 | Date | Decision | Why | Status |
 |---|---|---|---|
+| 2026-12-09 | Client engine pin moves **Godot 4.6.stable → 4.8-rc3** (4.8C); adopt Trail3D + touch GUI improvements | Nimish: switch engine model to 4.8C and use new features | Approved |
 | 2026-12-09 | Phase 2 start approved; agents may write plans, local stacks, and non-applied scaffolding | Nimish: "Phase 2 is approved" + keep building without waiting | Approved |
 | 2026-12-09 | Claude pushes Phase 1 to `main` (one-time exception to "humans merge"; normal flow stays draft PR + human merge) | Nimish: "push everything to main once completed" | Approved |
 | 2026-12-08 | Lean year-1 budget (`docs/BUDGET.md`): staging alarm $75, prod $100 pre-launch then $500 at soft launch; lean staging network; one prod cell | Nimish: budget less | Approved (D5) |
@@ -13,7 +14,7 @@ Newest first. Format: date, decision, why, status (proposed / approved / superse
 | 2026-12-08 | ElastiCache **Valkey** instead of Redis OSS | Wire-compatible, open license, 20-33% cheaper on ElastiCache | Proposed |
 | 2026-12-08 | Go for all server code (Nakama runtime + services) | One language, fastest Nakama runtime, simpler review | Proposed |
 | 2026-12-08 | GDScript for the client (no C#) | Godot C# mobile support less mature | Proposed |
-| 2026-12-08 | Godot 4.6.x pinned, Mobile renderer, Jolt default | Current stable; Jolt is default in 4.6 | Proposed |
+| 2026-12-08 | Godot 4.6.x pinned, Mobile renderer, Jolt default | Current stable; Jolt is default in 4.6 | Superseded 2026-12-09 by 4.8-rc3 pin |
 | 2026-12-08 | Terrain3D limited to world map/outpost; Expedition Run uses pooled canyon chunks | Terrain3D mobile is experimental, Compatibility renderer unsupported | Proposed |
 | 2026-12-08 | GPUParticles3D by default, Effekseer for authored hero/boss VFX after a perf test | Reduce GDExtension risk | Proposed |
 | 2026-12-08 | Arcade modes client-simulated with signed tickets + bounds + sampled replay | Real-time server sim impractical; rewards stay server-side | Proposed |

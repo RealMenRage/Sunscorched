@@ -1,4 +1,4 @@
-; Engineered for Godot 4.6.stable. Do not bump without updating .godot-version and CI.
+; Engineered for Godot 4.8-rc3. Do not bump without updating .godot-version and CI.
 
 config_version=5
 
@@ -7,7 +7,7 @@ config_version=5
 config/name="Sunscorch"
 config/description="Portrait one-handed arcade runs feeding a 4X outpost meta."
 run/main_scene="res://scenes/boot.tscn"
-config/features=PackedStringArray("4.6", "Mobile")
+config/features=PackedStringArray("4.8", "Mobile")
 config/icon="res://icon.svg"
 
 [autoload]

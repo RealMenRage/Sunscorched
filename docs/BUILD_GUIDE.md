@@ -11,7 +11,7 @@ Legend: **[N]** Nimish does it (needs a human: payment, legal identity, 2FA). **
 | Design docs, plans | Claude (Opus) writes `docs/plans/<feature>.md` before code for critical systems; humans review in PRs | Claude Code, GitHub |
 | Infrastructure | Terraform/OpenTofu in `infra/terraform`, applied by GitHub Actions with OIDC; humans approve `apply` | OpenTofu, GitHub Actions, AWS, Cloudflare |
 | Backend | Go Nakama runtime modules + Go frontier services, Docker images to ECR, deployed to ECS by Actions | Go 1.23+, Nakama 3.42+, Docker, golang-migrate |
-| Client | Godot 4.6 project in `client/`. Claude writes `.gd`/`.tscn`/`.tres` text files directly; a human or Remote Control session runs the editor for visual checks | Godot 4.6, Godot MCP (optional), Xcode, Android Studio |
+| Client | Godot 4.8-rc3 project in `client/`. Claude writes `.gd`/`.tscn`/`.tres` text files directly; a human or Remote Control session runs the editor for visual checks | Godot 4.8-rc3, Godot MCP (optional), Xcode, Android Studio |
 | 3D art | Blender modeling/LOD/`.glb` export, CC0 kits as a base | Blender 4.x/5.x, Blender MCP (optional) |
 | Audio | ElevenLabs VO, CC0/CC-BY SFX, Sonniss | ElevenLabs, Audacity/Reaper |
 | Website | Static site generator (Python `build.py`) + GSAP + three.js, Cloudflare Pages + Functions, same pattern as Gamehost's Cobble site | Python 3, Node 22 (tests), Wrangler/`cf` CLI |
@@ -95,7 +95,7 @@ Rules:
 
 | Item | Version (pin) | Source | License |
 |---|---|---|---|
-| Godot Engine + export templates | 4.6.x stable | godotengine.org | MIT |
+| Godot Engine + export templates | **4.8-rc3** (pin SHA in CI) | godotengine.org / godot-builds | MIT |
 | Terrain3D | latest 1.x for Godot 4.6 | github.com/TokisanGames/Terrain3D | MIT |
 | EffekseerForGodot4 + Effekseer editor | latest | github.com/effekseer/EffekseerForGodot4 | MIT |
 | Nakama Godot client | latest 3.x | github.com/heroiclabs/nakama-godot | Apache 2.0 |
