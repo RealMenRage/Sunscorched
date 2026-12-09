@@ -4,6 +4,7 @@ Newest first. Format: date, decision, why, status (proposed / approved / superse
 
 | Date | Decision | Why | Status |
 |---|---|---|---|
+| 2026-12-09 | Push completed Phase 2 non-website stack to `main` (exception to draft-only merge) | Nimish: "Once everything is done, commit it to main" | Approved |
 | 2026-12-09 | Client engine pin moves **Godot 4.6.stable → 4.8-rc3** (4.8C); adopt Trail3D + touch GUI improvements | Nimish: switch engine model to 4.8C and use new features | Approved |
 | 2026-12-09 | Phase 2 start approved; agents may write plans, local stacks, and non-applied scaffolding | Nimish: "Phase 2 is approved" + keep building without waiting | Approved |
 | 2026-12-09 | Claude pushes Phase 1 to `main` (one-time exception to "humans merge"; normal flow stays draft PR + human merge) | Nimish: "push everything to main once completed" | Approved |

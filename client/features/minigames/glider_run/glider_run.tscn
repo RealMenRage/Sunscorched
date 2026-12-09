@@ -6,6 +6,8 @@
 script = ExtResource("1_ctrl")
 duration_sec = 100.0
 thermal_climb_rate = 4.5
+fall_rate = 3.0
+scroll_speed = 180.0
 
 [node name="Camera2D" type="Camera2D" parent="."]
 current = true
@@ -24,6 +26,10 @@ offset_right = 540.0
 offset_bottom = 960.0
 color = Color(0.35, 0.25, 0.16, 1)
 
+[node name="HazardPool" type="Node2D" parent="."]
+
+[node name="WaterPool" type="Node2D" parent="."]
+
 [node name="Glider" type="ColorRect" parent="."]
 offset_left = -200.0
 offset_top = -16.0
@@ -33,72 +39,11 @@ color = Color(0.9, 0.85, 0.7, 1)
 
 [node name="HUD" type="CanvasLayer" parent="."]
 
-[node name="Root" type="Control" parent="HUD"]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="StatusScroll" type="ScrollContainer" parent="HUD/Root"]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
+[node name="StatusLabel" type="Label" parent="HUD"]
 offset_left = 24.0
-offset_top = 36.0
-offset_right = -24.0
-offset_bottom = 160.0
-grow_horizontal = 2
-horizontal_scroll_mode = 0
-vertical_scroll_mode = 1
-scroll_deadzone = 16
-
-[node name="StatusLabel" type="Label" parent="HUD/Root/StatusScroll"]
-custom_minimum_size = Vector2(1000, 0)
-layout_mode = 2
-size_flags_horizontal = 3
-mouse_filter = 2
-theme_override_font_sizes/font_size = 34
-text = "Glider Run stub"
+offset_top = 48.0
+offset_right = 1056.0
+offset_bottom = 140.0
+theme_override_font_sizes/font_size = 26
+text = "Glider Run — hold to climb"
 horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="ClimbButton" type="Button" parent="HUD/Root"]
-custom_minimum_size = Vector2(320, 96)
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -220.0
-offset_top = -180.0
-offset_right = 220.0
-offset_bottom = -56.0
-grow_horizontal = 2
-grow_vertical = 0
-focus_mode = 0
-theme_override_font_sizes/font_size = 30
-text = "Hold Thermal"
-
-[node name="ThumbHint" type="Label" parent="HUD/Root"]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -440.0
-offset_top = -280.0
-offset_right = 440.0
-offset_bottom = -200.0
-grow_horizontal = 2
-grow_vertical = 0
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.9, 0.78, 0.55, 0.85)
-theme_override_font_sizes/font_size = 28
-text = "Thumb zone: hold climb, drag elsewhere to steer later"
-horizontal_alignment = 1
-autowrap_mode = 3

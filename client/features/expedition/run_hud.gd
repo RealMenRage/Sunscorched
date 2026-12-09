@@ -1,4 +1,6 @@
 extends CanvasLayer
+
+const TouchChrome := preload("res://core/ui/touch_chrome.gd")
 ## Expedition Run HUD: squad count, time/distance, pause, end-of-run summary, boss HP.
 ## Touch chrome: large pause in thumb zone, readout labels ignore hits, end summary scrolls.
 

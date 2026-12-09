@@ -1,6 +1,7 @@
 extends Control
 ## Cold boot: title beat, then Expedition Run (local vertical slice, no Nakama yet).
 
+const TouchChrome := preload("res://core/ui/touch_chrome.gd")
 const EXPEDITION_SCENE: String = "res://scenes/expedition_run.tscn"
 const TITLE_BEAT_SEC: float = 1.6
 

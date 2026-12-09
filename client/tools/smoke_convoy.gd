@@ -2,6 +2,8 @@ extends SceneTree
 ## Headless smoke: load convoy balance + scene, assert key nodes, quit.
 ## Run: godot --headless --path client --script res://tools/smoke_convoy.gd
 
+const ConvoyBalanceLoader := preload("res://features/minigames/convoy_defense/balance_loader.gd")
+
 
 func _initialize() -> void:
 	var failed: int = 0

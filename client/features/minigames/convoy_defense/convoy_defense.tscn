@@ -1,6 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://cq8sunscorchconvoy1"]
+[gd_scene load_steps=4 format=3 uid="uid://cq8sunscorchconvoy1"]
 
 [ext_resource type="Script" path="res://features/minigames/convoy_defense/convoy_defense_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://features/minigames/convoy_defense/attacker_swarm.gd" id="2_swarm"]
+[ext_resource type="Script" path="res://features/minigames/convoy_defense/turret_battery.gd" id="3_turret"]
 
 [node name="ConvoyDefense" type="Node2D"]
 script = ExtResource("1_ctrl")
@@ -8,90 +10,75 @@ duration_sec = 90.0
 turret_mount_max = 4
 
 [node name="Camera2D" type="Camera2D" parent="."]
-current = true
+position = Vector2(0, 120)
+enabled = true
 
-[node name="CanyonFloor" type="ColorRect" parent="."]
-offset_left = -540.0
-offset_top = -960.0
-offset_right = 540.0
-offset_bottom = 960.0
+[node name="CanyonFloor" type="Polygon2D" parent="."]
+z_index = -2
 color = Color(0.45, 0.32, 0.18, 1)
+polygon = PackedVector2Array(-540, -4000, 540, -4000, 540, 2000, -540, 2000)
 
-[node name="ConvoyMarker" type="ColorRect" parent="."]
-offset_left = -40.0
-offset_top = -20.0
-offset_right = 40.0
-offset_bottom = 20.0
-color = Color(0.75, 0.7, 0.55, 1)
+[node name="LeftRim" type="Polygon2D" parent="."]
+z_index = -1
+color = Color(0.28, 0.18, 0.12, 1)
+polygon = PackedVector2Array(-540, -4000, -420, -4000, -420, 2000, -540, 2000)
+
+[node name="RightRim" type="Polygon2D" parent="."]
+z_index = -1
+color = Color(0.28, 0.18, 0.12, 1)
+polygon = PackedVector2Array(420, -4000, 540, -4000, 540, 2000, 420, 2000)
+
+[node name="AttackerSwarm" type="Node2D" parent="."]
+script = ExtResource("2_swarm")
+
+[node name="Convoy" type="Node2D" parent="."]
+position = Vector2(0, 120)
+
+[node name="Hull" type="Polygon2D" parent="Convoy"]
+color = Color(0.72, 0.62, 0.42, 1)
+polygon = PackedVector2Array(-48, -36, 48, -36, 56, 36, -56, 36)
+
+[node name="Cabin" type="Polygon2D" parent="Convoy"]
+color = Color(0.55, 0.48, 0.32, 1)
+polygon = PackedVector2Array(-24, -48, 24, -48, 20, -20, -20, -20)
+
+[node name="TurretBattery" type="Node2D" parent="Convoy"]
+script = ExtResource("3_turret")
 
 [node name="HUD" type="CanvasLayer" parent="."]
 
-[node name="Root" type="Control" parent="HUD"]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="StatusScroll" type="ScrollContainer" parent="HUD/Root"]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
+[node name="StatusLabel" type="Label" parent="HUD"]
 offset_left = 24.0
 offset_top = 36.0
-offset_right = -24.0
-offset_bottom = 160.0
-grow_horizontal = 2
-horizontal_scroll_mode = 0
-vertical_scroll_mode = 1
-scroll_deadzone = 16
-
-[node name="StatusLabel" type="Label" parent="HUD/Root/StatusScroll"]
-custom_minimum_size = Vector2(1000, 0)
-layout_mode = 2
-size_flags_horizontal = 3
-mouse_filter = 2
-theme_override_font_sizes/font_size = 34
-text = "Convoy Defense stub"
-horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="PlaceButton" type="Button" parent="HUD/Root"]
-custom_minimum_size = Vector2(280, 72)
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -200.0
-offset_top = -160.0
-offset_right = 200.0
-offset_bottom = -56.0
-grow_horizontal = 2
-grow_vertical = 0
-focus_mode = 0
-theme_override_font_sizes/font_size = 30
-text = "Place Turret"
-
-[node name="ThumbHint" type="Label" parent="HUD/Root"]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -440.0
-offset_top = -260.0
-offset_right = 440.0
-offset_bottom = -180.0
-grow_horizontal = 2
-grow_vertical = 0
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.9, 0.78, 0.55, 0.85)
+offset_right = 1056.0
+offset_bottom = 100.0
 theme_override_font_sizes/font_size = 28
-text = "Thumb zone: tap Place or empty ground"
+text = "Canyon Convoy Defense"
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="HUD"]
+offset_left = 24.0
+offset_top = 108.0
+offset_right = 400.0
+offset_bottom = 160.0
+theme_override_font_sizes/font_size = 24
+text = "Score 0"
+
+[node name="HPBar" type="ProgressBar" parent="HUD"]
+offset_left = 24.0
+offset_top = 168.0
+offset_right = 420.0
+offset_bottom = 196.0
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="HintLabel" type="Label" parent="HUD"]
+offset_left = 24.0
+offset_top = 1780.0
+offset_right = 1056.0
+offset_bottom = 1880.0
+theme_override_font_sizes/font_size = 22
+text = "Tap empty mounts to place · drag to rotate · R to restart"
 horizontal_alignment = 1
 autowrap_mode = 3

@@ -1,6 +1,6 @@
 # STATUS
 
-Last updated: 2026-12-09 by Cursor agent (Phase 2; Godot pin → 4.8-rc3 / 4.8C).
+Last updated: 2026-12-09 by Cursor agent (Phase 2 stack landed on `main` per Nimish; Godot 4.8-rc3).
 
 ## Current phase
 
