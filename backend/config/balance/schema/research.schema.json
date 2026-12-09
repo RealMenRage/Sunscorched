@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sunscorch.local/balance/research.schema.json",
+  "title": "ResearchBalance",
+  "type": "object",
+  "required": ["version", "tech_lab_tier_gate", "branches"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "tech_lab_tier_gate": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "integer", "minimum": 1 }
+    },
+    "branches": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["name", "nodes"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "nodes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["id", "name", "tier", "cost_amber", "cost_alloy", "time_seconds", "effect"],
+              "properties": {
+                "id": { "type": "string", "minLength": 1 },
+                "name": { "type": "string", "minLength": 1 },
+                "tier": { "type": "integer", "minimum": 1 },
+                "requires": {
+                  "type": "array",
+                  "items": { "type": "string", "minLength": 1 }
+                },
+                "cost_amber": { "type": "number", "minimum": 0 },
+                "cost_alloy": { "type": "number", "minimum": 0 },
+                "time_seconds": { "type": "number", "minimum": 0 },
+                "effect": { "type": "object" }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}
