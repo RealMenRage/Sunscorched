@@ -1,0 +1,11 @@
+go 1.27.3
+
+use (
+	./nakama
+	./services/bugintake
+	./services/discordbot
+	./services/giftcode
+	./services/iap
+	./services/push
+	./services/replayverify
+)

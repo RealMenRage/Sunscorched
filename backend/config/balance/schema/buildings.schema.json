@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sunscorch.local/balance/buildings.schema.json",
+  "title": "BuildingsBalance",
+  "type": "object",
+  "required": ["version", "max_citadel_level", "buildings", "hub_slots"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "max_citadel_level": { "type": "integer", "minimum": 1, "maximum": 99 },
+    "build_time": {
+      "type": "object",
+      "properties": {
+        "curve_base": { "type": "number", "exclusiveMinimum": 1 },
+        "max_real_seconds": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "buildings": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["name", "max_level"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "max_level": { "type": "integer", "minimum": 1 },
+          "min_citadel": { "type": "integer", "minimum": 1 },
+          "t0_seconds": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "hub_slots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "building", "x", "y"],
+        "properties": {
+          "id": { "type": "string" },
+          "building": { "type": "string" },
+          "x": { "type": "number" },
+          "y": { "type": "number" }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

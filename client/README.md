@@ -1,17 +1,58 @@
 # Client (Godot 4.6)
 
-Phase 3. Nothing here yet. Plan: `docs/blueprint/MASTER_BLUEPRINT.md` §3, gameplay in `docs/gdd/02-core-loops.md`, budgets in `docs/plans/perf-budgets.md` (to be written).
+Portrait mobile client for Sunscorch. Engine pin: `.godot-version` (`4.6.stable`). Renderer: **Mobile**. Physics: **Jolt**. Main scene: `scenes/boot.tscn`. Viewport: 1080×1920.
 
-Planned layout:
+Design: `docs/blueprint/MASTER_BLUEPRINT.md` §3, loops in `docs/gdd/02-core-loops.md`, map in `docs/ARCHITECTURE.md`. Critical gameplay plans (`expedition-run`, `perf-budgets`, `controls`) must be approved before Phase 3 logic beyond this scaffold.
+
+## Layout
 
 ```
 client/
-  project.godot           # Mobile renderer, Jolt, portrait
-  .godot-version          # exact engine version pin
-  addons/                 # Terrain3D, Effekseer, nakama-godot, store/auth plugins (pinned, see VERSIONS.md)
-  core/                   # pool_manager.gd, net/, telemetry/, config/
-  modes/expedition/       # player_rig_controller.gd, wave_spawner.gd, boost_gate.gd, boss/
-  modes/minigames/        # convoy_defense/, laser_drilling/, glider_run/
-  outpost/  worldmap/  ui/
-  assets/                 # .glb, textures (ASTC/ETC2), audio; CREDITS.md
+  project.godot              # Mobile renderer, Jolt, portrait, autoloads
+  .godot-version             # 4.6.stable
+  VERSIONS.md                # addon pins + checksums (none vendored yet)
+  icon.svg
+  core/
+    pool_manager.gd          # pre-allocated pools (autoload PoolManager)
+    net/nakama_client.gd     # intent-only Nakama facade (autoload NakamaClient)
+    telemetry/telemetry.gd   # event buffer (autoload Telemetry)
+    config/remote_config.gd  # remote config cache (autoload RemoteConfig)
+    input/one_hand_drag.gd   # one-thumb horizontal drag (thumb-zone)
+  features/
+    expedition/              # run director, waves, gates, MultiMesh squad/bullets
+  scenes/
+    boot.tscn / boot.gd      # title beat → expedition run
+    expedition_run.tscn      # local playable vertical slice
+  assets/CREDITS.md
+  addons/                    # pinned plugins only (see VERSIONS.md)
+  tools/smoke_expedition.gd  # headless script smoke
 ```
+
+## Rules
+
+- Typed GDScript. Server authority: client sends intents; never trust client amounts.
+- `_process` / `_physics_process`: no allocations, no node path lookups; cache in `_ready`; pool everything; MultiMesh for swarms.
+- Balance numbers live in `backend/config/balance/`, not client constants.
+- No secrets in the project. No banned terms (`python3 scripts/check_banned_terms.py`).
+
+## Play locally (Expedition Run slice)
+
+```bash
+# Editor or windowed
+godot --path client
+
+# Flow: boot title → Start Run (auto after ~2.5s) → canyon run
+# Drag in the lower half of the screen to steer; squad auto-fires forward.
+# Pause via HUD. Gates modify squad count; boss appears near end of the stage timer.
+# Balance: ../backend/config/balance/expedition.json (repo-relative from client/)
+```
+
+## Verify
+
+```bash
+godot --headless --path client --quit-after 5
+godot --headless --path client --script res://tools/smoke_expedition.gd
+python3 scripts/check_banned_terms.py
+```
+
+Addon install order and checksums: `VERSIONS.md`. Do not vendor unpinned plugins.

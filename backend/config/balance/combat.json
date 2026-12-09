@@ -1,0 +1,39 @@
+{
+  "_comment": "Starting values from docs/gdd/03-combat-heroes-factions.md. Tunable remote-config table; server owns every battle resolve.",
+  "version": 1,
+  "triangle_multiplier": 1.25,
+  "faction_wheel_multiplier": 1.10,
+  "stack_exponent": 1.0,
+  "def_constant_k": 400,
+  "damage_roll": [0.95, 1.05],
+  "max_rounds": 10,
+  "casualties": {
+    "home_defense": {
+      "to_medbay": 1.0,
+      "death_rate_overflow": 0.0,
+      "overflow_ward_speed_mult": 0.25
+    },
+    "attack_outpost": {
+      "death_rate_beyond_infirmary": 0.5
+    },
+    "contested_node": {
+      "death_rate_beyond_infirmary": 0.3
+    },
+    "pve": {
+      "death_rate": 0.0
+    },
+    "svs_invasion": {
+      "death_rate": 0.0
+    }
+  },
+  "breach_shield_hours": 8,
+  "breach_shield_lock_minutes": 30,
+  "repeat_target_max_per_24h": 3,
+  "rally_cap_same_target_per_6h": 2,
+  "plunder_cap_fraction_of_excess": 0.1,
+  "bully_power_ratio": 0.6,
+  "bully_gather_speed_debuff": 0.2,
+  "bully_duration_hours": 12,
+  "beginner_shield_days": 7,
+  "beginner_shield_citadel_cap": 15
+}

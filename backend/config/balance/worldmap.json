@@ -1,0 +1,90 @@
+{
+  "_comment": "Glass Flats world map from docs/gdd/04-outpost-tech-worldmap.md. Square tiles, 8-way paths, concentric zones.",
+  "version": 1,
+  "grid": {
+    "width": 1200,
+    "height": 1200,
+    "pathing": "8_way"
+  },
+  "zones": [
+    {
+      "id": "fringe",
+      "name": "Fringe",
+      "node_levels": [1, 3],
+      "pvp_safe": true,
+      "gather_speed_mult": 1.0,
+      "ring_outer_fraction": 1.0,
+      "ring_inner_fraction": 0.7
+    },
+    {
+      "id": "canyonlands",
+      "name": "Canyonlands",
+      "node_levels": [4, 6],
+      "pvp_safe": false,
+      "gather_speed_mult": 1.5,
+      "ring_outer_fraction": 0.7,
+      "ring_inner_fraction": 0.4
+    },
+    {
+      "id": "glass_core",
+      "name": "Glass Core",
+      "node_levels": [7, 8],
+      "pvp_safe": false,
+      "gather_speed_mult": 2.5,
+      "ring_outer_fraction": 0.4,
+      "ring_inner_fraction": 0.12
+    },
+    {
+      "id": "capital",
+      "name": "State Capital",
+      "node_levels": [8, 8],
+      "pvp_safe": false,
+      "gather_speed_mult": 1.0,
+      "ring_outer_fraction": 0.12,
+      "ring_inner_fraction": 0.0
+    }
+  ],
+  "nodes": {
+    "scrap_yards": {
+      "resource": "scrap",
+      "levels": [1, 8],
+      "base_yield_per_hour": [40, 60, 90, 130, 180, 250, 340, 460],
+      "pvp": "safe_in_fringe"
+    },
+    "moisture_vents": {
+      "resource": "water",
+      "levels": [1, 8],
+      "base_yield_per_hour": [50, 75, 110, 160, 220, 300, 400, 540],
+      "pvp": "safe_in_fringe"
+    },
+    "amber_veins": {
+      "resource": "amber_cells",
+      "levels": [3, 8],
+      "base_yield_per_hour": [20, 30, 45, 65, 90, 125],
+      "pvp": "always_contestable"
+    },
+    "ancient_relics": {
+      "resource": "relic_shards",
+      "levels": [6, 8],
+      "base_yield_per_hour": [4, 6, 9],
+      "pvp": "contestable",
+      "plunder_from_owner_outpost": 0.0,
+      "placement": ["clan_territory", "neutral_glass_core"]
+    }
+  },
+  "march": {
+    "arrival_precision_ms": 100,
+    "clan_territory_gather_bonus": 0.1,
+    "terrain_speed_mult": {
+      "flat": 1.0,
+      "canyon": 0.85,
+      "glass": 0.9
+    }
+  },
+  "convoy_patrol": {
+    "cap_hours": 12,
+    "cap_hours_with_supply_card": 16,
+    "water_per_hour": 30,
+    "scrap_per_hour": 20
+  }
+}

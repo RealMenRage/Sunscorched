@@ -1,0 +1,164 @@
+{
+  "_comment": "Oasis Outpost buildings from docs/gdd/04-outpost-tech-worldmap.md. CC gates all levels; time curve t(L)=t0*1.28^L capped.",
+  "version": 1,
+  "max_citadel_level": 30,
+  "build_time": {
+    "curve_base": 1.28,
+    "max_real_seconds": 345600
+  },
+  "dual_builder": {
+    "monthly_card": true,
+    "season_free_days": 3
+  },
+  "buildings": {
+    "command_citadel": {
+      "name": "Command Citadel",
+      "max_level": 30,
+      "gates_all": true,
+      "march_slots_by_level": { "1": 1, "5": 2, "10": 3, "15": 4, "20": 5 },
+      "requires": ["outpost_wall", "barracks_bruiser", "tech_lab"],
+      "require_level_offset": -1,
+      "t0_seconds": 0,
+      "cost_scrap_t0": 0,
+      "cost_alloy_t0": 0
+    },
+    "outpost_wall": {
+      "name": "Outpost Wall",
+      "max_level": 30,
+      "t0_seconds": 30,
+      "cost_scrap_t0": 50,
+      "defense_hp_t0": 500,
+      "garrison_bonus_t0": 0.02
+    },
+    "barracks_bruiser": {
+      "name": "Barracks — Vanguard Bruisers",
+      "troop_type": "vanguard_bruisers",
+      "max_level": 30,
+      "t0_seconds": 45,
+      "cost_scrap_t0": 80,
+      "cost_water_t0": 40
+    },
+    "barracks_sharpshooter": {
+      "name": "Barracks — Ridgeline Sharpshooters",
+      "troop_type": "ridgeline_sharpshooters",
+      "max_level": 30,
+      "t0_seconds": 45,
+      "cost_scrap_t0": 80,
+      "cost_water_t0": 40
+    },
+    "barracks_artillery": {
+      "name": "Barracks — Arc-Rig Artillery",
+      "troop_type": "arc_rig_artillery",
+      "max_level": 30,
+      "t0_seconds": 45,
+      "cost_scrap_t0": 80,
+      "cost_water_t0": 40
+    },
+    "tech_lab": {
+      "name": "Tech Lab",
+      "max_level": 30,
+      "t0_seconds": 60,
+      "cost_scrap_t0": 100,
+      "cost_amber_t0": 20
+    },
+    "water_condenser": {
+      "name": "Water Condenser",
+      "max_level": 30,
+      "t0_seconds": 20,
+      "cost_scrap_t0": 30,
+      "water_per_hour_t0": 60,
+      "ftue_instant": true
+    },
+    "alloy_foundry": {
+      "name": "Alloy Foundry",
+      "max_level": 30,
+      "min_citadel": 5,
+      "t0_seconds": 90,
+      "cost_scrap_t0": 200,
+      "scrap_to_alloy_ratio": 5
+    },
+    "caravan_garage": {
+      "name": "Caravan Garage",
+      "max_level": 30,
+      "t0_seconds": 60,
+      "cost_scrap_t0": 120,
+      "march_capacity_t0": 100,
+      "convoy_load_bonus_t0": 0.0
+    },
+    "trading_post": {
+      "name": "Trading Post",
+      "max_level": 20,
+      "min_citadel": 6,
+      "t0_seconds": 120,
+      "cost_scrap_t0": 250,
+      "clan_transfer_tax": 0.1
+    },
+    "oasis_med_bay": {
+      "name": "Oasis Med-Bay",
+      "max_level": 30,
+      "t0_seconds": 75,
+      "cost_scrap_t0": 150,
+      "capacity_t0": 200,
+      "recovery_per_hour_t0": 40
+    },
+    "infirmary": {
+      "name": "Infirmary",
+      "max_level": 30,
+      "t0_seconds": 75,
+      "cost_scrap_t0": 140,
+      "capacity_t0": 150
+    },
+    "warehouse": {
+      "name": "Warehouse",
+      "max_level": 30,
+      "t0_seconds": 50,
+      "cost_scrap_t0": 100,
+      "protected_water_t0": 500,
+      "protected_scrap_t0": 500,
+      "protected_alloy_t0": 100,
+      "protected_amber_t0": 50
+    },
+    "arcade_hall": {
+      "name": "Arcade Hall",
+      "max_level": 20,
+      "min_citadel": 3,
+      "t0_seconds": 90,
+      "cost_scrap_t0": 180,
+      "reward_tier_by_level": true
+    },
+    "signal_tower": {
+      "name": "Signal Tower",
+      "max_level": 20,
+      "min_citadel": 4,
+      "t0_seconds": 80,
+      "cost_scrap_t0": 160
+    },
+    "hero_hall": {
+      "name": "Hero Hall",
+      "max_level": 30,
+      "t0_seconds": 100,
+      "cost_scrap_t0": 200,
+      "cost_alloy_t0": 40
+    },
+    "embassy": {
+      "name": "Embassy",
+      "max_level": 20,
+      "min_citadel": 8,
+      "t0_seconds": 150,
+      "cost_scrap_t0": 300,
+      "reinforcement_capacity_t0": 500
+    }
+  },
+  "hub_slots": [
+    { "id": "slot_citadel", "building": "command_citadel", "x": 0, "y": 0 },
+    { "id": "slot_wall", "building": "outpost_wall", "x": 0, "y": -2 },
+    { "id": "slot_condenser", "building": "water_condenser", "x": -2, "y": 1 },
+    { "id": "slot_barracks_a", "building": "barracks_bruiser", "x": 2, "y": 1 },
+    { "id": "slot_barracks_b", "building": "barracks_sharpshooter", "x": 3, "y": 0 },
+    { "id": "slot_barracks_c", "building": "barracks_artillery", "x": 2, "y": -1 },
+    { "id": "slot_tech", "building": "tech_lab", "x": -3, "y": 0 },
+    { "id": "slot_medbay", "building": "oasis_med_bay", "x": -2, "y": -1 },
+    { "id": "slot_arcade", "building": "arcade_hall", "x": 0, "y": 2 },
+    { "id": "slot_garage", "building": "caravan_garage", "x": 1, "y": 2 }
+  ]
+}

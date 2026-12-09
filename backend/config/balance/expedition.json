@@ -1,0 +1,152 @@
+{
+  "_comment": "Expedition Run balance from docs/gdd/02. Client uses stages for local vertical slice; server owns rewards, tickets, and bounds in production.",
+  "version": 1,
+  "fixed_hz": 60,
+  "input_log_hz": 20,
+  "daily_full_reward_allowance": 10,
+  "post_allowance_reward_mult": 0.2,
+  "storm_front_unlock_citadel": 10,
+  "verify_sample_rate_prod": 0.05,
+  "default_stage_id": "glass_flats_01",
+  "gate_ops": {
+    "add": { "id": "add", "label_prefix": "+" },
+    "mul": { "id": "mul", "label_prefix": "x" },
+    "sub": { "id": "sub", "label_prefix": "-" },
+    "div": { "id": "div", "label_prefix": "/" },
+    "overcharge": { "id": "overcharge", "fire_rate_mul": 1.5, "duration_sec": 10 },
+    "shield": { "id": "shield", "hits": 1 }
+  },
+  "enemy_templates": {
+    "burrow_stalker": {
+      "hp": 3,
+      "speed": 6.5,
+      "radius": 0.55,
+      "score": 10,
+      "color_rgb": [0.45, 0.28, 0.18]
+    },
+    "scrap_drone": {
+      "hp": 2,
+      "speed": 9.0,
+      "radius": 0.4,
+      "score": 15,
+      "strafe_amp": 1.8,
+      "color_rgb": [0.35, 0.42, 0.38]
+    },
+    "canyon_crawler_boss": {
+      "hp": 180,
+      "speed": 2.2,
+      "radius": 2.4,
+      "score": 500,
+      "color_rgb": [0.55, 0.22, 0.12]
+    }
+  },
+  "wave_templates": {
+    "stalker_line": {
+      "enemy": "burrow_stalker",
+      "count": 6,
+      "spacing_z": 2.2,
+      "lane_spread": 3.5
+    },
+    "stalker_swarm": {
+      "enemy": "burrow_stalker",
+      "count": 12,
+      "spacing_z": 1.4,
+      "lane_spread": 4.0
+    },
+    "drone_strafe": {
+      "enemy": "scrap_drone",
+      "count": 5,
+      "spacing_z": 2.8,
+      "lane_spread": 3.0
+    },
+    "mixed_push": {
+      "enemy": "burrow_stalker",
+      "count": 8,
+      "spacing_z": 1.8,
+      "lane_spread": 3.8,
+      "alt_enemy": "scrap_drone",
+      "alt_every": 3
+    }
+  },
+  "stages": [
+    {
+      "id": "glass_flats_01",
+      "seed": 42001,
+      "duration_sec": 100,
+      "scroll_speed": 14.0,
+      "lane_half_width": 4.0,
+      "start_squad": 8,
+      "max_squad": 120,
+      "fire_interval_sec": 0.18,
+      "bullet_speed": 42.0,
+      "bullet_damage": 1,
+      "boss_at_sec": 85,
+      "boss": "canyon_crawler_boss",
+      "gates": [
+        { "z": 28, "left": { "op": "add", "magnitude": 6 }, "right": { "op": "mul", "magnitude": 2 } },
+        { "z": 52, "left": { "op": "sub", "magnitude": 8 }, "right": { "op": "add", "magnitude": 10 } },
+        { "z": 76, "left": { "op": "mul", "magnitude": 2 }, "right": { "op": "div", "magnitude": 2 } }
+      ],
+      "waves": [
+        { "at_sec": 3, "template": "stalker_line" },
+        { "at_sec": 12, "template": "drone_strafe" },
+        { "at_sec": 22, "template": "stalker_swarm" },
+        { "at_sec": 35, "template": "mixed_push" },
+        { "at_sec": 48, "template": "drone_strafe" },
+        { "at_sec": 58, "template": "stalker_swarm" },
+        { "at_sec": 70, "template": "mixed_push" }
+      ],
+      "stars": {
+        "finish": 1,
+        "keep_squad_pct": 0.5,
+        "no_shield_break": true
+      },
+      "rewards": {
+        "alloy": 40,
+        "hero_xp": 25,
+        "blueprint_fragments": 2,
+        "season_tokens": 5
+      }
+    },
+    {
+      "id": "glass_flats_02",
+      "seed": 42002,
+      "duration_sec": 110,
+      "scroll_speed": 15.5,
+      "lane_half_width": 4.0,
+      "start_squad": 10,
+      "max_squad": 140,
+      "fire_interval_sec": 0.16,
+      "bullet_speed": 44.0,
+      "bullet_damage": 1,
+      "boss_at_sec": 92,
+      "boss": "canyon_crawler_boss",
+      "gates": [
+        { "z": 24, "left": { "op": "add", "magnitude": 8 }, "right": { "op": "sub", "magnitude": 6 } },
+        { "z": 48, "left": { "op": "mul", "magnitude": 2 }, "right": { "op": "add", "magnitude": 12 } },
+        { "z": 72, "left": { "op": "div", "magnitude": 2 }, "right": { "op": "mul", "magnitude": 2 } }
+      ],
+      "waves": [
+        { "at_sec": 2, "template": "stalker_line" },
+        { "at_sec": 10, "template": "stalker_swarm" },
+        { "at_sec": 20, "template": "drone_strafe" },
+        { "at_sec": 32, "template": "mixed_push" },
+        { "at_sec": 44, "template": "stalker_swarm" },
+        { "at_sec": 56, "template": "drone_strafe" },
+        { "at_sec": 68, "template": "mixed_push" },
+        { "at_sec": 80, "template": "stalker_swarm" }
+      ],
+      "stars": {
+        "finish": 1,
+        "keep_squad_pct": 0.5,
+        "no_shield_break": true
+      },
+      "rewards": {
+        "alloy": 55,
+        "hero_xp": 35,
+        "blueprint_fragments": 3,
+        "season_tokens": 8
+      }
+    }
+  ]
+}

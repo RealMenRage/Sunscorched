@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://features/minigames/convoy_defense/convoy_defense.tscn" id="1_feat"]
+
+[node name="ConvoyDefenseScene" type="Node"]
+
+[node name="ConvoyDefense" parent="." instance=ExtResource("1_feat")]

@@ -1,0 +1,64 @@
+{
+  "_comment": "Troop triangle T1-T10 starter stats from docs/gdd/03-combat-heroes-factions.md. POW is power score; upkeep is water/hour.",
+  "version": 1,
+  "triangle": {
+    "vanguard_bruisers": {
+      "beats": "ridgeline_sharpshooters",
+      "weak_to": "arc_rig_artillery",
+      "role": "frontline"
+    },
+    "ridgeline_sharpshooters": {
+      "beats": "arc_rig_artillery",
+      "weak_to": "vanguard_bruisers",
+      "role": "backline",
+      "any_row_target_chance": 0.5
+    },
+    "arc_rig_artillery": {
+      "beats": "vanguard_bruisers",
+      "weak_to": "ridgeline_sharpshooters",
+      "role": "backline"
+    }
+  },
+  "tiers": {
+    "vanguard_bruisers": [
+      { "tier": 1, "atk": 10, "def": 14, "hp": 120, "leth": 0.02, "load": 8, "spd": 4.0, "pow": 12, "upkeep": 0.4 },
+      { "tier": 2, "atk": 14, "def": 18, "hp": 160, "leth": 0.03, "load": 9, "spd": 4.0, "pow": 18, "upkeep": 0.6 },
+      { "tier": 3, "atk": 20, "def": 24, "hp": 210, "leth": 0.04, "load": 10, "spd": 4.1, "pow": 28, "upkeep": 0.9 },
+      { "tier": 4, "atk": 28, "def": 32, "hp": 280, "leth": 0.05, "load": 11, "spd": 4.1, "pow": 42, "upkeep": 1.3 },
+      { "tier": 5, "atk": 38, "def": 42, "hp": 360, "leth": 0.06, "load": 12, "spd": 4.2, "pow": 62, "upkeep": 1.8 },
+      { "tier": 6, "atk": 52, "def": 55, "hp": 460, "leth": 0.07, "load": 13, "spd": 4.2, "pow": 90, "upkeep": 2.5 },
+      { "tier": 7, "atk": 70, "def": 72, "hp": 580, "leth": 0.08, "load": 14, "spd": 4.3, "pow": 130, "upkeep": 3.4 },
+      { "tier": 8, "atk": 94, "def": 94, "hp": 740, "leth": 0.09, "load": 15, "spd": 4.3, "pow": 185, "upkeep": 4.6 },
+      { "tier": 9, "atk": 125, "def": 120, "hp": 940, "leth": 0.10, "load": 16, "spd": 4.4, "pow": 260, "upkeep": 6.2 },
+      { "tier": 10, "atk": 165, "def": 155, "hp": 1180, "leth": 0.12, "load": 18, "spd": 4.4, "pow": 360, "upkeep": 8.0 }
+    ],
+    "ridgeline_sharpshooters": [
+      { "tier": 1, "atk": 14, "def": 8, "hp": 80, "leth": 0.04, "load": 6, "spd": 5.0, "pow": 12, "upkeep": 0.4 },
+      { "tier": 2, "atk": 20, "def": 10, "hp": 105, "leth": 0.05, "load": 7, "spd": 5.0, "pow": 18, "upkeep": 0.6 },
+      { "tier": 3, "atk": 28, "def": 13, "hp": 135, "leth": 0.06, "load": 8, "spd": 5.1, "pow": 28, "upkeep": 0.9 },
+      { "tier": 4, "atk": 38, "def": 17, "hp": 175, "leth": 0.07, "load": 9, "spd": 5.1, "pow": 42, "upkeep": 1.3 },
+      { "tier": 5, "atk": 52, "def": 22, "hp": 225, "leth": 0.08, "load": 10, "spd": 5.2, "pow": 62, "upkeep": 1.8 },
+      { "tier": 6, "atk": 70, "def": 28, "hp": 290, "leth": 0.09, "load": 11, "spd": 5.2, "pow": 90, "upkeep": 2.5 },
+      { "tier": 7, "atk": 94, "def": 36, "hp": 370, "leth": 0.10, "load": 12, "spd": 5.3, "pow": 130, "upkeep": 3.4 },
+      { "tier": 8, "atk": 125, "def": 46, "hp": 470, "leth": 0.11, "load": 13, "spd": 5.3, "pow": 185, "upkeep": 4.6 },
+      { "tier": 9, "atk": 165, "def": 58, "hp": 600, "leth": 0.12, "load": 14, "spd": 5.4, "pow": 260, "upkeep": 6.2 },
+      { "tier": 10, "atk": 215, "def": 74, "hp": 760, "leth": 0.14, "load": 16, "spd": 5.4, "pow": 360, "upkeep": 8.0 }
+    ],
+    "arc_rig_artillery": [
+      { "tier": 1, "atk": 16, "def": 6, "hp": 70, "leth": 0.05, "load": 5, "spd": 3.5, "pow": 12, "upkeep": 0.5 },
+      { "tier": 2, "atk": 22, "def": 8, "hp": 90, "leth": 0.06, "load": 6, "spd": 3.5, "pow": 18, "upkeep": 0.7 },
+      { "tier": 3, "atk": 30, "def": 10, "hp": 115, "leth": 0.07, "load": 7, "spd": 3.6, "pow": 28, "upkeep": 1.0 },
+      { "tier": 4, "atk": 42, "def": 13, "hp": 150, "leth": 0.08, "load": 8, "spd": 3.6, "pow": 42, "upkeep": 1.4 },
+      { "tier": 5, "atk": 56, "def": 17, "hp": 195, "leth": 0.09, "load": 9, "spd": 3.7, "pow": 62, "upkeep": 2.0 },
+      { "tier": 6, "atk": 76, "def": 22, "hp": 250, "leth": 0.10, "load": 10, "spd": 3.7, "pow": 90, "upkeep": 2.8 },
+      { "tier": 7, "atk": 100, "def": 28, "hp": 320, "leth": 0.12, "load": 11, "spd": 3.8, "pow": 130, "upkeep": 3.8 },
+      { "tier": 8, "atk": 132, "def": 36, "hp": 410, "leth": 0.13, "load": 12, "spd": 3.8, "pow": 185, "upkeep": 5.0 },
+      { "tier": 9, "atk": 175, "def": 46, "hp": 520, "leth": 0.14, "load": 13, "spd": 3.9, "pow": 260, "upkeep": 6.8 },
+      { "tier": 10, "atk": 230, "def": 58, "hp": 660, "leth": 0.16, "load": 15, "spd": 3.9, "pow": 360, "upkeep": 9.0 }
+    ]
+  },
+  "train_cost_water_t0": 10,
+  "train_cost_scrap_t0": 15,
+  "train_time_seconds_t0": 30,
+  "tier_cost_mult": 1.35
+}
