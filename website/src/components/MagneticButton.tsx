@@ -3,16 +3,23 @@ import {
   useCallback,
   useRef,
   type AnchorHTMLAttributes,
-  type MouseEvent,
+  type PointerEvent,
   type ReactNode,
 } from 'react'
 import { Link, type LinkProps } from 'react-router-dom'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 
+/** Cobble letter-hover squash: scaleX 1.25 / scaleY 0.72 → 1 with elastic.out(1, 0.28). */
+const ELASTIC_SETTLE_EASE = 'elastic.out(1,0.28)'
+const ELASTIC_SETTLE_DURATION = 0.9
+const FINE_POINTER_QUERY = '(pointer: fine)'
+
 type MagneticShared = {
   className?: string
   children: ReactNode
   strength?: number
+  /** Cobble-style elastic squash on fine-pointer enter. Default true. */
+  elasticSettle?: boolean
 }
 
 type MagneticAnchorProps = MagneticShared &
@@ -28,12 +35,40 @@ type MagneticLinkProps = MagneticShared &
 
 type MagneticButtonProps = MagneticAnchorProps | MagneticLinkProps
 
-function useMagneticHandlers(strength: number, reducedMotion: boolean) {
+function prefersFinePointer(): boolean {
+  return typeof window !== 'undefined' && window.matchMedia(FINE_POINTER_QUERY).matches
+}
+
+function useMagneticHandlers(
+  strength: number,
+  reducedMotion: boolean,
+  elasticSettle: boolean,
+) {
   const rootRef = useRef<HTMLAnchorElement>(null)
 
+  const onEnter = useCallback(
+    (_event: PointerEvent<HTMLAnchorElement>) => {
+      if (reducedMotion || !elasticSettle || !rootRef.current || !prefersFinePointer()) {
+        return
+      }
+      gsap.fromTo(
+        rootRef.current,
+        { scaleX: 1.25, scaleY: 0.72 },
+        {
+          scaleX: 1,
+          scaleY: 1,
+          duration: ELASTIC_SETTLE_DURATION,
+          ease: ELASTIC_SETTLE_EASE,
+          overwrite: 'auto',
+        },
+      )
+    },
+    [elasticSettle, reducedMotion],
+  )
+
   const onMove = useCallback(
-    (event: MouseEvent<HTMLAnchorElement>) => {
-      if (reducedMotion || !rootRef.current) {
+    (event: PointerEvent<HTMLAnchorElement>) => {
+      if (reducedMotion || !rootRef.current || !prefersFinePointer()) {
         return
       }
       const rect = rootRef.current.getBoundingClientRect()
@@ -59,43 +94,66 @@ function useMagneticHandlers(strength: number, reducedMotion: boolean) {
       x: 0,
       y: 0,
       scale: 1,
+      scaleX: 1,
+      scaleY: 1,
       duration: 0.7,
       ease: 'expo.out',
       overwrite: 'auto',
     })
   }, [reducedMotion])
 
-  return { rootRef, onMove, onLeave }
+  return { rootRef, onEnter, onMove, onLeave }
 }
 
 export function MagneticButton(props: MagneticButtonProps) {
   const reducedMotion = usePrefersReducedMotion()
   const strength = props.strength ?? 0.28
-  const { rootRef, onMove, onLeave } = useMagneticHandlers(strength, reducedMotion)
+  const elasticSettle = props.elasticSettle ?? true
+  const { rootRef, onEnter, onMove, onLeave } = useMagneticHandlers(
+    strength,
+    reducedMotion,
+    elasticSettle,
+  )
 
   if (props.as === 'link') {
-    const { as: _as, strength: _strength, className, children, ...linkProps } = props
+    const {
+      as: _as,
+      strength: _strength,
+      elasticSettle: _elasticSettle,
+      className,
+      children,
+      ...linkProps
+    } = props
     return (
       <Link
         {...linkProps}
         ref={rootRef}
         className={className}
-        onMouseMove={onMove}
-        onMouseLeave={onLeave}
+        onPointerEnter={onEnter}
+        onPointerMove={onMove}
+        onPointerLeave={onLeave}
       >
         {children}
       </Link>
     )
   }
 
-  const { as: _as, strength: _strength, className, children, ...anchorProps } = props
+  const {
+    as: _as,
+    strength: _strength,
+    elasticSettle: _elasticSettle,
+    className,
+    children,
+    ...anchorProps
+  } = props
   return (
     <a
       {...anchorProps}
       ref={rootRef}
       className={className}
-      onMouseMove={onMove}
-      onMouseLeave={onLeave}
+      onPointerEnter={onEnter}
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}
     >
       {children}
     </a>
