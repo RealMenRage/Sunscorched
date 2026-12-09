@@ -25,6 +25,8 @@ Format: `finding | how verified | date | area`
 
 | Finding | Verified by | Date |
 |---|---|---|
+| nakama-godot **v3.4.0** zip sha256 `540c7ff3556ef114188b93750626fe93cd5e5d151c5850061eb7a163ba7c6f3e` (~88 KiB, GDScript-only, no native libs). Pin plan in `client/VERSIONS.md`; do not vendor without that row. | Downloaded release asset 2026-12-09 | 2026-12-09 |
+| Nakama 3.42 device-auth JSON returns `token` + `refresh_token` (no top-level `user_id`); read `uid` from the JWT payload. | curl + Godot smoke vs local compose | 2026-12-09 |
 | Godot 4.6 makes Jolt the default 3D physics for new projects. | Godot 4.6 release notes | 2026-12-08 |
 | Terrain3D mobile support is experimental; Compatibility renderer can't render its albedo (texture arrays). Use PNG/TGA + ETC2/ASTC import. | Terrain3D docs (mobile_web) | 2026-12-08 |
 | EffekseerForGodot4 lists Android and iOS as supported; Godot 4.0 is not supported. | Effekseer Godot docs | 2026-12-08 |
