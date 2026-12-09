@@ -43,6 +43,8 @@ func _initialize() -> void:
 			"CanyonTrack",
 			"Gates/BoostGateLeft",
 			"HUD",
+			"HUD/Root/PauseButton",
+			"HUD/Root/EndPanel/EndScroll",
 		]:
 			if root.get_node_or_null(path) == null:
 				push_error("smoke: missing node %s" % path)

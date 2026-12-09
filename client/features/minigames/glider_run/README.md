@@ -22,3 +22,4 @@ None yet. Weekly clan ghost race comes with leaderboard plumbing.
 
 - Portrait side-scroller; keep allocations off the process path.
 - Rewards from server table only.
+- HUD: thumb-zone Hold Thermal button + status `ScrollContainer` via `TouchChrome`.

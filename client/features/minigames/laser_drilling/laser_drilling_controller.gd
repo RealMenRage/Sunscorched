@@ -16,14 +16,28 @@ var _drilling: bool = false
 var _running: bool = false
 var _label: Label
 var _heat_bar: ProgressBar
+var _drill_btn: Button
+var _hint: Label
+var _status_scroll: ScrollContainer
 
 
 func _ready() -> void:
-	_label = get_node_or_null("HUD/StatusLabel") as Label
-	_heat_bar = get_node_or_null("HUD/HeatBar") as ProgressBar
+	_label = get_node_or_null("HUD/Root/StatusScroll/StatusLabel") as Label
+	_heat_bar = get_node_or_null("HUD/Root/HeatBar") as ProgressBar
+	_drill_btn = get_node_or_null("HUD/Root/DrillButton") as Button
+	_hint = get_node_or_null("HUD/Root/ThumbHint") as Label
+	_status_scroll = get_node_or_null("HUD/Root/StatusScroll") as ScrollContainer
+	TouchChrome.apply_button(_drill_btn)
+	TouchChrome.apply_readout_label(_label)
+	TouchChrome.apply_hint_label(_hint)
+	TouchChrome.configure_scroll(_status_scroll)
 	if _heat_bar != null:
 		_heat_bar.max_value = 1.0
 		_heat_bar.value = 0.0
+		_heat_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if _drill_btn != null:
+		_drill_btn.button_down.connect(_on_drill_down)
+		_drill_btn.button_up.connect(_on_drill_up)
 	_running = true
 	_elapsed = 0.0
 	_heat = 0.0
@@ -59,16 +73,27 @@ func _process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not _running:
 		return
-	if event is InputEventScreenTouch:
-		_drilling = event.pressed
-	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		_drilling = event.pressed
+	if TouchChrome.is_primary_press(event):
+		_drilling = true
+	elif TouchChrome.is_primary_release(event):
+		_drilling = false
+
+
+func _on_drill_down() -> void:
+	if _running:
+		_drilling = true
+
+
+func _on_drill_up() -> void:
+	_drilling = false
 
 
 func _refresh_label() -> void:
 	if _label == null:
 		return
 	if not _running:
+		if _drill_btn != null:
+			_drill_btn.disabled = true
 		if _heat >= 1.0:
 			_label.text = "Laser Drilling — overheat (stub)"
 		else:

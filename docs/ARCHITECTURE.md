@@ -40,9 +40,9 @@ backend/
   db/migrations/                # NNNN_<feature>_<change>.up.sql
   config/balance/               # <feature>.json + schema/
 client/
-  core/                         # pool_manager, net (Nakama), telemetry, config, input
+  core/                         # pool_manager, net (Nakama), telemetry, config, input, ui/touch_chrome
   features/
-    expedition/                 # player_rig_controller, wave_spawner, boost_gate, boss
+    expedition/                 # player_rig_controller, wave_spawner, boost_gate, boss, run_hud
     minigames/convoy_defense/  minigames/laser_drilling/  minigames/glider_run/
     outpost/  worldmap/  heroes/  clans/  store/  mail/  settings/  ftue/
   assets/                       # shared art/audio; feature-only assets live in the feature

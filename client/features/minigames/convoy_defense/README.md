@@ -23,3 +23,4 @@ None yet. Ticket + reward grant share the arcade path with expedition-run.
 
 - Zero heap alloc / zero `get_node` in `_process` / `_physics_process`.
 - Rewards are server-authoritative; client never invents amounts.
+- HUD uses `TouchChrome` (thumb-zone Place button, status `ScrollContainer`).

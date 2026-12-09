@@ -22,3 +22,4 @@ None yet. Gem payout table must match balance JSON (disclosed, not RNG).
 
 - Overheat forfeits unbanked haul only; banked haul stays.
 - Daily gem cap is server-enforced.
+- HUD: thumb-zone Hold to Drill button + status `ScrollContainer` via `TouchChrome`.
