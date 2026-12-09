@@ -1,4 +1,5 @@
-:root {
+:root,
+html[data-theme='heat-night'] {
   --sand-deep: #1a120c;
   --sand-mid: #2b1d14;
   --sand-ridge: #3d2a1c;
@@ -9,6 +10,8 @@
   --dust: #d4a574;
   --bone: #f0e2c9;
   --haze: rgba(232, 160, 69, 0.12);
+  --btn-radius: 999px;
+  --motion-scrub: 0.65;
   --font-display: 'Syne', sans-serif;
   --font-body: 'Manrope', sans-serif;
   color: var(--bone);
@@ -19,6 +22,51 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.5;
+}
+
+html[data-theme='glass-noon'] {
+  --sand-deep: #e8dcc8;
+  --sand-mid: #f4ebdc;
+  --sand-ridge: #d9c7a8;
+  --copper: #a85a28;
+  --copper-bright: #c45c1a;
+  --amber: #c45c1a;
+  --amber-hot: #9a3f0c;
+  --dust: #6b5340;
+  --bone: #2a1c12;
+  --haze: rgba(255, 255, 255, 0.35);
+  --btn-radius: 8px;
+  --motion-scrub: 0.35;
+}
+
+html[data-theme='oasis-ink'] {
+  --sand-deep: #0c0e10;
+  --sand-mid: #14181c;
+  --sand-ridge: #1c2328;
+  --copper: #7a8f7a;
+  --copper-bright: #9bb09b;
+  --amber: #d4a574;
+  --amber-hot: #e2c09a;
+  --dust: #9aa0a6;
+  --bone: #e7e2d6;
+  --haze: rgba(47, 74, 60, 0.22);
+  --btn-radius: 2px;
+  --motion-scrub: 0.9;
+}
+
+html[data-theme='storm-front'] {
+  --sand-deep: #2a1712;
+  --sand-mid: #3a2118;
+  --sand-ridge: #4a2c1c;
+  --copper: #b35a2e;
+  --copper-bright: #e07a3a;
+  --amber: #e07a3a;
+  --amber-hot: #f0a06a;
+  --dust: #c9a48a;
+  --bone: #f6e6d0;
+  --haze: rgba(139, 58, 30, 0.28);
+  --btn-radius: 20px;
+  --motion-scrub: 0.8;
 }
 
 *,
@@ -37,10 +85,11 @@ body,
 body {
   min-height: 100vh;
   background:
-    radial-gradient(ellipse 120% 80% at 70% 10%, rgba(232, 160, 69, 0.18), transparent 55%),
-    radial-gradient(ellipse 90% 70% at 10% 90%, rgba(184, 115, 51, 0.22), transparent 50%),
-    linear-gradient(180deg, var(--sand-deep) 0%, var(--sand-mid) 55%, #24180f 100%);
+    radial-gradient(ellipse 120% 80% at 70% 10%, var(--haze), transparent 55%),
+    radial-gradient(ellipse 90% 70% at 10% 90%, color-mix(in srgb, var(--copper) 35%, transparent), transparent 50%),
+    linear-gradient(180deg, var(--sand-deep) 0%, var(--sand-mid) 55%, var(--sand-ridge) 100%);
   color: var(--bone);
+  transition: background 0.45s ease, color 0.35s ease;
 }
 
 a {
@@ -252,7 +301,7 @@ img {
   justify-content: center;
   min-height: 2.75rem;
   padding: 0.7rem 1.35rem;
-  border-radius: 0.2rem;
+  border-radius: var(--btn-radius, 999px);
   border: 1px solid transparent;
   font-family: var(--font-body);
   font-weight: 700;
@@ -442,4 +491,118 @@ img {
     transform: none;
     opacity: 1;
   }
+}
+
+.theme-switcher {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.theme-switcher-compact {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+}
+
+.theme-chip {
+  text-align: left;
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--copper) 45%, transparent);
+  background: color-mix(in srgb, var(--sand-mid) 88%, transparent);
+  color: var(--bone);
+  cursor: pointer;
+}
+
+.theme-chip.is-active {
+  border-color: var(--amber-hot);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--amber) 50%, transparent);
+}
+
+.theme-chip-label {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.theme-chip-blurb {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--dust);
+}
+
+.review-page {
+  width: min(72rem, 100%);
+  margin: 0 auto;
+  padding: 6rem clamp(1.25rem, 4vw, 3rem) 4rem;
+}
+
+.review-header h1 {
+  margin: 0.35rem 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  color: var(--amber-hot);
+}
+
+.review-kicker {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+  color: var(--dust);
+}
+
+.review-lede,
+.review-figma,
+.review-motion {
+  color: var(--dust);
+}
+
+.review-detail {
+  margin: 1.5rem 0 2.5rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--copper) 35%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--copper) 35%, transparent);
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+}
+
+.review-card {
+  padding: 1.1rem;
+  border-radius: 0.85rem;
+  border: 1px solid color-mix(in srgb, var(--copper) 40%, transparent);
+  background: color-mix(in srgb, var(--sand-mid) 90%, transparent);
+}
+
+.review-card h3 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+}
+
+.theme-swatch-heat-night {
+  background: linear-gradient(160deg, #2b1d14, #1a120c);
+}
+
+.theme-swatch-glass-noon {
+  background: linear-gradient(160deg, #f4ebdc, #e8dcc8);
+  color: #2a1c12;
+}
+
+.theme-swatch-glass-noon .review-motion,
+.theme-swatch-glass-noon p {
+  color: #6b5340;
+}
+
+.theme-swatch-oasis-ink {
+  background: linear-gradient(160deg, #14181c, #0c0e10);
+}
+
+.theme-swatch-storm-front {
+  background: linear-gradient(160deg, #3a2118, #2a1712);
 }

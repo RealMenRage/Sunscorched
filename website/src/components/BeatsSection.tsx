@@ -44,6 +44,9 @@ export function BeatsSection() {
       const root = rootRef.current
       const wash = root.querySelector('[data-beats-wash]')
       const beats = root.querySelectorAll<HTMLElement>('[data-beat]')
+      const scrub = Number.parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue('--motion-scrub'),
+      ) || 0.6
 
       if (wash) {
         gsap.fromTo(
@@ -57,7 +60,7 @@ export function BeatsSection() {
               trigger: root,
               start: 'top bottom',
               end: 'bottom top',
-              scrub: 0.6,
+              scrub,
             },
           },
         )
@@ -78,7 +81,7 @@ export function BeatsSection() {
             trigger: beat,
             start: 'top 82%',
             end: 'top 28%',
-            scrub: 0.6,
+            scrub,
           },
         })
 

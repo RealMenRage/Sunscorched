@@ -14,6 +14,6 @@ npm run build    # dist/ for Cloudflare Pages
 npm run preview
 ```
 
-Stub routes today: `/`, `/redeem`, `/account/delete` (alias `/delete-account`). Future Pages Functions live under `functions/` (see that README).
+Stub routes today: `/`, `/review` (4 design versions), `/redeem`, `/account/delete` (alias `/delete-account`). Theme query: `/?theme=heat-night|glass-noon|oasis-ink|storm-front`. Future Pages Functions live under `functions/` (see that README).
 
 Behind login (Pages Function middleware): player hub, chatbot (Workers AI, quotas). Staff pages behind Cloudflare Access. Details: `docs/blueprint/MASTER_BLUEPRINT.md` §5 and `docs/security.md` §6.

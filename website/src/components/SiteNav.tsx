@@ -19,21 +19,25 @@ export function SiteNav() {
 
       const nav = rootRef.current
 
+      const scrub = Number.parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue('--motion-scrub'),
+      ) || 0.6
+
       gsap.set(nav, {
-        backgroundColor: 'rgba(26, 18, 12, 0)',
+        backgroundColor: 'transparent',
         backdropFilter: 'blur(0px)',
-        borderColor: 'rgba(184, 115, 51, 0)',
+        borderColor: 'transparent',
       })
 
       gsap.to(nav, {
-        backgroundColor: 'rgba(26, 18, 12, 0.55)',
+        backgroundColor: 'color-mix(in srgb, var(--sand-deep) 70%, transparent)',
         backdropFilter: 'blur(12px)',
-        borderColor: 'rgba(184, 115, 51, 0.28)',
+        borderColor: 'color-mix(in srgb, var(--copper) 35%, transparent)',
         ease: 'none',
         scrollTrigger: {
           start: 0,
           end: 220,
-          scrub: 0.5,
+          scrub,
         },
       })
 
@@ -46,7 +50,7 @@ export function SiteNav() {
           scrollTrigger: {
             start: 0,
             end: 160,
-            scrub: 0.5,
+            scrub,
           },
         },
       )
@@ -60,6 +64,7 @@ export function SiteNav() {
         Sunscorch
       </Link>
       <nav className="nav-links" aria-label="Primary">
+        <Link to="/review">Versions</Link>
         <Link to="/redeem">Redeem</Link>
         <Link to="/account/delete">Account</Link>
       </nav>
