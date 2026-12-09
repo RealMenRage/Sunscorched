@@ -1,39 +1,60 @@
 import { Canvas, useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import type { Mesh, MeshStandardMaterial, PerspectiveCamera } from 'three'
+import { getScrollState } from '../hooks/useSmoothScroll'
 
 type DuneFieldProps = {
   reducedMotion: boolean
 }
 
+function damp(current: number, target: number, lambda: number, dt: number): number {
+  return current + (target - current) * (1 - Math.exp(-lambda * dt))
+}
+
 function DuneField({ reducedMotion }: DuneFieldProps) {
   const meshRef = useRef<Mesh>(null)
   const sunRef = useRef<Mesh>(null)
+  const scrollDrive = useRef({ x: 0, y: 0, z: 0, sunY: 0 })
   const baseCamera = useMemo(() => ({ x: 0, y: 0.6, z: 5.5 }), [])
 
-  useFrame((state) => {
+  useFrame((state, delta) => {
     if (reducedMotion) {
       return
     }
 
     const t = state.clock.getElapsedTime()
     const camera = state.camera as PerspectiveCamera
+    const scrollY = getScrollState().scrollY
+    const heroProgress = Math.min(1, Math.max(0, scrollY / Math.max(window.innerHeight * 0.9, 1)))
 
-    camera.position.x = baseCamera.x + Math.sin(t * 0.11) * 0.18
-    camera.position.y = baseCamera.y + Math.cos(t * 0.08) * 0.09
-    camera.position.z = baseCamera.z + Math.sin(t * 0.05) * 0.12
-    camera.lookAt(0.2, 0.1, -2)
+    const targetX = baseCamera.x + Math.sin(t * 0.09) * 0.14 + heroProgress * 0.55
+    const targetY = baseCamera.y + Math.cos(t * 0.06) * 0.07 - heroProgress * 0.45
+    const targetZ = baseCamera.z + Math.sin(t * 0.04) * 0.1 + heroProgress * 0.9
+    const targetSunY = 2.4 + Math.sin(t * 0.12) * 0.05 - heroProgress * 0.85
+
+    const drive = scrollDrive.current
+    const dt = Math.min(delta, 0.05)
+    drive.x = damp(drive.x, targetX, 3.2, dt)
+    drive.y = damp(drive.y, targetY, 3.2, dt)
+    drive.z = damp(drive.z, targetZ, 2.8, dt)
+    drive.sunY = damp(drive.sunY, targetSunY, 2.4, dt)
+
+    camera.position.x = drive.x
+    camera.position.y = drive.y
+    camera.position.z = drive.z
+    camera.lookAt(0.2 + heroProgress * 0.15, 0.1 - heroProgress * 0.2, -2)
 
     if (meshRef.current) {
-      meshRef.current.rotation.z = Math.sin(t * 0.08) * 0.03
-      meshRef.current.position.y = -1.4 + Math.sin(t * 0.2) * 0.05
+      meshRef.current.rotation.z = Math.sin(t * 0.06) * 0.025 + heroProgress * 0.04
+      meshRef.current.position.y = -1.4 + Math.sin(t * 0.15) * 0.04 - heroProgress * 0.2
     }
 
     if (sunRef.current) {
-      sunRef.current.position.y = 2.4 + Math.sin(t * 0.15) * 0.08
+      sunRef.current.position.y = drive.sunY
+      sunRef.current.position.x = 3.2 - heroProgress * 0.6
       const material = sunRef.current.material as MeshStandardMaterial
-      material.emissiveIntensity = 0.7 + (Math.sin(t * 0.85) * 0.5 + 0.5) * 0.45
-      const pulse = 1 + Math.sin(t * 0.85) * 0.035
+      material.emissiveIntensity = 0.65 + (Math.sin(t * 0.7) * 0.5 + 0.5) * 0.35 + heroProgress * 0.2
+      const pulse = 1 + Math.sin(t * 0.7) * 0.028
       sunRef.current.scale.setScalar(pulse)
     }
   })
