@@ -77,6 +77,10 @@ func stop_run() -> void:
 	set_physics_process(false)
 
 
+func is_running() -> bool:
+	return _running
+
+
 func get_enemy_buffers() -> Dictionary:
 	# Returned once; director caches refs. Not called from hot path repeatedly.
 	return {

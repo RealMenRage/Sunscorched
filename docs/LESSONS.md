@@ -33,6 +33,8 @@ Format: `finding | how verified | date | area`
 | EffekseerForGodot4 lists Android and iOS as supported; Godot 4.0 is not supported. | Effekseer Godot docs | 2026-12-08 |
 | Godot Foundation now maintains Play Billing, Play Games Services and StoreKit 2 plugins. | Godot mobile update, Apr 2026 | 2026-12-08 |
 | Serena's GDScript support uses Godot's built-in language server: the editor must be open on `client/`. | Serena docs | 2026-12-08 |
+| Headless `--script` smoke should `PackedScene.instantiate()` under the SceneTree root and await `run_started`, not `change_scene_to_file` + fixed sleep — avoids main_scene races and slow deferred boot. | `./client/tools/run_smoke_expedition.sh` on Godot 4.6.stable | 2026-12-09 |
+| `ExpeditionBalanceLoader.get_stage(balance, stage_id)` with a non-empty id must not fall back to `stages[0]` or typos pass smoke. | Hardened loader + smoke asserts | 2026-12-09 |
 
 ## Website and tools
 

@@ -37,22 +37,36 @@ client/
 
 ## Play locally (Expedition Run slice)
 
-```bash
-# Editor or windowed
-godot --path client
+Requires Godot **4.6.stable** (see `.godot-version`). Set `GODOT_BIN` if `godot` is not on `PATH`.
 
-# Flow: boot title → Start Run (auto after ~2.5s) → canyon run
+```bash
+# From repo root — editor / windowed
+godot --path client
+# or: "$GODOT_BIN" --path client
+
+# Flow: boot title → Start Run (auto; faster under headless) → canyon run
 # Drag in the lower half of the screen to steer; squad auto-fires forward.
 # Pause via HUD. Gates modify squad count; boss appears near end of the stage timer.
-# Balance: ../backend/config/balance/expedition.json (repo-relative from client/)
+# Balance: backend/config/balance/expedition.json (resolved from client/ → monorepo root)
 ```
 
-## Verify
+## Verify (headless smoke)
 
 ```bash
-godot --headless --path client --quit-after 5
+# Preferred: wrapper finds Godot, imports once, exits non-zero on assert fail
+./client/tools/run_smoke_expedition.sh
+# Optional log path (e.g. CI / agent artifacts)
+./client/tools/run_smoke_expedition.sh /tmp/smoke_expedition.log
+
+# Direct (same checks)
 godot --headless --path client --script res://tools/smoke_expedition.gd
+
+# Boot path reachability (title → expedition). Smoke script is the real gate.
+godot --headless --path client --quit-after 5
+
 python3 scripts/check_banned_terms.py
 ```
+
+Smoke asserts: balance file + stage keys, required canyon nodes/scripts, `run_started`, start squad, spawner running, distance/time advance for ~0.35s. Details: `features/expedition/README.md`.
 
 Addon install order and checksums: `VERSIONS.md`. Do not vendor unpinned plugins.
