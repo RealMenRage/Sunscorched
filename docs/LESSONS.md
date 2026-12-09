@@ -30,6 +30,7 @@ Format: `finding | how verified | date | area`
 | EffekseerForGodot4 lists Android and iOS as supported; Godot 4.0 is not supported. | Effekseer Godot docs | 2026-12-08 |
 | Godot Foundation now maintains Play Billing, Play Games Services and StoreKit 2 plugins. | Godot mobile update, Apr 2026 | 2026-12-08 |
 | Serena's GDScript support uses Godot's built-in language server: the editor must be open on `client/`. | Serena docs | 2026-12-08 |
+| Native `Trail3D` is Godot **4.8+**. Never type `Trail3D` in GDScript or put `type="Trail3D"` in `.tscn` while CI/editor pin is 4.6 — use `ClassDB.class_exists` / `ClassDB.instantiate` and GPUParticles fallbacks. | Godot 4.8 docs + 4.6 headless parse | 2026-12-09 |
 
 ## Website and tools
 
