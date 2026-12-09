@@ -10,6 +10,7 @@ var _defaults: Dictionary = {
 	"telemetry_enabled": true,
 	"nakama_host": "127.0.0.1",
 	"nakama_port": 7350,
+	"nakama_scheme": "http",
 }
 
 

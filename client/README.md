@@ -14,7 +14,7 @@ client/
   icon.svg
   core/
     pool_manager.gd          # pre-allocated pools (autoload PoolManager)
-    net/nakama_client.gd     # intent-only Nakama facade (autoload NakamaClient)
+    net/nakama_client.gd     # intent-only Nakama facade: REST session/RPC (autoload NakamaClient)
     telemetry/telemetry.gd   # event buffer (autoload Telemetry)
     config/remote_config.gd  # remote config cache (autoload RemoteConfig)
     input/one_hand_drag.gd   # one-thumb horizontal drag (thumb-zone)
@@ -25,7 +25,8 @@ client/
     expedition_run.tscn      # local playable vertical slice
   assets/CREDITS.md
   addons/                    # pinned plugins only (see VERSIONS.md)
-  tools/smoke_expedition.gd  # headless script smoke
+  tools/smoke_expedition.gd      # headless expedition smoke
+  tools/smoke_nakama_client.gd   # headless Nakama session/RPC smoke
 ```
 
 ## Rules
@@ -47,11 +48,25 @@ godot --path client
 # Balance: ../backend/config/balance/expedition.json (repo-relative from client/)
 ```
 
+## Nakama (local)
+
+```bash
+docker compose -f backend/docker-compose.yml up -d
+# Optional: build + mount sunscorch.so so rpc_health returns cell_id (see backend/README.md)
+
+godot --headless --path client --script res://tools/smoke_nakama_client.gd
+# Offline stub path (no docker):
+NAKAMA_SMOKE_OFFLINE=1 godot --headless --path client --script res://tools/smoke_nakama_client.gd
+```
+
+`NakamaClient` defaults to REST (`transport=http_rest`) against `127.0.0.1:7350`. Addon pin plan + sha256: `VERSIONS.md`. Do not vendor nakama-godot until that checksum row is filled and reviewed.
+
 ## Verify
 
 ```bash
 godot --headless --path client --quit-after 5
 godot --headless --path client --script res://tools/smoke_expedition.gd
+NAKAMA_SMOKE_OFFLINE=1 godot --headless --path client --script res://tools/smoke_nakama_client.gd
 python3 scripts/check_banned_terms.py
 ```
 
