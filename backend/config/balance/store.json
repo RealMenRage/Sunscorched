@@ -1,0 +1,110 @@
+{
+  "_comment": "Store products from docs/gdd/06-events-monetization.md. No interstitial pop-ups; server validates receipts before grant.",
+  "version": 1,
+  "rules": {
+    "no_interstitial_popups": true,
+    "max_contextual_offers_per_day": 1,
+    "min_offer_duration_hours": 24,
+    "cosmetic_stat_bonus_max_each": 0.01,
+    "cosmetic_stat_bonus_cap_total": 0.03
+  },
+  "products": [
+    {
+      "id": "monthly_supply_card",
+      "sku_ios": "com.sunscorch.supply.monthly",
+      "sku_android": "supply_monthly",
+      "price_usd": 4.99,
+      "type": "subscription",
+      "grants": {
+        "daily_gems": 100,
+        "second_builder": true,
+        "convoy_patrol_extra_hours": 4
+      }
+    },
+    {
+      "id": "season_pass",
+      "sku_ios": "com.sunscorch.pass.season",
+      "sku_android": "pass_season",
+      "price_usd": 9.99,
+      "type": "consumable_season",
+      "grants": {
+        "premium_track": true,
+        "exclusive_rig_skin": "season_current"
+      }
+    },
+    {
+      "id": "growth_fund",
+      "sku_ios": "com.sunscorch.fund.growth",
+      "sku_android": "fund_growth",
+      "price_usd": 9.99,
+      "type": "one_time",
+      "grants": {
+        "gems_at_citadel_milestones": true
+      }
+    },
+    {
+      "id": "gems_099",
+      "sku_ios": "com.sunscorch.gems.099",
+      "sku_android": "gems_099",
+      "price_usd": 0.99,
+      "type": "consumable",
+      "grants": { "gems": 80 }
+    },
+    {
+      "id": "gems_499",
+      "sku_ios": "com.sunscorch.gems.499",
+      "sku_android": "gems_499",
+      "price_usd": 4.99,
+      "type": "consumable",
+      "grants": { "gems": 500 }
+    },
+    {
+      "id": "gems_999",
+      "sku_ios": "com.sunscorch.gems.999",
+      "sku_android": "gems_999",
+      "price_usd": 9.99,
+      "type": "consumable",
+      "grants": { "gems": 1100 }
+    },
+    {
+      "id": "gems_4999",
+      "sku_ios": "com.sunscorch.gems.4999",
+      "sku_android": "gems_4999",
+      "price_usd": 49.99,
+      "type": "consumable",
+      "grants": { "gems": 6500 }
+    },
+    {
+      "id": "gems_9999",
+      "sku_ios": "com.sunscorch.gems.9999",
+      "sku_android": "gems_9999",
+      "price_usd": 99.99,
+      "type": "consumable",
+      "grants": { "gems": 14000 }
+    },
+    {
+      "id": "skin_canyon_runner",
+      "sku_ios": "com.sunscorch.skin.canyon_runner",
+      "sku_android": "skin_canyon_runner",
+      "price_usd": 2.99,
+      "type": "non_consumable",
+      "grants": {
+        "rig_skin": "canyon_runner",
+        "stat_bonus": 0.01
+      }
+    },
+    {
+      "id": "skin_zenith_plate",
+      "sku_ios": "com.sunscorch.skin.zenith_plate",
+      "sku_android": "skin_zenith_plate",
+      "price_usd": 14.99,
+      "type": "non_consumable",
+      "grants": {
+        "rig_skin": "zenith_plate",
+        "stat_bonus": 0.01
+      }
+    }
+  ],
+  "hero_banner_pull_cost_gems": 300,
+  "hero_banner_ten_pull_cost_gems": 2700
+}

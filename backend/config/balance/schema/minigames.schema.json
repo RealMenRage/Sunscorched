@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sunscorch.local/balance/minigames.schema.json",
+  "title": "MinigamesBalance",
+  "type": "object",
+  "required": ["version", "modes"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "daily_full_reward_allowance_per_mode": { "type": "integer", "minimum": 0 },
+    "post_allowance_reward_mult": { "type": "number", "minimum": 0, "maximum": 1 },
+    "modes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["id", "name", "scene", "rewards"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "scene": { "type": "string", "pattern": "^res://" },
+          "unlock_citadel": { "type": "integer", "minimum": 1 },
+          "duration_sec": { "type": "integer", "minimum": 1 },
+          "rewards": { "type": "object" }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

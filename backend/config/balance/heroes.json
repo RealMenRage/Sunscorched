@@ -1,0 +1,79 @@
+{
+  "_comment": "Starter hero roster + pity from docs/gdd/03-combat-heroes-factions.md. Faction wheel: Heliograph > Ironworks > Wardens > Dust-Viper > Heliograph.",
+  "version": 1,
+  "level_cap": 80,
+  "star_cap": 5,
+  "gear_slots": 4,
+  "march_hero_slots": 3,
+  "defense_line_slots": 3,
+  "factions": ["heliograph", "ironworks", "wardens", "dust_viper"],
+  "faction_wheel": {
+    "heliograph": "ironworks",
+    "ironworks": "wardens",
+    "wardens": "dust_viper",
+    "dust_viper": "heliograph"
+  },
+  "deployment_auras": {
+    "match_3": { "atk": 0.05, "def": 0.05 },
+    "match_5": {
+      "atk": 0.10,
+      "def": 0.10,
+      "perks": {
+        "heliograph": { "march_speed": 0.08 },
+        "ironworks": { "hp": 0.08 },
+        "wardens": { "medbay_recovery": 0.10 },
+        "dust_viper": { "leth": 0.05 }
+      }
+    }
+  },
+  "pity": {
+    "legendary_base_rate": 0.015,
+    "soft_pity_start": 40,
+    "soft_pity_bonus_per_pull": 0.06,
+    "hard_pity": 50,
+    "featured_5050": true
+  },
+  "roster": [
+    {
+      "id": "heliograph_mira",
+      "name": "Mira Signal",
+      "rarity": "epic",
+      "faction": "heliograph",
+      "troop_affinity": "ridgeline_sharpshooters",
+      "expedition_skill": "overcharge_burst",
+      "battle_skills": ["beacon_strike", "line_of_sight"],
+      "passive": "scout_range_plus"
+    },
+    {
+      "id": "ironworks_kael",
+      "name": "Kael Forge",
+      "rarity": "epic",
+      "faction": "ironworks",
+      "troop_affinity": "vanguard_bruisers",
+      "expedition_skill": "solar_shield",
+      "battle_skills": ["plate_slam", "spark_barrage"],
+      "passive": "frontline_hp_plus"
+    },
+    {
+      "id": "wardens_sela",
+      "name": "Sela Ward",
+      "rarity": "rare",
+      "faction": "wardens",
+      "troop_affinity": "vanguard_bruisers",
+      "expedition_skill": "medkit_drop",
+      "battle_skills": ["hold_the_gate", "triage_pulse"],
+      "passive": "wounded_recovery_plus"
+    },
+    {
+      "id": "viper_ryx",
+      "name": "Ryx Coil",
+      "rarity": "legendary",
+      "faction": "dust_viper",
+      "troop_affinity": "arc_rig_artillery",
+      "expedition_skill": "ambush_mark",
+      "battle_skills": ["venom_shell", "dust_veil"],
+      "passive": "leth_on_openers"
+    }
+  ],
+  "shard_costs_by_star": [0, 10, 20, 40, 80, 160]
+}
