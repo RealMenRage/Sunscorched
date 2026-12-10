@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://cq8sunscorchexrun1"]
+[gd_scene load_steps=25 format=3 uid="uid://cq8sunscorchexrun1"]
 
 [ext_resource type="Script" path="res://features/expedition/run_director.gd" id="1_dir"]
 [ext_resource type="Script" path="res://features/expedition/player_rig_controller.gd" id="2_rig"]
@@ -9,6 +9,8 @@
 [ext_resource type="Script" path="res://features/expedition/bullet_pool.gd" id="7_bullets"]
 [ext_resource type="Script" path="res://features/expedition/run_hud.gd" id="8_hud"]
 [ext_resource type="Script" path="res://features/expedition/shot_streaks.gd" id="9_streaks"]
+[ext_resource type="Script" path="res://features/expedition/camera_juice.gd" id="10_juice"]
+[ext_resource type="Shader" path="res://features/expedition/heat_shimmer.gdshader" id="11_haze"]
 
 [sub_resource type="StandardMaterial3D" id="mat_sand"]
 albedo_color = Color(0.78, 0.58, 0.34, 1)
@@ -38,6 +40,13 @@ size = Vector3(2.2, 2.0, 0.6)
 
 [sub_resource type="BoxMesh" id="mesh_rig"]
 size = Vector3(1.1, 0.7, 1.8)
+
+[sub_resource type="ShaderMaterial" id="mat_haze"]
+shader = ExtResource("11_haze")
+shader_parameter/haze_color = Color(1, 0.72, 0.35, 0.09)
+shader_parameter/speed = 1.35
+shader_parameter/bands = 28.0
+shader_parameter/edge_fade = 0.55
 
 [sub_resource type="StandardMaterial3D" id="mat_rig"]
 albedo_color = Color(0.62, 0.4, 0.26, 1)
@@ -84,6 +93,7 @@ gate_left_path = NodePath("Gates/BoostGateLeft")
 gate_right_path = NodePath("Gates/BoostGateRight")
 dust_path = NodePath("DustParticles")
 shot_streaks_path = NodePath("ShotStreaks")
+camera_juice_path = NodePath("CameraJuice")
 stage_id = "glass_flats_01"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
@@ -100,6 +110,10 @@ current = true
 fov = 55.0
 near = 0.2
 far = 180.0
+
+[node name="CameraJuice" type="Node" parent="."]
+script = ExtResource("10_juice")
+camera_path = NodePath("../Camera3D")
 
 [node name="CanyonTrack" type="Node3D" parent="."]
 
@@ -254,6 +268,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="HeatShimmer" type="ColorRect" parent="HUD/Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+material = SubResource("mat_haze")
+color = Color(1, 1, 1, 1)
 
 [node name="TopBar" type="HBoxContainer" parent="HUD/Root"]
 layout_mode = 1

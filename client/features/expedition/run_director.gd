@@ -28,6 +28,7 @@ enum RunState {
 @export var gate_right_path: NodePath
 @export var dust_path: NodePath
 @export var shot_streaks_path: NodePath
+@export var camera_juice_path: NodePath
 @export var stage_id: String = ""
 
 var _state: RunState = RunState.BOOT
@@ -53,6 +54,7 @@ var _gate_left: Node
 var _gate_right: Node
 var _dust: GPUParticles3D
 var _shot_streaks: Node
+var _juice: Node
 var _gate_pairs: Array = []
 var _gate_pair_index: int = 0
 var _next_gate_z: float = 0.0
@@ -76,6 +78,7 @@ func _ready() -> void:
 	_gate_left = get_node_or_null(gate_left_path)
 	_gate_right = get_node_or_null(gate_right_path)
 	_dust = get_node_or_null(dust_path) as GPUParticles3D
+	_juice = get_node_or_null(camera_juice_path)
 	_shot_streaks = get_node_or_null(shot_streaks_path)
 	if _shot_streaks == null:
 		_shot_streaks = get_node_or_null("ShotStreaks")
@@ -324,6 +327,8 @@ func _apply_gate_node(gate: Node) -> void:
 	var op_v: int = int(gate.get("op"))
 	var mag_v: int = int(gate.get("magnitude"))
 	_player.call("apply_gate", op_v, mag_v)
+	if _juice != null and _juice.has_method("punch_gate"):
+		_juice.call("punch_gate")
 
 
 func _resolve_contacts() -> void:
@@ -342,6 +347,8 @@ func _resolve_contacts() -> void:
 			var shielded: bool = bool(_player.call("take_hit", 2))
 			if not shielded:
 				_shield_broke = true
+	if _juice != null and _juice.has_method("punch_hit"):
+		_juice.call("punch_hit")
 
 
 func _check_end_conditions() -> void:
@@ -400,11 +407,15 @@ func _on_squad_changed(count: int) -> void:
 func _on_enemy_killed(world_pos: Vector3, score: int) -> void:
 	_score += score
 	RunVfx.spawn_explosion(get_tree(), _explosion_pool_id, world_pos)
+	if _juice != null and _juice.has_method("punch_kill"):
+		_juice.call("punch_kill")
 
 
 func _on_boss_spawned() -> void:
 	_state = RunState.BOSS
 	boss_hud.emit(true, 1.0)
+	if _juice != null and _juice.has_method("add_trauma"):
+		_juice.call("add_trauma", 0.45)
 
 
 func _on_boss_defeated() -> void:
