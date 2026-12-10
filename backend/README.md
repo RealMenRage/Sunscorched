@@ -4,7 +4,7 @@
 |---|---|
 | `nakama/` | Go Nakama runtime module (`InitModule`). Feature folders under `nakama/features/`; shared helpers in `nakama/platform/`. |
 | `nakama/modules/` | Built plugin (`sunscorch.so`) mount point for local compose. Build with `scripts/backend/build_nakama_plugin.sh`. |
-| `services/` | Frontier HTTP stubs: `giftcode`, `iap`, `push`, `bugintake`, `replayverify`, `discordbot`. Each exposes `/healthz`. |
+| `services/` | Frontier HTTP stubs: `giftcode`, `iap`, `push`, `bugintake`, `replayverify`, `discordbot`. Each exposes `/healthz`. `replayverify` also has Phase 2 `POST /verify` (stub replay JSON + in-memory duration/event bounds). |
 | `db/migrations/` | `NNNN_name.up.sql` / `.down.sql` for golang-migrate. |
 | `config/balance/` | Remote-config balance tables (JSON). Numbers live here, never in code. |
 | `config/giftcodes/` | Reviewed weekly code names and reward payloads. |
