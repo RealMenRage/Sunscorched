@@ -16,8 +16,10 @@ const TouchChrome := preload("res://core/ui/touch_chrome.gd")
 @onready var _end_label: Label = $Root/EndPanel/EndScroll/EndLabel
 @onready var _boss_bar: ProgressBar = $Root/BossBar
 @onready var _hint: Label = $Root/ThumbHint
+@onready var _thumb_zone: ColorRect = $Root/ThumbZoneBand
 
 var _director: Node
+var _thumb_fade_started: bool = false
 
 
 func _ready() -> void:
@@ -37,7 +39,11 @@ func _ready() -> void:
 	_end_panel.visible = false
 	_boss_bar.visible = false
 	_hint.visible = true
-	get_tree().create_timer(3.0).timeout.connect(func() -> void: _hint.visible = false)
+	if _thumb_zone != null:
+		_thumb_zone.visible = true
+		_thumb_zone.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_wire_thumb_fade()
+	get_tree().create_timer(3.0).timeout.connect(_fade_hint_and_zone)
 
 
 func _apply_touch_chrome() -> void:
@@ -77,3 +83,26 @@ func _on_boss_hud(active: bool, hp_ratio: float) -> void:
 func _on_pause_pressed() -> void:
 	if _director != null and _director.has_method("toggle_pause"):
 		_director.call("toggle_pause")
+
+
+func _wire_thumb_fade() -> void:
+	var player: Node = null
+	if _director != null:
+		player = _director.get_node_or_null("PlayerRig")
+	if player == null:
+		return
+	var drag: Node = player.get_node_or_null("OneHandDrag")
+	if drag != null and drag.has_signal("drag_started"):
+		drag.connect("drag_started", func(_x: float) -> void: _fade_hint_and_zone())
+
+
+func _fade_hint_and_zone() -> void:
+	if _thumb_fade_started:
+		return
+	_thumb_fade_started = true
+	_hint.visible = false
+	if _thumb_zone == null:
+		return
+	var tw: Tween = create_tween()
+	tw.tween_property(_thumb_zone, "modulate:a", 0.0, 0.55)
+	tw.tween_callback(func() -> void: _thumb_zone.visible = false)

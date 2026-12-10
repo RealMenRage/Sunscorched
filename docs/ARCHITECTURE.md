@@ -42,7 +42,7 @@ backend/
 client/
   core/                         # pool_manager, net (Nakama), telemetry, config, input, ui/touch_chrome
   features/
-    expedition/                 # player_rig_controller, wave_spawner, boost_gate, boss, run_hud
+    expedition/                 # player_rig, waves, gates, boss, run_hud, lane_guide, juice/VFX
     minigames/convoy_defense/  minigames/laser_drilling/  minigames/glider_run/
     outpost/  worldmap/  heroes/  clans/  store/  mail/  settings/  ftue/
   assets/                       # shared art/audio; feature-only assets live in the feature

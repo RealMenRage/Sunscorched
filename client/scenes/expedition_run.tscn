@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://cq8sunscorchexrun1"]
+[gd_scene load_steps=23 format=3 uid="uid://cq8sunscorchexrun1"]
 
 [ext_resource type="Script" path="res://features/expedition/run_director.gd" id="1_dir"]
 [ext_resource type="Script" path="res://features/expedition/player_rig_controller.gd" id="2_rig"]
@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://features/expedition/bullet_pool.gd" id="7_bullets"]
 [ext_resource type="Script" path="res://features/expedition/run_hud.gd" id="8_hud"]
 [ext_resource type="Script" path="res://features/expedition/shot_streaks.gd" id="9_streaks"]
+[ext_resource type="Script" path="res://features/expedition/lane_guide.gd" id="10_lane"]
 
 [sub_resource type="StandardMaterial3D" id="mat_sand"]
 albedo_color = Color(0.78, 0.58, 0.34, 1)
@@ -84,6 +85,7 @@ gate_left_path = NodePath("Gates/BoostGateLeft")
 gate_right_path = NodePath("Gates/BoostGateRight")
 dust_path = NodePath("DustParticles")
 shot_streaks_path = NodePath("ShotStreaks")
+lane_guide_path = NodePath("LaneGuide")
 stage_id = "glass_flats_01"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
@@ -100,6 +102,10 @@ current = true
 fov = 55.0
 near = 0.2
 far = 180.0
+
+[node name="LaneGuide" type="Node3D" parent="."]
+script = ExtResource("10_lane")
+lane_half_width = 4.0
 
 [node name="CanyonTrack" type="Node3D" parent="."]
 
@@ -307,6 +313,17 @@ mouse_filter = 2
 max_value = 100.0
 value = 100.0
 show_percentage = false
+
+[node name="ThumbZoneBand" type="ColorRect" parent="HUD/Root"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 0.52
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.92, 0.72, 0.38, 0.07)
 
 [node name="ThumbHint" type="Label" parent="HUD/Root"]
 layout_mode = 1
