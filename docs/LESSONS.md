@@ -20,6 +20,7 @@ Format: `finding | how verified | date | area`
 | Open-source Nakama does not cluster; multi-node is Enterprise / Heroic Cloud. Scale OSS vertically or shard (realm cells). | Heroic Labs forum + docs | 2026-12-08 |
 | Nakama 3.42.0 (Nov 2026) adds Go-runtime IAP/subscription validation with refund hooks; 3.40 improved Apple JWS validation. | Nakama release notes | 2026-12-08 |
 | ElastiCache Valkey is 20% cheaper (nodes) / 33% cheaper (serverless) than Redis OSS. | AWS Database Blog | 2026-12-08 |
+| `rpc_bootstrap_guest` stub returns `{session{token,refresh_token,expires_at,refresh_expires_at},account_id,public_uid,needs_link,stub}`; tokens are `stub-access:` / `stub-refresh:` prefixes only — not Nakama JWTs. Live device auth remains `/v2/account/authenticate/device`. | Unit tests + auth.md shape | 2026-12-10 |
 
 ## Client
 

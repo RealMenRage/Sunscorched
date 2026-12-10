@@ -68,7 +68,7 @@ Nakama ports: `7350` (API/WS), `7351` (console). Default local `runtime.http_key
 | Bridge `nakama → postgres:5432` | Fail (TCP timeout) |
 | `nakama → host.docker.internal:5432` | OK (migrate + runtime) |
 | Local `go build -buildmode=plugin` `.so` | Built, rejected by Nakama (`internal/goarch`) |
-| `nakama-pluginbuilder:3.42.0` `.so` | Loaded; `rpc_health` + `rpc_get_cell_for_state` registered |
+| `nakama-pluginbuilder:3.42.0` `.so` | Loaded; `rpc_health` + `rpc_get_cell_for_state` + `rpc_bootstrap_guest` registered |
 | `GOTOOLCHAIN=auto go test ./...` (in `nakama/`) | Pass |
 | HTTP RPC smoke (`http_key=defaulthttpkey`, JSON **string** body) | `rpc_health` → `ok/c01/0.1.0-dev`; router → `c01` |
 

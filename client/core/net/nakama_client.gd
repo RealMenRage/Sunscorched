@@ -111,6 +111,20 @@ func is_connected_session() -> bool:
 	return state == ConnectionState.CONNECTED
 
 
+## Guest bootstrap intent (docs/plans/auth.md rpc_bootstrap_guest).
+## Client sends device attestation placeholder + age gate only; server returns session shape.
+## Phase 2 stub: tokens are opaque stubs, never real secrets.
+func bootstrap_guest(device_attest: String, age_ok: bool = true) -> Dictionary:
+	if device_attest.is_empty():
+		var missing: Dictionary = {"ok": false, "error": "missing_device_attest", "rpc_id": "rpc_bootstrap_guest"}
+		rpc_finished.emit("rpc_bootstrap_guest", missing)
+		return missing
+	return await rpc_call("rpc_bootstrap_guest", {
+		"device_attest": device_attest,
+		"age_ok": age_ok,
+	})
+
+
 ## RPC wrapper (awaitable). Payload must be intent-shaped; server computes results.
 func rpc_call(rpc_id: String, payload: Dictionary = {}) -> Dictionary:
 	if not is_connected_session():
@@ -124,7 +138,7 @@ func rpc_call(rpc_id: String, payload: Dictionary = {}) -> Dictionary:
 
 	var result: Dictionary
 	if _using_offline_stub or transport == "stub":
-		result = {"ok": true, "rpc_id": rpc_id, "echo": payload, "stub": true}
+		result = _rpc_stub(rpc_id, payload)
 	elif transport == "addon":
 		result = await _rpc_addon(rpc_id, payload)
 	else:
@@ -132,6 +146,39 @@ func rpc_call(rpc_id: String, payload: Dictionary = {}) -> Dictionary:
 
 	rpc_finished.emit(rpc_id, result)
 	return result
+
+
+func _rpc_stub(rpc_id: String, payload: Dictionary) -> Dictionary:
+	# Offline intent echo. Guest bootstrap returns the auth.md session shape with stub tokens.
+	if rpc_id == "rpc_bootstrap_guest":
+		if not bool(payload.get("age_ok", false)):
+			return {"ok": false, "error": "age_ok must be true", "rpc_id": rpc_id, "stub": true}
+		var attest: String = str(payload.get("device_attest", ""))
+		if attest.is_empty():
+			return {"ok": false, "error": "device_attest required", "rpc_id": rpc_id, "stub": true}
+		var session: Dictionary = {
+			"token": "stub-access:offline",
+			"refresh_token": "stub-refresh:offline",
+			"expires_at": 0,
+			"refresh_expires_at": 0,
+		}
+		return {
+			"ok": true,
+			"rpc_id": rpc_id,
+			"stub": true,
+			"account_id": "00000000-0000-4000-8000-offline0001",
+			"public_uid": "guest_offline",
+			"needs_link": true,
+			"session": session,
+			"payload": {
+				"session": session,
+				"account_id": "00000000-0000-4000-8000-offline0001",
+				"public_uid": "guest_offline",
+				"needs_link": true,
+				"stub": true,
+			},
+		}
+	return {"ok": true, "rpc_id": rpc_id, "echo": payload, "stub": true}
 
 
 func _connect_stub(device_id: String) -> Dictionary:
@@ -207,6 +254,14 @@ func _rpc_http(rpc_id: String, payload: Dictionary) -> Dictionary:
 			out["cell_id"] = data["cell_id"]
 		if data.has("version"):
 			out["version"] = data["version"]
+		if data.has("account_id"):
+			out["account_id"] = data["account_id"]
+		if data.has("public_uid"):
+			out["public_uid"] = data["public_uid"]
+		if data.has("needs_link"):
+			out["needs_link"] = data["needs_link"]
+		if data.has("session"):
+			out["session"] = data["session"]
 		if data.has("ok") and not bool(data["ok"]):
 			out["ok"] = false
 			out["error"] = str(data.get("error", "server_not_ok"))

@@ -56,7 +56,7 @@ community/discord/              # Discord desired state
 | Feature | Design | Plan | Server | Client | Balance | Tests |
 |---|---|---|---|---|---|---|
 | State routing / realm cells | blueprint §2.1 | plans/backend-sharding.md | nakama/features/router | core/net | — | router tests |
-| Accounts, auth, deletion | GDD 07 | plans/auth.md | nakama/features/accounts | features/settings | — | accounts tests |
+| Accounts, auth, deletion | GDD 07 | plans/auth.md | nakama/features/accounts (`rpc_bootstrap_guest` stub) | core/net (`bootstrap_guest`), features/settings | — | accounts tests |
 | Expedition Run | GDD 02 | plans/expedition-run.md | services/replayverify | features/expedition | expedition.json | sim determinism tests |
 | Mini-games | GDD 02 | — | nakama/features/events (rewards) | features/minigames/* | minigames.json | |
 | Outpost + timers | GDD 04 | plans/economy.md | nakama/features/outpost | features/outpost | buildings.json | |
@@ -76,7 +76,7 @@ community/discord/              # Discord desired state
 | Discord bot + linking | GDD 07 | — | services/discordbot | features/settings | — | |
 | Infra | topology.md | — | infra/terraform | — | — | tofu validate |
 
-Status today (Phase 2 start): docs + Terraform skeleton + Discord JSON; critical plans and local scaffolds landing on `cursor/phase2-code-buildout-2119`. Cloud still unapplied.
+Status today (Phase 2 start): docs + Terraform skeleton + Discord JSON; critical plans and local scaffolds landing on `cursor/phase2-code-buildout-2119`. Guest auth stub: `rpc_bootstrap_guest` in `nakama/features/accounts` (draft plan — no real secrets). Cloud still unapplied.
 
 ## How a session finds things (progressive retrieval)
 

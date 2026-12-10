@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"time"
 
+	"github.com/RealMenRage/Sunscorched/backend/nakama/features/accounts"
 	"github.com/RealMenRage/Sunscorched/backend/nakama/features/health"
 	"github.com/RealMenRage/Sunscorched/backend/nakama/features/router"
 	"github.com/RealMenRage/Sunscorched/backend/nakama/platform"
@@ -24,7 +25,10 @@ func InitModule(ctx context.Context, logger runtime.Logger, db *sql.DB, nk runti
 	if err := initializer.RegisterRpc(health.RPCID, health.NewRPC(cellID, moduleVersion, time.Now)); err != nil {
 		return err
 	}
+	if err := initializer.RegisterRpc(accounts.RPCIDBootstrapGuest, accounts.NewBootstrapGuestRPC(time.Now)); err != nil {
+		return err
+	}
 
-	logger.Info("registered rpcs: %s, %s", router.RPCID, health.RPCID)
+	logger.Info("registered rpcs: %s, %s, %s", router.RPCID, health.RPCID, accounts.RPCIDBootstrapGuest)
 	return nil
 }

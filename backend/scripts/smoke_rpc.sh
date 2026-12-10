@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Smoke Nakama HTTP: device auth → rpc_health + rpc_get_cell_for_state.
+# Smoke Nakama HTTP: device auth → rpc_health + rpc_get_cell_for_state + rpc_bootstrap_guest.
 # Requires local compose up and modules/sunscorch.so loaded.
 #
 # Two HTTP styles work locally:
@@ -42,5 +42,10 @@ echo "rpc_get_cell_for_state …"
 cell="$(rpc rpc_get_cell_for_state '{"state_id":1}')"
 printf '%s\n' "$cell"
 printf '%s' "$cell" | python3 -c 'import json,sys; r=json.load(sys.stdin); assert r.get("cell_id")=="c01", r; print("rpc_get_cell_for_state: OK")'
+
+echo "rpc_bootstrap_guest …"
+guest="$(rpc rpc_bootstrap_guest '{"device_attest":"smoke-attest-001","age_ok":true}')"
+printf '%s\n' "$guest"
+printf '%s' "$guest" | python3 -c 'import json,sys; r=json.load(sys.stdin); assert r.get("stub") is True, r; assert r.get("needs_link") is True, r; s=r.get("session") or {}; assert str(s.get("token","")).startswith("stub-access:"), r; assert r.get("account_id") and r.get("public_uid"), r; print("rpc_bootstrap_guest: OK")'
 
 echo "smoke: OK"
