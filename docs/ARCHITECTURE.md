@@ -59,7 +59,7 @@ community/discord/              # Discord desired state
 | Accounts, auth, deletion | GDD 07 | plans/auth.md | nakama/features/accounts | features/settings | — | accounts tests |
 | Expedition Run | GDD 02 | plans/expedition-run.md | services/replayverify | features/expedition | expedition.json | sim determinism tests |
 | Mini-games | GDD 02 | — | nakama/features/events (rewards) | features/minigames/* | minigames.json | |
-| Outpost + timers | GDD 04 | plans/economy.md | nakama/features/outpost | features/outpost | buildings.json | |
+| Outpost + timers | GDD 04 | plans/economy.md | nakama/features/outpost | features/outpost (`balance_loader`, hub) | buildings.json | `client/tools/smoke_outpost.gd` |
 | Research | GDD 04 | plans/economy.md | nakama/features/research | features/outpost | research.json | |
 | Troops + Med-Bay | GDD 03 | plans/combat-sim.md | nakama/features/troops | features/outpost | troops.json | |
 | Heroes + pity | GDD 03 | plans/economy.md | nakama/features/heroes | features/heroes | heroes.json | pity tests |

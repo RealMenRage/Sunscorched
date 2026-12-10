@@ -1,11 +1,13 @@
 extends Node2D
-## Oasis Outpost hub: building slots mirror backend/config/balance/buildings.json hub_slots.
-## Visual polish only — no build timers, spend, or client-side grants. Server owns economy.
+## Oasis Outpost hub: building slots from backend/config/balance/buildings.json (hub_slots + defs).
+## Layout + inspect only — no build timers, spend, or client-side grants. Server owns economy.
 
 signal slot_selected(slot_id: String)
 
-## Starter slots mirrored from buildings.json hub_slots (local fallback until remote config ships).
-const HUB_SLOTS: Array = [
+const BuildingsBalanceLoader := preload("res://features/outpost/balance_loader.gd")
+
+## Emergency layout if buildings.json cannot be resolved (dev machines / odd cwd). Prefer JSON.
+const FALLBACK_HUB_SLOTS: Array = [
 	{"id": "slot_citadel", "building": "command_citadel", "x": 0.0, "y": 0.0},
 	{"id": "slot_wall", "building": "outpost_wall", "x": 0.0, "y": -2.0},
 	{"id": "slot_condenser", "building": "water_condenser", "x": -2.0, "y": 1.0},
@@ -18,24 +20,14 @@ const HUB_SLOTS: Array = [
 	{"id": "slot_garage", "building": "caravan_garage", "x": 1.0, "y": 2.0},
 ]
 
+## Placeholder level until outpost persistence / server state ships.
+const PLACEHOLDER_LEVEL: int = 1
+
 const SLOT_SCALE: float = 96.0
 const SLOT_SIZE: Vector2 = Vector2(76, 76)
 const IDLE_BOB_X: float = 2.2
 const IDLE_BOB_Y: float = 3.4
 const IDLE_SPEED: float = 1.35
-
-const BUILDING_TITLES: Dictionary = {
-	"command_citadel": "Command Citadel",
-	"outpost_wall": "Outpost Wall",
-	"water_condenser": "Water Condenser",
-	"barracks_bruiser": "Barracks — Bruiser",
-	"barracks_sharpshooter": "Barracks — Sharpshooter",
-	"barracks_artillery": "Barracks — Artillery",
-	"tech_lab": "Tech Lab",
-	"oasis_med_bay": "Oasis Med-Bay",
-	"arcade_hall": "Arcade Hall",
-	"caravan_garage": "Caravan Garage",
-}
 
 const COLOR_SLOT: Color = Color(0.58, 0.42, 0.24, 0.96)
 const COLOR_SLOT_HOVER: Color = Color(0.78, 0.58, 0.32, 1.0)
@@ -48,12 +40,16 @@ var _status: Label
 var _detail_title: Label
 var _detail_body: Label
 var _oasis_glow: CanvasItem
+var _balance: Dictionary = {}
+var _building_defs: Dictionary = {}
+var _balance_source: String = "fallback"
 var _slot_ids: PackedStringArray = PackedStringArray()
 var _slot_nodes: Array[Node2D] = []
 var _slot_base_pos: PackedVector2Array = PackedVector2Array()
 var _slot_bodies: Array[ColorRect] = []
 var _slot_borders: Array[ColorRect] = []
 var _slot_buildings: PackedStringArray = PackedStringArray()
+var _slot_levels: PackedInt32Array = PackedInt32Array()
 var _selected_index: int = -1
 var _hover_index: int = -1
 var _idle_t: float = 0.0
@@ -78,9 +74,7 @@ func _ready() -> void:
 			world.add_child(_slots_root)
 		else:
 			add_child(_slots_root)
-	_build_slots(HUB_SLOTS)
-	_set_status("Oasis Outpost — %d building slots (layout only)" % _slot_ids.size())
-	_set_detail("Select a pad", "Stub hub. Tap a slot to inspect. Build / upgrade intents are server RPCs — no local grants.")
+	_boot_from_balance()
 	if _oasis_glow != null:
 		_start_oasis_idle()
 	var hint: CanvasItem = get_node_or_null("HUD/ThumbHint") as CanvasItem
@@ -103,6 +97,24 @@ func _process(delta: float) -> void:
 		node.position = _slot_base_pos[i] + bob
 
 
+func _boot_from_balance() -> void:
+	_balance = BuildingsBalanceLoader.load_balance()
+	_building_defs = BuildingsBalanceLoader.get_buildings(_balance)
+	var slots: Array = BuildingsBalanceLoader.get_hub_slots(_balance)
+	if slots.is_empty():
+		_balance_source = "fallback"
+		slots = FALLBACK_HUB_SLOTS
+		push_warning("OutpostHub: buildings.json hub_slots empty; using FALLBACK_HUB_SLOTS")
+	else:
+		_balance_source = "buildings.json"
+	_build_slots(slots)
+	_set_status("Oasis Outpost — %d slots from %s" % [_slot_ids.size(), _balance_source])
+	_set_detail(
+		"Select a pad",
+		"Names + levels from buildings.json. Levels are placeholders until server outpost state. No local grants."
+	)
+
+
 func _build_slots(slots: Array) -> void:
 	for child: Node in _slots_root.get_children():
 		child.queue_free()
@@ -112,6 +124,7 @@ func _build_slots(slots: Array) -> void:
 	_slot_bodies.clear()
 	_slot_borders.clear()
 	_slot_buildings.clear()
+	_slot_levels = PackedInt32Array()
 	_selected_index = -1
 	_hover_index = -1
 	var index: int = 0
@@ -121,6 +134,9 @@ func _build_slots(slots: Array) -> void:
 		var data: Dictionary = entry
 		var slot_id: String = str(data.get("id", ""))
 		var building: String = str(data.get("building", "unknown"))
+		var level: int = PLACEHOLDER_LEVEL
+		if data.has("level"):
+			level = int(data.get("level", PLACEHOLDER_LEVEL))
 		var sx: float = float(data.get("x", 0.0)) * SLOT_SCALE
 		var sy: float = float(data.get("y", 0.0)) * SLOT_SCALE
 		var marker := Node2D.new()
@@ -147,12 +163,25 @@ func _build_slots(slots: Array) -> void:
 		body.mouse_exited.connect(_on_slot_hover.bind(index, false))
 		marker.add_child(body)
 
+		var level_badge := Label.new()
+		level_badge.name = "LevelBadge"
+		level_badge.text = "Lv %d" % level
+		level_badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		level_badge.position = Vector2(-36, -SLOT_SIZE.y * 0.5 - 22.0)
+		level_badge.size = Vector2(72, 20)
+		level_badge.add_theme_font_size_override("font_size", 14)
+		level_badge.add_theme_color_override("font_color", Color(1.0, 0.94, 0.72, 1.0))
+		level_badge.add_theme_color_override("font_outline_color", Color(0.12, 0.08, 0.04, 0.95))
+		level_badge.add_theme_constant_override("outline_size", 4)
+		level_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		marker.add_child(level_badge)
+
 		var caption := Label.new()
 		caption.name = "Caption"
 		caption.text = _title_for(building)
 		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		caption.position = Vector2(-54, SLOT_SIZE.y * 0.5 + 6.0)
-		caption.size = Vector2(108, 40)
+		caption.size = Vector2(108, 44)
 		caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		caption.add_theme_font_size_override("font_size", 13)
 		caption.add_theme_color_override("font_color", Color(0.98, 0.93, 0.82, 1.0))
@@ -167,6 +196,7 @@ func _build_slots(slots: Array) -> void:
 		_slot_bodies.append(body)
 		_slot_borders.append(border)
 		_slot_buildings.append(building)
+		_slot_levels.append(level)
 		index += 1
 
 
@@ -202,9 +232,30 @@ func _select_slot(index: int, slot_id: String) -> void:
 	_pulse_slot(index)
 	slot_selected.emit(slot_id)
 	var building: String = _slot_buildings[index] if index < _slot_buildings.size() else "unknown"
+	var level: int = _slot_levels[index] if index < _slot_levels.size() else PLACEHOLDER_LEVEL
 	var title: String = _title_for(building)
-	_set_status("Selected %s — inspect only (no build RPC)" % slot_id)
-	_set_detail(title, "Pad %s · building %s.\nServer computes timers, costs, and results. Client sends intents later." % [slot_id, building])
+	_set_status("Inspect %s — no build RPC / no local grants" % slot_id)
+	_set_detail(title, _inspect_body(slot_id, building, level))
+
+
+func _inspect_body(slot_id: String, building_id: String, level: int) -> String:
+	var def: Dictionary = BuildingsBalanceLoader.get_building_def(building_id, _balance)
+	if def.is_empty() and _building_defs.has(building_id):
+		var raw: Variant = _building_defs.get(building_id, {})
+		if typeof(raw) == TYPE_DICTIONARY:
+			def = raw as Dictionary
+	var max_level: int = int(def.get("max_level", 0))
+	var lines: PackedStringArray = PackedStringArray()
+	lines.append("Pad %s · id %s" % [slot_id, building_id])
+	lines.append("Level %d (placeholder) / max %s" % [level, str(max_level) if max_level > 0 else "?"])
+	if def.has("t0_seconds"):
+		lines.append("Build t0: %ss (server timer; display only)" % str(def.get("t0_seconds")))
+	if def.has("min_citadel"):
+		lines.append("Requires Command Citadel Lv %s" % str(def.get("min_citadel")))
+	if def.has("troop_type"):
+		lines.append("Trains: %s" % str(def.get("troop_type")).replace("_", " "))
+	lines.append("Upgrade intents are server RPCs. Client never grants currency.")
+	return "\n".join(lines)
 
 
 func _pulse_slot(index: int) -> void:
@@ -252,8 +303,13 @@ func _start_oasis_idle() -> void:
 
 
 func _title_for(building_id: String) -> String:
-	if BUILDING_TITLES.has(building_id):
-		return str(BUILDING_TITLES[building_id])
+	var def: Dictionary = BuildingsBalanceLoader.get_building_def(building_id, _balance)
+	if not def.is_empty() and def.has("name"):
+		return str(def.get("name"))
+	if _building_defs.has(building_id):
+		var raw: Variant = _building_defs.get(building_id, {})
+		if typeof(raw) == TYPE_DICTIONARY and (raw as Dictionary).has("name"):
+			return str((raw as Dictionary).get("name"))
 	return building_id.replace("_", " ").capitalize()
 
 
@@ -279,6 +335,36 @@ func get_selected_slot_id() -> String:
 	return _slot_ids[_selected_index]
 
 
+func get_balance_source() -> String:
+	return _balance_source
+
+
+func get_building_id_for_slot(slot_id: String) -> String:
+	for i: int in _slot_ids.size():
+		if _slot_ids[i] == slot_id:
+			return _slot_buildings[i]
+	return ""
+
+
+func get_placeholder_level_for_slot(slot_id: String) -> int:
+	for i: int in _slot_ids.size():
+		if _slot_ids[i] == slot_id:
+			return int(_slot_levels[i])
+	return PLACEHOLDER_LEVEL
+
+
+func get_inspect_title() -> String:
+	if _detail_title == null:
+		return ""
+	return _detail_title.text
+
+
+func get_inspect_body() -> String:
+	if _detail_body == null:
+		return ""
+	return _detail_body.text
+
+
 ## Public select path for smoke / UI wiring (still no economy side effects).
 func select_slot_by_id(slot_id: String) -> bool:
 	var index: int = -1
@@ -292,8 +378,9 @@ func select_slot_by_id(slot_id: String) -> bool:
 	return true
 
 
-## Replace local fallback with a payload shaped like buildings.json hub_slots.
+## Replace layout with a payload shaped like buildings.json hub_slots (remote config later).
 func apply_hub_slots(slots: Array) -> void:
+	_balance_source = "remote"
 	_build_slots(slots)
 	_set_status("Oasis Outpost — %d slots (remote layout)" % _slot_ids.size())
 	_set_detail("Select a pad", "Remote hub_slots applied. Economy still server-authoritative.")
