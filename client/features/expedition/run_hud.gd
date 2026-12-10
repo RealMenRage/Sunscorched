@@ -18,6 +18,7 @@ const TouchChrome := preload("res://core/ui/touch_chrome.gd")
 @onready var _hint: Label = $Root/ThumbHint
 
 var _director: Node
+var _sfx: Node
 
 
 func _ready() -> void:
@@ -31,6 +32,7 @@ func _ready() -> void:
 			_director.connect("run_ended", _on_run_ended)
 		if _director.has_signal("boss_hud"):
 			_director.connect("boss_hud", _on_boss_hud)
+	_sfx = get_node_or_null("/root/SfxPool")
 	_apply_touch_chrome()
 	_pause_btn.pressed.connect(_on_pause_pressed)
 	_pause_dim.visible = false
@@ -75,5 +77,8 @@ func _on_boss_hud(active: bool, hp_ratio: float) -> void:
 
 
 func _on_pause_pressed() -> void:
+	# Optional UI click; pooled, non-blocking if SfxPool missing or exhausted.
+	if _sfx != null and _sfx.has_method("play_ui_click"):
+		_sfx.call("play_ui_click")
 	if _director != null and _director.has_method("toggle_pause"):
 		_director.call("toggle_pause")

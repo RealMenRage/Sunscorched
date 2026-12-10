@@ -30,6 +30,7 @@ var _muzzle_flash: GPUParticles3D
 var _bullet_pool: Node
 var _shot_streaks: Node
 var _rig_wake: Node3D
+var _sfx: Node
 var _paused: bool = false
 
 
@@ -52,6 +53,8 @@ func _ready() -> void:
 		_muzzle_flash = _muzzle.get_node_or_null("MuzzleFlash") as GPUParticles3D
 	RunVfx.ensure_muzzle_flash(_muzzle_flash)
 	_rig_wake = RunVfx.attach_rig_wake(self)
+	# Optional SfxPool autoload — tolerate missing (tests / stripped builds).
+	_sfx = get_node_or_null("/root/SfxPool")
 	# CharacterBody needs a shape for optional Area gate backup.
 	if get_node_or_null("CollisionShape3D") == null:
 		var shape_node := CollisionShape3D.new()
@@ -164,6 +167,9 @@ func _fire_burst() -> void:
 	if _muzzle != null:
 		origin = _muzzle.global_position
 	RunVfx.pulse_muzzle(_muzzle_flash)
+	# Optional SFX: one pooled one-shot per burst (not per pellet); never blocks.
+	if _sfx != null and _sfx.has_method("play_muzzle"):
+		_sfx.call("play_muzzle")
 	# Firepower scales softly with squad size without per-frame alloc.
 	var shots: int = clampi(1 + _squad_count / 20, 1, 5)
 	var i: int = 0

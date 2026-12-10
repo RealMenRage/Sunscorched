@@ -10,9 +10,14 @@ run/main_scene="res://scenes/boot.tscn"
 config/features=PackedStringArray("4.8", "Mobile")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="res://default_bus_layout.tres"
+
 [autoload]
 
 PoolManager="*res://core/pool_manager.gd"
+SfxPool="*res://core/sfx_pool.gd"
 NakamaClient="*res://core/net/nakama_client.gd"
 Telemetry="*res://core/telemetry/telemetry.gd"
 RemoteConfig="*res://core/config/remote_config.gd"

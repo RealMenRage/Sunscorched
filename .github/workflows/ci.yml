@@ -104,3 +104,7 @@ jobs:
         run: |
           set -euo pipefail
           "$GODOT_BIN" --headless --path client --script res://tools/smoke_expedition.gd
+      - name: SFX pool smoke script
+        run: |
+          set -euo pipefail
+          "$GODOT_BIN" --headless --path client --script res://tools/smoke_sfx_pool.gd

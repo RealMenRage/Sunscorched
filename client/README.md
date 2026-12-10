@@ -12,8 +12,10 @@ client/
   .godot-version             # 4.6.stable
   VERSIONS.md                # addon pins + checksums (none vendored yet)
   icon.svg
+  default_bus_layout.tres    # Master + SFX + UI buses
   core/
     pool_manager.gd          # pre-allocated pools (autoload PoolManager)
+    sfx_pool.gd              # pooled one-shot AudioStreamPlayer voices (autoload SfxPool)
     net/nakama_client.gd     # intent-only Nakama facade: REST session/RPC (autoload NakamaClient)
     telemetry/telemetry.gd   # event buffer (autoload Telemetry)
     config/remote_config.gd  # remote config cache (autoload RemoteConfig)
@@ -24,8 +26,10 @@ client/
     boot.tscn / boot.gd      # title beat → expedition run
     expedition_run.tscn      # local playable vertical slice
   assets/CREDITS.md
+  assets/sfx/                # silent placeholder clips (see assets/sfx/README.md)
   addons/                    # pinned plugins only (see VERSIONS.md)
   tools/smoke_expedition.gd      # headless expedition smoke
+  tools/smoke_sfx_pool.gd        # headless SfxPool + bus layout smoke
   tools/smoke_nakama_client.gd   # headless Nakama session/RPC smoke
 ```
 
@@ -66,6 +70,7 @@ NAKAMA_SMOKE_OFFLINE=1 godot --headless --path client --script res://tools/smoke
 ```bash
 godot --headless --path client --quit-after 5
 godot --headless --path client --script res://tools/smoke_expedition.gd
+godot --headless --path client --script res://tools/smoke_sfx_pool.gd
 NAKAMA_SMOKE_OFFLINE=1 godot --headless --path client --script res://tools/smoke_nakama_client.gd
 python3 scripts/check_banned_terms.py
 ```

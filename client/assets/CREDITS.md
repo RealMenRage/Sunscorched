@@ -4,7 +4,8 @@ List every third-party mesh, texture, audio clip, and font used under `client/as
 
 | Asset path | Source | License | Author | Notes |
 |---|---|---|---|---|
-| *(none yet)* | — | — | — | Scaffold only |
+| `sfx/muzzle_silent.tres` | Generated in-repo (silent PCM) | CC0 (studio) | Sunscorch | Placeholder; replace with CC0 muzzle |
+| `sfx/ui_click_silent.tres` | Generated in-repo (silent PCM) | CC0 (studio) | Sunscorch | Placeholder; replace with CC0 UI click |
 
 When adding an asset: fill a row, keep original license text if required, and run `python3 scripts/check_banned_terms.py`.
 
@@ -13,4 +14,6 @@ When adding an asset: fill a row, keep original license text if required, and ru
 | Asset | Source | License |
 |---|---|---|
 | `textures/sand_albedo.png` | Procedural stub generated in-repo | CC0 (studio) |
-| SFX / VO | Pending CC0 / ElevenLabs (BUILD_GUIDE) | — |
+| `sfx/muzzle_silent.tres` | Silent `AudioStreamWAV` (~0.1 s @ 22.05 kHz) | CC0 (studio) |
+| `sfx/ui_click_silent.tres` | Silent `AudioStreamWAV` (~0.1 s @ 22.05 kHz) | CC0 (studio) |
+| SFX / VO (real clips) | Pending CC0 / ElevenLabs (BUILD_GUIDE) | — |
