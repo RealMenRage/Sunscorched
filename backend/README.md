@@ -4,7 +4,7 @@
 |---|---|
 | `nakama/` | Go Nakama runtime module (`InitModule`). Feature folders under `nakama/features/`; shared helpers in `nakama/platform/`. |
 | `nakama/modules/` | Built plugin (`sunscorch.so`) mount point for local compose. Build with `scripts/backend/build_nakama_plugin.sh`. |
-| `services/` | Frontier HTTP stubs: `giftcode`, `iap`, `push`, `bugintake`, `replayverify`, `discordbot`. Each exposes `/healthz`. |
+| `services/` | Frontier HTTP stubs: `giftcode` (in-memory redeem), `iap`, `push`, `bugintake`, `replayverify`, `discordbot`. Each exposes `/healthz`; giftcode also `POST /svc/giftcode/redeem`. |
 | `db/migrations/` | `NNNN_name.up.sql` / `.down.sql` for golang-migrate. |
 | `config/balance/` | Remote-config balance tables (JSON). Numbers live here, never in code. |
 | `config/giftcodes/` | Reviewed weekly code names and reward payloads. |
@@ -96,9 +96,14 @@ cd backend/nakama
 GOTOOLCHAIN=auto go test ./...
 
 # Frontier stub (example)
-cd backend/services/giftcode && go run .
+cd backend/services/giftcode && go test ./... && go run .
 curl -s localhost:8081/healthz
+curl -s -X POST localhost:8081/svc/giftcode/redeem \
+  -H 'Content-Type: application/json' \
+  -d '{"public_uid":"1000000001","code":"SCORCH-WK01","channel":"web_portal"}'
 ```
+
+Giftcode redeem stub details: `backend/services/giftcode/README.md` (format / expiry / one-time in-memory; no DB yet).
 
 `nakama-common v1.49.0` (matches Nakama 3.42.0) needs Go ≥ 1.27.3 (`nakama/go.mod` and `go.work`). With only Go 1.22 on PATH, set `GOTOOLCHAIN=auto` so `go` downloads the toolchain.
 
