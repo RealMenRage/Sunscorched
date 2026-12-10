@@ -28,6 +28,7 @@ enum RunState {
 @export var gate_right_path: NodePath
 @export var dust_path: NodePath
 @export var shot_streaks_path: NodePath
+@export var lane_guide_path: NodePath
 @export var stage_id: String = ""
 
 var _state: RunState = RunState.BOOT
@@ -53,6 +54,7 @@ var _gate_left: Node
 var _gate_right: Node
 var _dust: GPUParticles3D
 var _shot_streaks: Node
+var _lane_guide: Node
 var _gate_pairs: Array = []
 var _gate_pair_index: int = 0
 var _next_gate_z: float = 0.0
@@ -76,6 +78,7 @@ func _ready() -> void:
 	_gate_left = get_node_or_null(gate_left_path)
 	_gate_right = get_node_or_null(gate_right_path)
 	_dust = get_node_or_null(dust_path) as GPUParticles3D
+	_lane_guide = get_node_or_null(lane_guide_path)
 	_shot_streaks = get_node_or_null(shot_streaks_path)
 	if _shot_streaks == null:
 		_shot_streaks = get_node_or_null("ShotStreaks")
@@ -140,6 +143,8 @@ func _boot_run() -> void:
 
 	if _player != null and _player.has_method("configure_stage"):
 		_player.call("configure_stage", _peak_squad, max_squad, lane_half, fire_iv)
+	if _lane_guide != null and _lane_guide.has_method("configure"):
+		_lane_guide.call("configure", lane_half)
 	if _player != null and _player.has_method("bind_bullet_pool"):
 		_player.call("bind_bullet_pool", _bullets)
 	if _player != null and _player.has_method("bind_shot_streaks"):
